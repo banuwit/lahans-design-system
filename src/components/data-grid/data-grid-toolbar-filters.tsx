@@ -104,7 +104,6 @@ export function DataGridToolbarFilters({
           key={dropdown.key}
           options={dropdown.options}
           placeholder={dropdown.placeholder}
-          allLabel={dropdown.allLabel}
           value={getValues(dropdown.key)[0] ?? null}
           onValueChange={(value) =>
             onChange(dropdown.key, value ? [value] : [])

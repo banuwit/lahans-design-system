@@ -1,6 +1,11 @@
-import { Search } from "lucide-react"
+import { Search, X } from "lucide-react"
 
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
 interface DataGridSearchInputProps {
@@ -10,6 +15,7 @@ interface DataGridSearchInputProps {
   className?: string
 }
 
+/** Toolbar search box; looks the same as `SearchFilter` (icon + clear button). */
 export function DataGridSearchInput({
   placeholder = "Search...",
   value,
@@ -17,15 +23,30 @@ export function DataGridSearchInput({
   className,
 }: DataGridSearchInputProps) {
   return (
-    <div className={cn("relative w-48", className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-      <Input
+    <InputGroup className={cn("w-56", className)}>
+      <InputGroupAddon>
+        <Search />
+      </InputGroupAddon>
+      <InputGroupInput
+        type="search"
         placeholder={placeholder}
+        aria-label={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="pl-8"
-        aria-label={placeholder}
+        className="[&::-webkit-search-cancel-button]:hidden"
       />
-    </div>
+      {value && (
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            size="icon-xs"
+            variant="ghost"
+            aria-label="Clear search"
+            onClick={() => onChange("")}
+          >
+            <X />
+          </InputGroupButton>
+        </InputGroupAddon>
+      )}
+    </InputGroup>
   )
 }

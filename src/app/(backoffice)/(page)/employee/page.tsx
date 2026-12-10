@@ -3,7 +3,7 @@ import { EmployeePage } from "@/features/employee/components/employee-page";
 
 export const metadata: Metadata = {
   title: "Employee | Workspace",
-  description: "Kelola data karyawan: tambah, lihat detail, edit, dan hapus.",
+  description: "Manage employees: add, view, edit, and delete.",
 };
 
 export default function Page() {

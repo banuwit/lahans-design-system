@@ -7,6 +7,7 @@ import { MenuSearch } from "@/components/layout/menu-search";
 import { NavUser, type NavUserData } from "@/components/layout/nav-user";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
 
 export function AppHeaderActions({ user }: { user: NavUserData }) {
   return (
@@ -44,7 +45,8 @@ function AppSidebarTrigger({ className }: { className?: string }) {
       aria-label={label}
       aria-expanded={open}
       title={label}
-      className={className}
+      // aria-expanded marks the sidebar state for screen readers; no "active" fill for it.
+      className={cn("aria-expanded:bg-transparent aria-expanded:hover:bg-muted", className)}
       onClick={toggleSidebar}
     >
       {open ? <PanelLeftIcon /> : <PanelRightIcon />}

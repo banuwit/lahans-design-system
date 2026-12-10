@@ -245,8 +245,8 @@ export function FacetedFilter({
       <PopoverContent className="w-max max-w-80 min-w-[200px] gap-0 p-0" align={align}>
         {showHeader && (
           <div className="flex items-center justify-between border-b px-3 py-2">
-            <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-              Filters
+            <span className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+              Options
             </span>
             {!singleSelect && (
               <div className="flex items-center gap-3">
@@ -275,7 +275,7 @@ export function FacetedFilter({
             <Search className="absolute top-2.5 left-2.5 h-3.5 w-3.5 text-muted-foreground" />
             <Input
               autoFocus
-              placeholder={`Search ${title}...`}
+              placeholder={title ? `Search ${title.toLowerCase()}...` : "Search..."}
               value={searchValue}
               onChange={(event) => setSearch(event.target.value)}
               className="h-8 pl-8 shadow-none focus-visible:ring-0"

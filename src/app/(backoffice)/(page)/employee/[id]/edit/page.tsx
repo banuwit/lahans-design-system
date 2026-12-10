@@ -3,7 +3,7 @@ import { EmployeeRecordPage } from "@/features/employee/components/employee-reco
 
 export const metadata: Metadata = {
   title: "Employee · Edit | Workspace",
-  description: "Edit data karyawan.",
+  description: "Edit employee details.",
 };
 
 export default async function Page({ params }: PageProps<"/employee/[id]/edit">) {

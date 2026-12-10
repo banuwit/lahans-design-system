@@ -36,6 +36,11 @@ export function CrudResource<T extends CrudRecord>({
   onSave,
   onDelete,
   pagination,
+  summary,
+  filterSlot,
+  filtersActive,
+  moreFilters,
+  moreFiltersActive,
 }: {
   title: string;
   heading?: string;
@@ -52,6 +57,14 @@ export function CrudResource<T extends CrudRecord>({
   onDelete: (record: T) => boolean;
   /** Gaya pagination daftar; default "simple". */
   pagination?: "simple" | "advance";
+  /** Konten di antara judul halaman dan card daftar, mis. deretan KPI. */
+  summary?: ReactNode;
+  /** Kontrol filter tambahan di toolbar daftar; lihat `CrudList`. */
+  filterSlot?: ReactNode;
+  filtersActive?: boolean;
+  /** Filter lain yang bisa disembunyikan; lihat `CrudList`. */
+  moreFilters?: ReactNode;
+  moreFiltersActive?: number;
 }) {
   const [panel, setPanel] = useState<Panel<T> | null>(null);
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
@@ -84,11 +97,11 @@ export function CrudResource<T extends CrudRecord>({
     if (dirty) setDiscard(true);
     else dismiss();
   }
-  const panelTitle = `${panel?.mode === "create" ? "Tambah" : panel?.mode === "edit" ? "Edit" : "Detail"} ${title.toLowerCase()}`;
+  const panelTitle = `${panel?.mode === "create" ? "Add" : panel?.mode === "edit" ? "Edit" : "View"} ${title.toLowerCase()}`;
   const panelDescription =
     panel?.mode === "view"
-      ? "Informasi lengkap data yang dipilih."
-      : "Lengkapi informasi berikut. Tanda * wajib diisi.";
+      ? "Full details of the selected record."
+      : "Fill in the details below. Fields marked * are required.";
   const content =
     panel?.mode === "view" ? (
       <div className="flex flex-col gap-6">
@@ -105,10 +118,10 @@ export function CrudResource<T extends CrudRecord>({
           ))}
           <div>
             <dt className="text-xs text-muted-foreground">
-              Terakhir diperbarui
+              Last updated
             </dt>
             <dd className="text-sm">
-              {new Date(panel.record.updatedAt).toLocaleString("id-ID")}
+              {new Date(panel.record.updatedAt).toLocaleString("en-GB")}
             </dd>
           </div>
         </dl>
@@ -138,7 +151,7 @@ export function CrudResource<T extends CrudRecord>({
         onSave: (record, original) => {
           if (!onSave(record, panel.mode === "create", original?.updatedAt))
             return false;
-          setNotice(`${title} “${label(record)}” berhasil disimpan.`);
+          setNotice(`${title} “${label(record)}” saved.`);
           dismiss();
           return true;
         },
@@ -157,7 +170,7 @@ export function CrudResource<T extends CrudRecord>({
             actions={
               panel.mode === "view" ? (
                 <Button variant="outline" onClick={close}>
-                  Batal
+                  Cancel
                 </Button>
               ) : undefined
             }
@@ -206,7 +219,7 @@ export function CrudResource<T extends CrudRecord>({
           <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
             {error}
             <Button variant="outline" size="sm" onClick={reload}>
-              Coba muat ulang
+              Reload
             </Button>
           </AlertDescription>
         </Alert>
@@ -217,6 +230,7 @@ export function CrudResource<T extends CrudRecord>({
       >
         {notice}
       </p>
+      {summary}
       <CrudList
         title={title}
         rows={ready ? rows : []}
@@ -227,6 +241,10 @@ export function CrudResource<T extends CrudRecord>({
         pinActions={pattern === "inline"}
         actionsMenu={pattern === "page" || pattern === "dialog"}
         pagination={pagination}
+        filterSlot={filterSlot}
+        filtersActive={filtersActive}
+        moreFilters={moreFilters}
+        moreFiltersActive={moreFiltersActive}
         onView={(row) => open({ mode: "view", record: row })}
         onEdit={(row) => open({ mode: "edit", record: row })}
         onDelete={(row) => {
@@ -294,10 +312,10 @@ export function CrudResource<T extends CrudRecord>({
       >
         <AlertDialogContent finalFocus={newButton}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Hapus {title.toLowerCase()}?</AlertDialogTitle>
+            <AlertDialogTitle>Delete {title.toLowerCase()}?</AlertDialogTitle>
             <AlertDialogDescription>
-              “{pendingDelete ? label(pendingDelete) : ""}” akan dihapus dari
-              browser ini. Data yang masih digunakan tidak dapat dihapus.
+              “{pendingDelete ? label(pendingDelete) : ""}” will be removed from
+              this browser. Records still in use can’t be deleted.
             </AlertDialogDescription>
           </AlertDialogHeader>
           {error && (
@@ -306,17 +324,17 @@ export function CrudResource<T extends CrudRecord>({
             </p>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel>Batal</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <Button
               variant="destructive"
               onClick={() => {
                 if (pendingDelete && onDelete(pendingDelete)) {
-                  setNotice(`${title} berhasil dihapus.`);
+                  setNotice(`${title} deleted.`);
                   setPendingDelete(null);
                 }
               }}
             >
-              Hapus
+              Delete
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -324,13 +342,13 @@ export function CrudResource<T extends CrudRecord>({
       <AlertDialog open={discard} onOpenChange={setDiscard}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Buang perubahan?</AlertDialogTitle>
+            <AlertDialogTitle>Discard changes?</AlertDialogTitle>
             <AlertDialogDescription>
-              Perubahan yang belum disimpan akan hilang.
+              Unsaved changes will be lost.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Lanjut mengedit</AlertDialogCancel>
+            <AlertDialogCancel>Keep editing</AlertDialogCancel>
             <Button
               variant="destructive"
               onClick={() => {
@@ -342,7 +360,7 @@ export function CrudResource<T extends CrudRecord>({
                 }
               }}
             >
-              Buang perubahan
+              Discard changes
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

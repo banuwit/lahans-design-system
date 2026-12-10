@@ -10,7 +10,7 @@ import { applyEmployeeChange } from "../utils/employee-change";
 
 // Pratinjau frontend-only: data disimpan di localStorage browser ini.
 // Saat API tersedia, ganti isi hook ini dengan TanStack Query tanpa mengubah komponen.
-const storageKey = "lahans-employees-v1";
+const storageKey = "lahans-employees-v4";
 const changedEvent = "employees-changed";
 const listSchema = z.array(employeeSchema);
 
@@ -51,7 +51,7 @@ export function useEmployees() {
       return {
         data: initialEmployees,
         readError:
-          "Data employee di browser tidak dapat dibaca. Data tersimpan tidak ditimpa.",
+          "Employee data in this browser can’t be read. Stored data was not overwritten.",
       };
     }
   }, [raw]);
@@ -78,10 +78,10 @@ export function useEmployees() {
     } catch (cause) {
       setSaveError(
         cause instanceof z.ZodError
-          ? (cause.issues[0]?.message ?? "Data tidak valid.")
+          ? (cause.issues[0]?.message ?? "Invalid data.")
           : cause instanceof Error && !(cause instanceof DOMException)
             ? cause.message
-            : "Perubahan belum tersimpan. Penyimpanan browser tidak tersedia.",
+            : "Changes were not saved. Browser storage is unavailable.",
       );
       return false;
     }

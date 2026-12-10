@@ -39,7 +39,7 @@ function SortButton({
       <Button
         variant="ghost"
         size="sm"
-        className={cn("-ml-3 h-8", sorted ? "font-bold" : "font-medium")}
+        className={cn("-ml-3 h-8", sorted ? "font-semibold" : "font-medium")}
         onClick={onClick}
       >
         <span>{title}</span>

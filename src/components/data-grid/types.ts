@@ -47,8 +47,6 @@ export interface DropdownConfig {
   placeholder: string
   /** Options with a `group` render under that heading; long lists scroll. */
   options: SelectOption[]
-  /** Label of the entry that clears the filter. Default: "All". */
-  allLabel?: string
 }
 
 /** A long list rendered as a searchable `ComboboxFilter`. */

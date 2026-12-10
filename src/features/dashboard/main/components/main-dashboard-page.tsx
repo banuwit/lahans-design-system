@@ -1,5 +1,6 @@
 import { AppBody } from "@/components/app-body";
 import { PageHeading } from "@/components/page-heading";
+import { DashboardHero } from "./dashboard-hero";
 import { KpiStrip } from "./kpi-strip";
 import { dashboardCustomers, dashboardMainMetrics } from "@/mocks/dashboard-main.mock";
 
@@ -11,6 +12,7 @@ export function MainDashboardPage() {
   return (
     <AppBody>
       <PageHeading title="Overview" currentPage="Main" />
+      <DashboardHero customers={dashboardCustomers} />
       <KpiStrip label="Key metrics" items={dashboardMainMetrics} />
       <div className="grid min-w-0 gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">

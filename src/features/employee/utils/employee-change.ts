@@ -10,7 +10,7 @@ export function applyEmployeeChange(
   const existing = current.find((item) => item.id === id);
   if (change.type === "save" && change.isNew ? !!existing : !existing)
     throw new Error(
-      "Data tidak ditemukan atau ID sudah digunakan. Muat ulang daftar.",
+      "Record not found or ID already in use. Reload the list.",
     );
   if (
     change.type === "save" &&
@@ -18,7 +18,7 @@ export function applyEmployeeChange(
     existing?.updatedAt !== change.expectedUpdatedAt
   )
     throw new Error(
-      "Data sudah berubah di tab lain. Buka ulang data terbaru sebelum menyimpan.",
+      "This record changed in another tab. Reopen the latest version before saving.",
     );
   const next = record
     ? change.type === "save" && change.isNew
@@ -26,8 +26,8 @@ export function applyEmployeeChange(
       : current.map((item) => (item.id === id ? record : item))
     : current.filter((item) => item.id !== id);
   if (new Set(next.map((item) => item.employeeId)).size !== next.length)
-    throw new Error("ID karyawan sudah digunakan. Gunakan nilai lain.");
+    throw new Error("Employee ID is already in use. Use another value.");
   if (new Set(next.map((item) => item.email)).size !== next.length)
-    throw new Error("Email sudah digunakan. Gunakan nilai lain.");
+    throw new Error("Email is already in use. Use another value.");
   return next;
 }

@@ -7,38 +7,70 @@ import {
 } from "@/components/crud/crud-form";
 import { employeeSchema } from "../schemas/employee.schema";
 import type { Employee } from "../types/employee";
-import { departmentOptions, statusOptions } from "../utils/employee-options";
+import {
+  branchOptions,
+  departmentOptions,
+  divisionOptions,
+  employmentTypeOptions,
+  gradeOptions,
+  statusOptions,
+} from "../utils/employee-options";
 
 const fields: CrudField<Employee>[] = [
-  {
-    name: "employeeId",
-    label: "ID Karyawan",
-    required: true,
-    placeholder: "EMP-0013",
-  },
-  { name: "name", label: "Nama lengkap", required: true, placeholder: "Nama karyawan" },
+  { name: "employeeId", label: "Employee ID", required: true, placeholder: "LMN-0001" },
+  { name: "name", label: "Full name", required: true, placeholder: "Employee name" },
   {
     name: "email",
     label: "Email",
     type: "email",
     required: true,
-    placeholder: "nama@example.com",
+    placeholder: "nama@lahanniaga.com",
   },
   {
     name: "phone",
-    label: "No. ponsel",
+    label: "Phone",
     placeholder: "081234567890",
-    description: "Opsional.",
+    description: "Optional.",
+  },
+  { name: "position", label: "Position", required: true, placeholder: "HR Supervisor" },
+  {
+    name: "branch",
+    label: "Branch",
+    type: "select",
+    options: branchOptions,
+    emptyLabel: "No branch yet",
+    description: "Leave empty if the employee isn’t placed yet.",
+  },
+  {
+    name: "division",
+    label: "Division",
+    type: "select",
+    required: true,
+    options: divisionOptions,
   },
   {
     name: "department",
-    label: "Departemen",
+    label: "Department",
     type: "select",
     required: true,
     options: departmentOptions,
+    dependsOn: "division",
   },
-  { name: "position", label: "Jabatan", required: true, placeholder: "Frontend Engineer" },
-  { name: "joinDate", label: "Tanggal bergabung", type: "date", required: true },
+  {
+    name: "employmentType",
+    label: "Employment type",
+    type: "select",
+    required: true,
+    options: employmentTypeOptions,
+  },
+  {
+    name: "grade",
+    label: "Grade",
+    type: "select",
+    required: true,
+    options: gradeOptions,
+  },
+  { name: "joinDate", label: "Join date", type: "date", required: true },
   {
     name: "status",
     label: "Status",
@@ -60,8 +92,12 @@ export function EmployeeForm(props: CrudFormProps<Employee>) {
         name: "",
         email: "",
         phone: "",
-        department: "engineering",
         position: "",
+        branch: "",
+        division: "human-capital",
+        department: "hcga",
+        employmentType: "kontrak",
+        grade: "staff",
         joinDate: "",
         status: "active",
       }}

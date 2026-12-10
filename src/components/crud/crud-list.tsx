@@ -58,7 +58,7 @@ function CrudRowActions({ row }: { row: { id: string } }) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={`Aksi ${label(row)}`}
+              aria-label={`Actions for ${label(row)}`}
             />
           }
         >
@@ -66,14 +66,14 @@ function CrudRowActions({ row }: { row: { id: string } }) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Aksi</DropdownMenuLabel>
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
             {basePath ? (
               <>
                 <DropdownMenuItem
                   render={<Link href={`${basePath}/${row.id}`} />}
                 >
                   <EyeIcon />
-                  Detail
+                  View
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   render={<Link href={`${basePath}/${row.id}/edit`} />}
@@ -86,7 +86,7 @@ function CrudRowActions({ row }: { row: { id: string } }) {
               <>
                 <DropdownMenuItem onClick={() => onView(row)}>
                   <EyeIcon />
-                  Detail
+                  View
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => onEdit(row)}>
                   <PencilIcon />
@@ -98,7 +98,7 @@ function CrudRowActions({ row }: { row: { id: string } }) {
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onClick={() => onDelete(row)}>
             <Trash2Icon />
-            Hapus
+            Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -113,7 +113,7 @@ function CrudRowActions({ row }: { row: { id: string } }) {
             size="icon"
             nativeButton={false}
             render={<Link href={`${basePath}/${row.id}`} />}
-            aria-label={`Detail ${label(row)}`}
+            aria-label={`View ${label(row)}`}
           >
             <EyeIcon />
           </Button>
@@ -133,7 +133,7 @@ function CrudRowActions({ row }: { row: { id: string } }) {
             variant="ghost"
             size="icon"
             onClick={() => onView(row)}
-            aria-label={`Detail ${label(row)}`}
+            aria-label={`View ${label(row)}`}
           >
             <EyeIcon />
           </Button>
@@ -151,7 +151,7 @@ function CrudRowActions({ row }: { row: { id: string } }) {
         variant="ghost"
         size="icon"
         onClick={() => onDelete(row)}
-        aria-label={`Hapus ${label(row)}`}
+        aria-label={`Delete ${label(row)}`}
       >
         <Trash2Icon />
       </Button>
@@ -172,6 +172,10 @@ export function CrudList<T extends { id: string }>({
   pinActions = false,
   actionsMenu = false,
   pagination = "simple",
+  filterSlot,
+  filtersActive = false,
+  moreFilters,
+  moreFiltersActive = 0,
 }: {
   title: string;
   rows: T[];
@@ -188,6 +192,14 @@ export function CrudList<T extends { id: string }>({
   actionsMenu?: boolean;
   /** "advance": info halaman, pilihan jumlah baris, tombol first/prev/next/last. */
   pagination?: "simple" | "advance";
+  /** Kontrol filter lain (mis. `DateRangeFilter`) yang menyaring `rows` sendiri. */
+  filterSlot?: ReactNode;
+  /** True bila filter di `filterSlot`/`moreFilters` aktif, agar daftar kosong dianggap hasil filter. */
+  filtersActive?: boolean;
+  /** Filter lain di baris tersendiri di bawah toolbar, dibuka/ditutup tombol ikon filter di kiri pencarian. */
+  moreFilters?: ReactNode;
+  /** Jumlah filter aktif di `moreFilters` (badge di tombol ikon filter). */
+  moreFiltersActive?: number;
 }) {
   const gridColumns = useMemo<ColumnDef<DataGridFeatures, T>[]>(
     () => [
@@ -228,7 +240,7 @@ export function CrudList<T extends { id: string }>({
       })),
       {
         id: "actions",
-        header: () => <DataGridHeader title="Aksi" />,
+        header: () => <DataGridHeader title="Actions" />,
         enableSorting: false,
         enableHiding: false,
         cell: ({ row }) => <CrudRowActions row={row.original} />,
@@ -247,7 +259,7 @@ export function CrudList<T extends { id: string }>({
   } as CrudListActions;
 
   return (
-    <section aria-label={`Daftar ${title}`} className="min-w-0">
+    <section aria-label={`${title} list`} className="min-w-0">
       <Card>
         <CardContent className="min-w-0">
           <CrudListActionsContext value={actions}>
@@ -261,12 +273,15 @@ export function CrudList<T extends { id: string }>({
                       searches: [
                         {
                           key: searchColumn.key,
-                          placeholder: `Cari ${searchColumn.label.toLowerCase()}...`,
+                          placeholder: `Search ${searchColumn.label.toLowerCase()}...`,
                         },
                       ],
                     }
                   : undefined
               }
+              filterSlot={filterSlot}
+              moreFilterSlot={moreFilters}
+              moreFilterSlotActive={moreFiltersActive}
               loading={loading}
               pagination={pagination}
               showVisibilityToggle={false}
@@ -275,10 +290,18 @@ export function CrudList<T extends { id: string }>({
                 start: [],
                 end: pinActions ? ["actions"] : [],
               }}
-              emptyTitle={`Belum ada ${title.toLowerCase()}`}
-              emptyDescription="Tambahkan data pertama Anda."
-              emptyFilteredTitle={`${title} tidak ditemukan`}
-              emptyFilteredDescription="Coba kata kunci lain atau hapus pencarian."
+              emptyTitle={
+                filtersActive
+                  ? `No ${title.toLowerCase()} found`
+                  : `No ${title.toLowerCase()} yet`
+              }
+              emptyDescription={
+                filtersActive
+                  ? "Try changing or clearing the filters."
+                  : "Add your first record."
+              }
+              emptyFilteredTitle={`No ${title.toLowerCase()} found`}
+              emptyFilteredDescription="Try another keyword or change the filters."
             />
           </CrudListActionsContext>
         </CardContent>

@@ -1,21 +1,44 @@
 "use client";
 
+import { useState } from "react";
+
 import { CrudResource } from "@/components/crud/crud-resource";
 import { useEmployees } from "../hooks/use-employees";
 import type { Employee } from "../types/employee";
-import { employeeColumns } from "./employee-columns";
+import {
+  countEmployeeFilters,
+  emptyEmployeeFilters,
+  filterEmployees,
+} from "../utils/employee-filter";
 import { EMPLOYEE_BASE_PATH } from "../utils/employee-options";
+import { employeeColumns } from "./employee-columns";
+import { EmployeeFilterBar } from "./employee-filters";
 import { EmployeeForm } from "./employee-form";
+import { EmployeeStatusTabs } from "./employee-status-tabs";
+import { EmployeeSummary } from "./employee-summary";
 
 export function EmployeePage() {
   const { data, ready, error, reload, commit } = useEmployees();
+  const [filters, setFilters] = useState(emptyEmployeeFilters);
+  const filtersActive = countEmployeeFilters(filters) > 0;
+  const rows = filtersActive ? filterEmployees(data, filters) : data;
   return (
     <CrudResource<Employee>
       title="Employee"
       pattern="page"
       pagination="advance"
+      summary={<EmployeeSummary rows={data} ready={ready} />}
+      filterSlot={
+        <EmployeeStatusTabs
+          value={filters.status}
+          onValueChange={(status) => setFilters({ ...filters, status })}
+        />
+      }
+      moreFilters={<EmployeeFilterBar rows={data} value={filters} onValueChange={setFilters} />}
+      moreFiltersActive={countEmployeeFilters({ ...filters, status: null })}
+      filtersActive={filtersActive}
       basePath={EMPLOYEE_BASE_PATH}
-      rows={data}
+      rows={rows}
       ready={ready}
       error={error}
       reload={reload}

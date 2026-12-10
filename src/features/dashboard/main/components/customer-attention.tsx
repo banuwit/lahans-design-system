@@ -24,7 +24,7 @@ export function CustomerAttention({
   const overdue = customers.filter((customer) => customer.billing === "Overdue");
 
   return (
-    <Card className="min-w-0">
+    <Card id="needs-attention" className="min-w-0 scroll-mt-20">
       <CardHeader>
         <CardTitle>Needs attention</CardTitle>
         <CardDescription>Billing issues to resolve this week</CardDescription>

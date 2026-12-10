@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -14,21 +15,22 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
+import { FilterClearable } from "./filter-clear-button";
+import {
+  FILTER_TRIGGER_ACTIVE,
+  FILTER_TRIGGER_CLEARABLE,
+  FILTER_TRIGGER_EMPTY,
+} from "./trigger-styles";
 import type { SelectOption } from "./types";
-
-/** Sentinel for the "all" entry; Base UI treats `null` as "no value". */
-const ALL_VALUE = "__all__";
 
 export interface SelectFilterProps {
   /** Options sharing `group` render together under that heading. */
   options: SelectOption[];
   value: string | null;
-  /** Fires immediately with the picked value, or `null` for "all". */
+  /** Fires immediately with the picked value, or `null` when cleared. */
   onValueChange: (value: string | null) => void;
   /** Trigger text when nothing is picked, e.g. "Role". */
   placeholder?: string;
-  /** Label of the entry that clears the filter. Default: "All". */
-  allLabel?: string;
   className?: string;
   /**
    * Classes for the popup. The list scrolls (with scroll arrows) once it
@@ -40,23 +42,20 @@ export interface SelectFilterProps {
 
 /**
  * A plain single-pick filter on shadcn `Select`, without search, for lists
- * read rather than typed at. The first entry clears the filter, so no
- * separate reset control is needed.
+ * read rather than typed at. Once a value is picked the trigger shows just
+ * that value and a clear icon replaces the chevron, which is the only way to
+ * clear it (the list holds just the options, no "All" entry).
  */
 export function SelectFilter({
   options,
   value,
   onValueChange,
   placeholder = "Select...",
-  allLabel = "All",
   className,
   contentClassName,
   disabled = false,
 }: SelectFilterProps) {
-  const items = [
-    { label: allLabel, value: ALL_VALUE },
-    ...options.map(({ label, value }) => ({ label, value })),
-  ];
+  const items = options.map(({ label, value }) => ({ label, value }));
 
   /** Options in source order, split into groups; ungrouped ones come first. */
   const groups = React.useMemo(() => {
@@ -78,41 +77,44 @@ export function SelectFilter({
     return ordered;
   }, [options]);
 
-  return (
+  const picked = value
+    ? options.find((option) => option.value === value)
+    : undefined;
+
+  const select = (
     <Select
       items={items}
       value={value ?? null}
       disabled={disabled}
-      onValueChange={(next) =>
-        onValueChange(!next || next === ALL_VALUE ? null : next)
-      }
+      onValueChange={(next) => onValueChange(next ?? null)}
     >
       <SelectTrigger
         aria-label={placeholder}
         className={cn(
           // Same resting look as the outline button behind FacetedFilter.
-          "min-w-32 border-border bg-background text-foreground hover:bg-muted aria-expanded:bg-muted data-placeholder:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 dark:aria-expanded:bg-input/50 [&_svg]:text-foreground",
+          "min-w-32 border-border bg-background hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50 dark:aria-expanded:bg-input/50 [&_svg]:text-muted-foreground",
+          // Muted while empty, primary tint once picked, like the other filters.
+          picked ? FILTER_TRIGGER_ACTIVE : FILTER_TRIGGER_EMPTY,
+          picked && FILTER_TRIGGER_CLEARABLE,
           className,
         )}
       >
+        {/* Only the picked value; the filter name shows while empty. */}
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent
         alignItemWithTrigger={false}
         align="start"
         className={cn(
-          "max-h-[min(18rem,var(--available-height))]",
+          // At least as wide as the trigger, wider when an option needs it.
+          "max-h-[min(18rem,var(--available-height))] w-max min-w-(--anchor-width)",
           contentClassName,
         )}
       >
-        {/* Grouped like the options so every row gets the same `p-1` inset. */}
-        <SelectGroup>
-          <SelectItem value={ALL_VALUE}>{allLabel}</SelectItem>
-        </SelectGroup>
         {groups.map((group, index) => (
           <React.Fragment key={group.name ?? `__ungrouped-${index}`}>
             {/* The popup itself has no padding to pull the rule back into. */}
-            <SelectSeparator className="mx-0 my-0" />
+            {index > 0 && <SelectSeparator className="mx-0 my-0" />}
             <SelectGroup>
               {group.name && <SelectLabel>{group.name}</SelectLabel>}
               {group.options.map((option) => (
@@ -125,6 +127,14 @@ export function SelectFilter({
                     <option.icon className="text-muted-foreground" />
                   )}
                   {option.label}
+                  {option.badge && (
+                    <Badge
+                      variant={option.badge.variant ?? "secondary"}
+                      className="ml-auto tabular-nums"
+                    >
+                      {option.badge.label}
+                    </Badge>
+                  )}
                 </SelectItem>
               ))}
             </SelectGroup>
@@ -132,5 +142,17 @@ export function SelectFilter({
         ))}
       </SelectContent>
     </Select>
+  );
+
+  if (!picked) return select;
+
+  return (
+    <FilterClearable
+      name={placeholder}
+      onClear={() => onValueChange(null)}
+      disabled={disabled}
+    >
+      {select}
+    </FilterClearable>
   );
 }

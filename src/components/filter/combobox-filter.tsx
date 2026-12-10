@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Plus, XIcon } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { genderTone } from "@/components/person-avatar";
 import { StatusBadge } from "@/components/status-badge";
@@ -24,10 +24,13 @@ import {
 } from "@/components/ui/combobox";
 import { cn } from "@/lib/utils";
 
+import { FilterClearable } from "./filter-clear-button";
 import type { SelectOption } from "./types";
 import {
+  FILTER_CLEAR_ICON,
   FILTER_COUNT_BADGE,
   FILTER_TRIGGER_ACTIVE,
+  FILTER_TRIGGER_CLEARABLE,
   FILTER_TRIGGER_EMPTY,
 } from "./trigger-styles";
 
@@ -203,13 +206,13 @@ function PopupTrigger({
             "min-w-32 justify-between font-normal",
             // Same states as SelectFilter: muted name while empty, primary tint once picked.
             empty ? FILTER_TRIGGER_EMPTY : FILTER_TRIGGER_ACTIVE,
-            clearable && "pr-8 [&>svg]:hidden",
+            clearable && FILTER_TRIGGER_CLEARABLE,
             className,
           )}
         />
       }
     >
-      {/* "Name: Value" once a single value is picked, like SelectFilter. */}
+      {/* "Name: Value" once a single value is picked. */}
       <span className="truncate">{empty || count ? label : `${name}: ${label}`}</span>
       {!!count && <span className={FILTER_COUNT_BADGE}>{count}</span>}
     </ComboboxTrigger>
@@ -217,22 +220,10 @@ function PopupTrigger({
 
   if (!clearable) return trigger;
 
-  // The clear button is a sibling of the trigger: a button inside a button is invalid.
   return (
-    <div className="relative inline-flex">
+    <FilterClearable name={name} onClear={onClear} disabled={disabled}>
       {trigger}
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon-xs"
-        aria-label={`Clear ${name}`}
-        disabled={disabled}
-        className="absolute inset-y-0 right-1 my-auto text-muted-foreground transition-none hover:bg-destructive/10 hover:text-destructive active:translate-y-0"
-        onClick={onClear}
-      >
-        <XIcon />
-      </Button>
-    </div>
+    </FilterClearable>
   );
 }
 
@@ -258,10 +249,11 @@ function PopupContent({
       <OptionList emptyMessage={emptyMessage} />
       {canClear && onClear && (
         <div className="border-t p-1">
+          {/* Destructive tint, like FacetedFilter's Reset. */}
           <Button
             variant="ghost"
             size="sm"
-            className="w-full"
+            className="w-full bg-destructive/5 text-destructive hover:bg-destructive/10 hover:text-destructive"
             onClick={onClear}
           >
             Clear
@@ -364,9 +356,13 @@ export function ComboboxFilter(props: ComboboxFilterProps) {
                   <ComboboxChip
                     key={option.value}
                     className={cn(
+                      // Secondary badge by default; `chipClassName` recolors one option.
+                      "bg-secondary text-secondary-foreground",
                       option.chipClassName && "border",
                       option.chipClassName,
                     )}
+                    // Same × as the other filters: muted at rest, destructive on hover.
+                    removeClassName={cn(FILTER_CLEAR_ICON, "opacity-100")}
                   >
                     {option.label}
                   </ComboboxChip>
@@ -435,6 +431,7 @@ export function ComboboxFilter(props: ComboboxFilterProps) {
                 : undefined
             }
             showClear={!!selected}
+            clearClassName={FILTER_CLEAR_ICON}
             disabled={disabled}
             className={cn("w-56", className)}
           />

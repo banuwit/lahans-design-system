@@ -55,10 +55,13 @@ function ComboboxInput({
   disabled = false,
   showTrigger = true,
   showClear = false,
+  clearClassName,
   ...props
 }: ComboboxPrimitive.Input.Props & {
   showTrigger?: boolean
   showClear?: boolean
+  /** Classes for the clear (×) button. */
+  clearClassName?: string
 }) {
   return (
     <InputGroup className={cn("w-auto", className)}>
@@ -77,7 +80,9 @@ function ComboboxInput({
             disabled={disabled}
           />
         )}
-        {showClear && <ComboboxClear disabled={disabled} />}
+        {showClear && (
+          <ComboboxClear disabled={disabled} className={clearClassName} />
+        )}
       </InputGroupAddon>
       {children}
     </InputGroup>
@@ -233,9 +238,12 @@ function ComboboxChip({
   className,
   children,
   showRemove = true,
+  removeClassName,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
   showRemove?: boolean
+  /** Classes for the remove (×) button. */
+  removeClassName?: string
 }) {
   return (
     <ComboboxPrimitive.Chip
@@ -250,7 +258,7 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
+          className={cn("-ml-1 opacity-50 hover:opacity-100", removeClassName)}
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none" />

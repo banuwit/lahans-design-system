@@ -39,10 +39,10 @@ import { EmployeeForm } from "./employee-form";
 
 function EmployeeDetail({ record }: { record: Employee }) {
   const extra = [
-    { label: "No. ponsel", value: record.phone || "—" },
-    { label: "Tanggal bergabung", value: formatEmployeeDate(record.joinDate) },
-    { label: "Dibuat", value: formatEmployeeDate(record.createdAt) },
-    { label: "Diperbarui", value: formatEmployeeDate(record.updatedAt) },
+    { label: "Phone", value: record.phone || "—" },
+    { label: "Join date", value: formatEmployeeDate(record.joinDate) },
+    { label: "Created", value: formatEmployeeDate(record.createdAt) },
+    { label: "Updated", value: formatEmployeeDate(record.updatedAt) },
   ];
   return (
     <div className="flex flex-col gap-6">
@@ -88,10 +88,10 @@ export function EmployeeRecordPage({
   const record = data.find((item) => item.id === id);
   const title =
     mode === "create"
-      ? "Tambah employee"
+      ? "Add employee"
       : mode === "edit"
         ? "Edit employee"
-        : "Detail employee";
+        : "Employee details";
   const back = mode === "edit" ? `${EMPLOYEE_BASE_PATH}/${id}` : EMPLOYEE_BASE_PATH;
 
   useEffect(() => {
@@ -112,7 +112,7 @@ export function EmployeeRecordPage({
       actions={
         <Button variant="outline" onClick={cancel}>
           <ArrowLeftIcon data-icon="inline-start" />
-          Kembali
+          Back
         </Button>
       }
     >
@@ -121,7 +121,7 @@ export function EmployeeRecordPage({
           <AlertDescription className="flex flex-col items-start gap-2">
             {error}
             <Button variant="outline" onClick={reload}>
-              Coba muat ulang
+              Reload
             </Button>
           </AlertDescription>
         </Alert>
@@ -131,25 +131,25 @@ export function EmployeeRecordPage({
       ) : mode !== "create" && !record && !dirty ? (
         <Empty>
           <EmptyHeader>
-            <EmptyTitle>Employee tidak ditemukan</EmptyTitle>
+            <EmptyTitle>Employee not found</EmptyTitle>
             <EmptyDescription>
-              Data mungkin sudah dihapus dari browser ini.
+              It may have been deleted from this browser.
             </EmptyDescription>
           </EmptyHeader>
           <Button nativeButton={false} render={<Link href={EMPLOYEE_BASE_PATH} />}>
-            Kembali ke daftar
+            Back to list
           </Button>
         </Empty>
       ) : (
         <Card className="w-full max-w-3xl">
           <CardHeader>
             <CardTitle>
-              {mode === "view" ? record?.name : "Informasi employee"}
+              {mode === "view" ? record?.name : "Employee information"}
             </CardTitle>
             <CardDescription>
               {mode === "view"
                 ? `${record?.employeeId} · ${record?.position}`
-                : "Lengkapi data karyawan. Tanda * wajib diisi."}
+                : "Fill in the employee details. Fields marked * are required."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -184,13 +184,13 @@ export function EmployeeRecordPage({
       <AlertDialog open={discard} onOpenChange={setDiscard}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Buang perubahan?</AlertDialogTitle>
+            <AlertDialogTitle>Discard changes?</AlertDialogTitle>
             <AlertDialogDescription>
-              Perubahan yang belum disimpan akan hilang.
+              Unsaved changes will be lost.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Lanjut mengedit</AlertDialogCancel>
+            <AlertDialogCancel>Keep editing</AlertDialogCancel>
             <Button
               variant="destructive"
               onClick={() => {
@@ -199,7 +199,7 @@ export function EmployeeRecordPage({
                 router.push(back);
               }}
             >
-              Buang perubahan
+              Discard changes
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

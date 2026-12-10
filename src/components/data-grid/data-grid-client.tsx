@@ -100,6 +100,13 @@ interface DataGridClientBaseProps<TData extends RowData> {
   actions?: React.ReactNode
   /** Extra filter controls (e.g. `DateRangeFilter`), rendered after the toolbar filters. */
   filterSlot?: React.ReactNode
+  /**
+   * Extra filter controls for the collapsible row below the toolbar, shown and hidden with
+   * the filter button left of the search (the same row and button as `toolbar.more`).
+   */
+  moreFilterSlot?: React.ReactNode
+  /** How many filters in `moreFilterSlot` are applied: the row starts open and the button shows the count. */
+  moreFilterSlotActive?: number
   /** Hide the toolbar's column visibility toggle. Default: true. */
   showVisibilityToggle?: boolean
   /** Use compact row spacing. Default: true. */
@@ -196,6 +203,8 @@ export function DataGridClient<TData extends RowData>({
   defaultSorting = [],
   actions,
   filterSlot,
+  moreFilterSlot,
+  moreFilterSlotActive = 0,
   showVisibilityToggle = true,
   compact = true,
   striped = false,
@@ -336,12 +345,14 @@ export function DataGridClient<TData extends RowData>({
 
   // The `toolbar.more` section starts open when one of its filters is already applied.
   const moreKeys = getMoreFilterKeys(toolbar)
-  const moreActive = moreKeys.filter((key) => getFacetValues(key).length > 0).length
+  const moreActive =
+    moreKeys.filter((key) => getFacetValues(key).length > 0).length + moreFilterSlotActive
   const [moreOpen, setMoreOpen] = React.useState(moreActive > 0)
   const moreId = React.useId()
   // Up to three extra filters sit beside the search; more than that hide behind the filter button.
   const moreInline = hasInlineMoreFilters(toolbar)
-  const moreCollapsible = hasCollapsibleMoreFilters(toolbar)
+  const moreConfigCollapsible = hasCollapsibleMoreFilters(toolbar)
+  const moreCollapsible = moreConfigCollapsible || !!moreFilterSlot
 
   // `getRowModel()` returns the paginated slice; when pagination is off,
   // read the pre-pagination (filtered + sorted) rows instead so every row
@@ -410,7 +421,7 @@ export function DataGridClient<TData extends RowData>({
 
   const content = (
     <div className="flex flex-col gap-3">
-      {renderToolbar ? renderToolbar(table) : (toolbar || showVisibilityToggle || actions || filterSlot) && (
+      {renderToolbar ? renderToolbar(table) : (toolbar || showVisibilityToggle || actions || filterSlot || moreFilterSlot) && (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-2">
             {moreCollapsible && (
@@ -468,11 +479,14 @@ export function DataGridClient<TData extends RowData>({
 
       {!renderToolbar && moreCollapsible && moreOpen && (
         <div id={moreId} className="flex flex-wrap items-center gap-2">
-          <DataGridToolbarFilters
-            toolbar={toolbar?.more}
-            getValues={getFacetValues}
-            onChange={applyFacet}
-          />
+          {moreConfigCollapsible && (
+            <DataGridToolbarFilters
+              toolbar={toolbar?.more}
+              getValues={getFacetValues}
+              onChange={applyFacet}
+            />
+          )}
+          {moreFilterSlot}
         </div>
       )}
 

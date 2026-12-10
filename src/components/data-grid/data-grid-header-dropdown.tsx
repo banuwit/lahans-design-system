@@ -108,7 +108,7 @@ export function DataGridHeaderDropdown<TData extends RowData, TValue>({
                 size="sm"
                 className={cn(
                   "-ml-3 h-8",
-                  current ? "font-bold" : "font-medium",
+                  current ? "font-semibold" : "font-medium",
                 )}
               />
             }

@@ -115,8 +115,8 @@ function SortableRow({
         type="button"
         ref={setActivatorNodeRef}
         disabled={disabled}
-        aria-label={`Ubah urutan ${label}`}
-        title={`Ubah urutan ${label}`}
+        aria-label={`Reorder ${label}`}
+        title={`Reorder ${label}`}
         className="touch-none cursor-grab rounded-sm p-0.5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing disabled:cursor-not-allowed"
         {...attributes}
         {...listeners}
@@ -157,8 +157,8 @@ function SortableRow({
             variant="destructive"
             size="icon-sm"
             disabled={disabled}
-            aria-label={`Hapus ${label}`}
-            title={`Hapus ${label}`}
+            aria-label={`Remove ${label}`}
+            title={`Remove ${label}`}
             onClick={() => {
               onRemove();
               onChange?.();
@@ -292,7 +292,7 @@ export function CrudSortableOptions({
             disabled={disabled}
             aria-label="Nama aksi baru"
             aria-invalid={draftTaken}
-            placeholder="Aksi baru, mis. Setujui"
+            placeholder="New action, e.g. Approve"
             maxLength={30}
             className="h-8 flex-1"
             onChange={(event) => setDraft(event.target.value)}
@@ -310,7 +310,7 @@ export function CrudSortableOptions({
             disabled={disabled || !draftKey || draftTaken}
             onClick={addDraft}
           >
-            Tambah
+            Add
           </Button>
         </div>
       )}

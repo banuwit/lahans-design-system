@@ -8,6 +8,7 @@
   --font-heading: var(--font-geist-sans);
   --font-sans: var(--app-font);
   --font-mono: var(--font-geist-mono);
+  --shadow-surface: var(--surface-shadow);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -61,10 +62,11 @@
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  /* Primary per aplikasi: --app-primary-* di-set oleh AppSwitcher; fallback = warna preset. */
-  --primary: var(--app-primary-light, oklch(0.505 0.213 27.518));
-  --primary-foreground: var(--app-primary-foreground, oklch(0.971 0.013 17.38));
-  --primary-text: var(--app-primary-text-light, oklch(48.8% 0.243 264.376));
+  /* Primary per aplikasi: --app-primary-* di-set oleh AppSwitcher; fallback = Lahans Lens
+     (primary = warna terang, teks primary = warna gelap). */
+  --primary: var(--app-primary-light, #e92229);
+  --primary-foreground: var(--app-primary-foreground, #fff);
+  --primary-text: var(--app-primary-text-light, #8e222b);
   /* Default hover tombol primary (dulu di-set inline oleh Preferences). */
   --app-primary-hover: color-mix(in oklch, var(--primary) 90%, black);
   --secondary: oklch(0.967 0.001 286.375);
@@ -108,9 +110,9 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--app-primary-dark, oklch(0.444 0.177 26.899));
-  --primary-foreground: var(--app-primary-foreground, oklch(0.971 0.013 17.38));
-  --primary-text: var(--app-primary-text-dark, oklch(80.9% 0.105 251.813));
+  --primary: var(--app-primary-dark, color-mix(in oklch, #e92229 90%, white));
+  --primary-foreground: var(--app-primary-foreground, #fff);
+  --primary-text: var(--app-primary-text-dark, color-mix(in oklch, #e92229 65%, white));
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.274 0.006 286.033);
@@ -139,6 +141,15 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.552 0.016 285.938);
+}
+
+:root {
+  /* Bayangan permukaan (card terluar, KPI strip): zinc agar netral untuk semua aplikasi. */
+  --surface-shadow: 0 1px 2px rgb(24 24 27 / 0.03), 0 8px 24px -18px rgb(24 24 27 / 0.25);
+}
+
+.dark {
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px -18px rgb(0 0 0 / 0.6);
 }
 
 :root {
@@ -212,8 +223,31 @@
   background-color: rgb(255 255 255 / 0.2);
 }
 
+/* Penanda menu aktif: bar putih di sisi kiri item halaman yang sedang dibuka
+   (item induk submenu tidak diberi bar agar hanya satu penanda yang tampil). */
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-item"]:not(:has([data-sidebar="menu-sub"])) > [data-sidebar="menu-button"][data-active],
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"][data-active] {
+  position: relative;
+}
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-item"]:not(:has([data-sidebar="menu-sub"])) > [data-sidebar="menu-button"][data-active]::before,
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"][data-active]::before {
+  content: "";
+  position: absolute;
+  inset-block: 6px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: #fff;
+}
+
+/* Judul grup sidebar: mono, kapital, spasi huruf lebar. */
 [data-slot="sidebar-group-label"] {
-  color: color-mix(in srgb, var(--sidebar-foreground) 80%, transparent);
+  color: color-mix(in srgb, var(--sidebar-foreground) 60%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 [data-slot="app-header"] {
@@ -242,9 +276,10 @@
 
 /* Logo WIT.: hitam di permukaan terang, putih di permukaan gelap. Sidebar
    berteks putih kecuali White pada mode terang; header berteks putih kecuali White. */
-/* Card terluar di area konten tanpa border ring; card bersarang tetap ber-ring. */
+/* Card terluar di area konten: tanpa border ring, diganti bayangan zinc yang lembut.
+   Card bersarang tetap ber-ring. */
 [data-slot="app-body"] [data-slot="card"]:not([data-slot="card"] [data-slot="card"]) {
-  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: var(--surface-shadow);
 }
 
 [data-slot="app-body"] {
@@ -438,4 +473,16 @@
     -webkit-print-color-adjust: exact;
   }
 
+}
+
+/* Teks header tabel: muted. Kolom yang sedang diurutkan, dan tombol header saat
+   hover/terbuka, kembali ke warna teks utama agar tetap terlihat aktif. */
+[data-slot="table-head"],
+[data-slot="table-head"] [data-slot="button"] {
+  color: var(--muted-foreground);
+}
+[data-slot="table-head"]:is([aria-sort="ascending"], [aria-sort="descending"]),
+[data-slot="table-head"]:is([aria-sort="ascending"], [aria-sort="descending"]) [data-slot="button"],
+[data-slot="table-head"] [data-slot="button"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--foreground);
 }

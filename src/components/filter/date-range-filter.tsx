@@ -15,6 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 
 import {
+  FILTER_CLEAR_ICON,
   FILTER_TRIGGER_ACTIVE,
   FILTER_TRIGGER_EMPTY,
 } from "./trigger-styles";
@@ -31,7 +32,8 @@ function toDate(value: string) {
 
 /**
  * Date range filter for list toolbars: a button that shows the picked range and opens a
- * two-month calendar. Pick the first and last day; a single click picks one day. The ×
+ * calendar, with the quick ranges (`presets`, e.g. from `dateRangePresets`) listed on its
+ * left. Pick the first and last day; a single click picks one day. The ×
  * clears the filter. Like `SelectFilter`, the label sits in the button when nothing is picked.
  */
 export function DateRangeFilter({
@@ -43,6 +45,7 @@ export function DateRangeFilter({
   clearable = true,
   presets,
   emptyLabel,
+  numberOfMonths = 1,
 }: {
   value: DateRangeValue;
   onValueChange: (value: DateRangeValue) => void;
@@ -50,12 +53,14 @@ export function DateRangeFilter({
   placeholder?: string;
   className?: string;
   disabled?: boolean;
-  /** Shows the × and the Clear button. Set `false` when a range must always stay picked. */
+  /** Shows the × on the button. Set `false` when a range must always stay picked. */
   clearable?: boolean;
-  /** Quick ranges shown above the calendar; a `null` value is "no range". */
+  /** Quick ranges listed left of the calendar; a `null` value is "no range". */
   presets?: { label: string; value: DateRangeValue }[];
   /** Label shown in the button while no range is picked, e.g. "All dates". */
   emptyLabel?: string;
+  /** Months shown side by side in the popup. Default: 1. */
+  numberOfMonths?: number;
 }) {
   const [open, setOpen] = useState(false);
   const from = value ? toDate(value.from) : undefined;
@@ -92,32 +97,46 @@ export function DateRangeFilter({
           <CalendarIcon data-icon="inline-start" />
           {label ? `${placeholder}: ${label}` : placeholder}
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-auto gap-0 p-0">
-          {presets && (
+        <PopoverContent
+          align="start"
+          className="w-auto max-w-[calc(100vw-1rem)] flex-col gap-0 p-0 sm:flex-row"
+        >
+          {presets && presets.length > 0 && (
             <div
               role="group"
               aria-label="Quick ranges"
-              className="flex flex-wrap gap-1.5 border-b p-2"
+              className="flex gap-0.5 overflow-x-auto border-b p-2 sm:w-44 sm:flex-col sm:overflow-x-visible sm:overflow-y-auto sm:border-r sm:border-b-0"
             >
-              {presets.map((preset) => (
-                <Button
-                  key={preset.label}
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    onValueChange(preset.value);
-                    setOpen(false);
-                  }}
-                >
-                  {preset.label}
-                </Button>
-              ))}
+              {presets.map((preset) => {
+                const active =
+                  value?.from === preset.value?.from &&
+                  value?.to === preset.value?.to;
+                return (
+                  <Button
+                    key={preset.label}
+                    type="button"
+                    variant="ghost"
+                    aria-pressed={active}
+                    className={cn(
+                      "shrink-0 justify-start font-normal sm:w-full",
+                      active && "bg-muted font-medium",
+                    )}
+                    onClick={() => {
+                      onValueChange(preset.value);
+                      setOpen(false);
+                    }}
+                  >
+                    {preset.label}
+                  </Button>
+                );
+              })}
             </div>
           )}
           <Calendar
             mode="range"
-            numberOfMonths={2}
+            numberOfMonths={numberOfMonths}
+            // Month/year dropdowns to jump far back (e.g. join dates years ago).
+            captionLayout="dropdown"
             selected={selected}
             defaultMonth={from}
             onSelect={(range) => {
@@ -132,22 +151,6 @@ export function DateRangeFilter({
               });
             }}
           />
-          {clearable && (
-            <div className="flex items-center justify-end border-t p-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                disabled={!value}
-                onClick={() => {
-                  onValueChange(null);
-                  setOpen(false);
-                }}
-              >
-                Clear
-              </Button>
-            </div>
-          )}
         </PopoverContent>
       </Popover>
       {value && clearable && (
@@ -158,7 +161,7 @@ export function DateRangeFilter({
           size="icon-xs"
           aria-label={`Clear ${placeholder}`}
           disabled={disabled}
-          className="absolute inset-y-0 right-1 my-auto text-muted-foreground transition-none hover:bg-destructive/10 hover:text-destructive active:translate-y-0"
+          className={cn("absolute inset-y-0 right-1 my-auto", FILTER_CLEAR_ICON)}
           onClick={() => onValueChange(null)}
         >
           <XIcon />

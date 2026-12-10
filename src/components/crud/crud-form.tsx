@@ -43,6 +43,8 @@ export type CrudField<T> = {
     description?: string;
     parent?: string;
   }[];
+  /** Optional `select` only: label of the empty choice. Default: "No parent". */
+  emptyLabel?: string;
   /** Select field that narrows this one: only options whose `parent` matches stay. */
   dependsOn?: keyof T & string;
   description?: string;
@@ -107,17 +109,17 @@ export function CrudForm<T extends CrudRecord>({
         disabled={pending}
         onClick={onCancel}
       >
-        Batal
+        Cancel
       </Button>
       <Button type="submit" disabled={pending}>
         {pending && <Spinner data-icon="inline-start" />}
         {layout === "panel"
-          ? "Simpan"
+          ? "Save"
           : record
-            ? "Simpan perubahan"
+            ? "Save changes"
             : layout === "sheet"
-              ? "Tambah"
-              : "Simpan"}
+              ? "Add"
+              : "Save"}
       </Button>
     </>
   );
@@ -186,14 +188,14 @@ export function CrudForm<T extends CrudRecord>({
             const next = Object.fromEntries(
               Object.entries(details)
                 .filter(([name]) => fields.some((field) => field.name === name))
-                .map(([name, messages]) => [name, messages[0] ?? "Nilai tidak valid."]),
+                .map(([name, messages]) => [name, messages[0] ?? "Invalid value."]),
             );
             setErrors(next);
             const invalid = fields.find((field) => next[field.name]);
             if (invalid) document.getElementById(`${formId}-${invalid.name}`)?.focus();
           }
           setSubmitError(
-            error instanceof Error && error.message ? error.message : "Gagal menyimpan perubahan. Coba lagi.",
+            error instanceof Error && error.message ? error.message : "Could not save changes. Try again.",
           );
         } finally {
           setPending(false);
@@ -281,8 +283,12 @@ export function CrudForm<T extends CrudRecord>({
                     pending ||
                     (!!field.dependsOn && !currentValue(field.dependsOn))
                   }
-                  placeholder={field.required ? "Pilih…" : "Tanpa parent"}
-                  emptyLabel={field.required ? undefined : "Tanpa parent"}
+                  placeholder={
+                    field.required ? "Select…" : (field.emptyLabel ?? "No parent")
+                  }
+                  emptyLabel={
+                    field.required ? undefined : (field.emptyLabel ?? "No parent")
+                  }
                   onValueChange={(next) => {
                     setPicked((current) => ({
                       ...current,

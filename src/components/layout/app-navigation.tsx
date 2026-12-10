@@ -1,7 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { HouseIcon, PanelsTopLeftIcon, UsersRoundIcon } from "lucide-react";
+import {
+  HouseIcon,
+  PanelsTopLeftIcon,
+  ReceiptTextIcon,
+  UsersRoundIcon,
+} from "lucide-react";
 
 export type NavigationItem = {
   title: string;
@@ -32,6 +37,11 @@ const mainNavigation: NavigationSection[] = [
         items: [{ title: "Main", url: "/dashboard/main", icon: <HouseIcon /> }],
       },
       { title: "Employee", url: "/employee", icon: <UsersRoundIcon /> },
+      {
+        title: "Sales Invoice",
+        url: "/sales-invoice",
+        icon: <ReceiptTextIcon />,
+      },
     ],
   },
 ];

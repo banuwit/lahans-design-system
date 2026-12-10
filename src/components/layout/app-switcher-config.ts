@@ -6,8 +6,10 @@
 export type AppTheme = {
   id: string;
   name: string;
-  /** Primary color di tema terang (hex). */
+  /** Primary color (tombol, fokus, aksen): warna terang aplikasi (hex). */
   primary: string;
+  /** Warna teks di atas primary; default putih. */
+  primaryForeground?: string;
   /** Persentase campuran putih untuk tema gelap agar tetap kontras di latar gelap. */
   darkLift: number;
   /**
@@ -24,29 +26,31 @@ export const APPS: AppTheme[] = [
   {
     id: "lens",
     name: "Lahans Lens",
-    primary: "#8E222B",
-    darkLift: 30,
+    primary: "#E92229",
+    darkLift: 10,
     sidebar: { light: "#E92229", dark: "#8E222B" },
   },
   {
     id: "impact",
     name: "Lahans Impact",
-    primary: "#A08005",
-    darkLift: 15,
+    primary: "#F8C212",
+    // Putih di atas kuning hanya ~1,6:1; teks gelap ~11:1.
+    primaryForeground: "#18181b",
+    darkLift: 0,
     sidebar: { light: "#F8C212", dark: "#A08005" },
   },
   {
     id: "builder",
     name: "Lahans Builder",
-    primary: "#021335",
-    darkLift: 55,
+    primary: "#203468",
+    darkLift: 40,
     sidebar: { light: "#203468", dark: "#021335" },
   },
   {
     id: "connect",
     name: "Lahans Connect",
-    primary: "#003C1C",
-    darkLift: 45,
+    primary: "#006A3B",
+    darkLift: 25,
     sidebar: { light: "#006A3B", dark: "#003C1C" },
   },
 ];
@@ -64,9 +68,11 @@ export function appThemeVariables(app: AppTheme): Record<string, string> {
   return {
     "--app-primary-light": app.primary,
     "--app-primary-dark": dark,
-    "--app-primary-text-light": app.primary,
+    // Teks berwarna primary di atas latar terang memakai warna gelap aplikasi agar
+    // tetap terbaca (mis. kuning Impact tidak terbaca di atas putih).
+    "--app-primary-text-light": app.sidebar.dark,
     "--app-primary-text-dark": `color-mix(in oklch, ${app.primary} ${Math.max(100 - app.darkLift - 25, 20)}%, white)`,
-    "--app-primary-foreground": "#fff",
+    "--app-primary-foreground": app.primaryForeground ?? "#fff",
     "--app-sidebar-light": app.sidebar.light,
     "--app-sidebar-dark": app.sidebar.dark,
   };
