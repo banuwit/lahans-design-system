@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import type { AgendaItem } from "../types/dashboard";
 import { daysBetween, formatDayNumber, formatMonthShort } from "../utils/format";
@@ -11,15 +11,6 @@ export function AgendaPanel({ items, asOf }: { items: readonly AgendaItem[]; asO
     <Card className="h-full min-w-0">
       <CardHeader>
         <CardTitle>Coming up</CardTitle>
-        <CardDescription>Next {items.length} dates across the company</CardDescription>
-        <CardAction>
-          <Link
-            href="/calendar"
-            className="text-sm text-primary-text underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            Calendar
-          </Link>
-        </CardAction>
       </CardHeader>
       <CardContent>
         <ol className="relative flex flex-col gap-4 before:absolute before:top-2 before:bottom-2 before:left-[1.375rem] before:w-px before:bg-border">

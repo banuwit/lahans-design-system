@@ -24,10 +24,8 @@ export function WorkforceByDivision() {
   return (
     <RankedBars
       title="Workforce by division"
-      description={`${active.length} active of ${data.length} employees on record`}
       items={items}
       format={(value) => `${value}`}
-      link={{ href: "/dashboard/hris", label: "HRIS" }}
       emptyText="No active employees yet. Add them on the Employee page."
     />
   );

@@ -22,9 +22,9 @@ import {
 export const employeeColumns: CrudColumn<Employee>[] = [
   {
     key: "name",
-    label: "Employee",
+    label: "Name",
     value: (row) => row.name,
-    width: 230,
+    width: 180,
     render: (row) => (
       <div className="flex items-center gap-3">
         <span

@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { EllipsisIcon, EyeIcon, PrinterIcon } from "lucide-react";
+import { EllipsisVerticalIcon, EyeIcon, PrinterIcon } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
@@ -26,6 +26,46 @@ import { salesInvoicePrintPath } from "../utils/sales-invoice-path";
 const amountCell = (value: number) => (
   <span className="block text-right tabular-nums">{formatAmount(value)}</span>
 );
+
+
+/** Menu aksi baris (View, Print); tampil di kanan kolom Number. */
+function RowActions({
+  row,
+  onView,
+}: {
+  row: SalesInvoice;
+  onView: (row: SalesInvoice) => void;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`Actions for ${row.number}`}
+          />
+        }
+      >
+        <EllipsisVerticalIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => onView(row)}>
+          <EyeIcon />
+          View
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          render={
+            <a href={salesInvoicePrintPath(row.id)} target="_blank" rel="noopener" />
+          }
+        >
+          <PrinterIcon />
+          Print
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export function createSalesInvoiceColumns({
   onView,
@@ -56,9 +96,15 @@ export function createSalesInvoiceColumns({
         <DataGridHeaderSort column={column} title="Number" />
       ),
       cell: ({ row }) => (
-        <div className="min-w-40">
-          <p className="font-semibold tabular-nums">{row.original.number}</p>
-          <p className="text-xs text-muted-foreground">{row.original.branch}</p>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-40">
+            <p className="font-semibold tabular-nums">{row.original.number}</p>
+            <p className="text-xs text-muted-foreground">{row.original.branch}</p>
+          </div>
+          {/* -me-2 membatalkan padding sel agar tombol menempel ke border kanan. */}
+          <div className="-me-2 shrink-0">
+            <RowActions row={row.original} onView={onView} />
+          </div>
         </div>
       ),
     },
@@ -189,47 +235,6 @@ export function createSalesInvoiceColumns({
           </span>
         );
       },
-    },
-    {
-      id: "actions",
-      header: () => <span className="sr-only">Actions</span>,
-      enableSorting: false,
-      enableHiding: false,
-      cell: ({ row }) => (
-        <div className="flex justify-end">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Actions for ${row.original.number}`}
-                />
-              }
-            >
-              <EllipsisIcon />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => onView(row.original)}>
-                <EyeIcon />
-                View
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                render={
-                  <a
-                    href={salesInvoicePrintPath(row.original.id)}
-                    target="_blank"
-                    rel="noopener"
-                  />
-                }
-              >
-                <PrinterIcon />
-                Print
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      ),
     },
   ];
 }

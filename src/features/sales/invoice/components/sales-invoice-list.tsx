@@ -8,6 +8,7 @@ import type {
 } from "@tanstack/react-table";
 
 import { DataGridClient } from "@/components/data-grid/data-grid-client";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Card, CardContent } from "@/components/ui/card";
 import type { SalesInvoice } from "../types/sales-invoice";
 import { salesInvoices } from "../utils/sales-invoice-data";
@@ -26,6 +27,8 @@ const statusOptions = Object.entries(statusLabels).map(([value, label]) => ({
   value,
 }));
 
+const NO_PINNING: ColumnPinningState = { start: [], end: [] };
+
 /** Tabel sales invoice; dirender di tab "Sales Invoice" halaman Sales. */
 export function SalesInvoiceList() {
   const [viewing, setViewing] = useState<SalesInvoice | null>(null);
@@ -40,7 +43,9 @@ export function SalesInvoiceList() {
     status: false,
   });
   const [order, setOrder] = useState<ColumnOrderState>([]);
-  // No dan Number tetap terlihat saat tabel di-scroll horizontal.
+  // Desktop: No dan Number tetap terlihat saat tabel di-scroll horizontal.
+  // HP: tanpa pin, karena kolom pin memakan hampir seluruh lebar layar.
+  const isMobile = useIsMobile();
   const [pinning, setPinning] = useState<ColumnPinningState>({
     start: ["no", "number"],
     end: [],
@@ -57,7 +62,7 @@ export function SalesInvoiceList() {
             columnState={{
               visibility,
               order,
-              pinning,
+              pinning: isMobile ? NO_PINNING : pinning,
               onVisibilityChange: setVisibility,
               onOrderChange: setOrder,
               onPinningChange: setPinning,

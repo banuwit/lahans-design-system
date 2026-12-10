@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 import type { ActionItem, StatusTone } from "../types/dashboard";
@@ -26,9 +26,6 @@ export function ActionQueue({ items }: { items: readonly ActionItem[] }) {
     <Card id="action-queue" className="h-full min-w-0 scroll-mt-24 gap-0">
       <CardHeader className="pb-4">
         <CardTitle>Action queue</CardTitle>
-        <CardDescription>
-          {items.length} {items.length === 1 ? "item" : "items"} across Sales, HR, and Payroll
-        </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
         <ul className="flex flex-col border-t">

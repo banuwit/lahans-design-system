@@ -51,8 +51,7 @@ type LeaveView = "table" | "calendar";
 type Panel =
   | { mode: "create" }
   | { mode: "edit"; id: string }
-  /** `readOnly`: hanya lihat detail (dari kalender), tanpa aksi review/edit. */
-  | { mode: "view"; id: string; focus?: "reject"; readOnly?: boolean };
+  | { mode: "view"; id: string; focus?: "reject" };
 
 const panelText: Record<Panel["mode"], { title: string; description: string }> =
   {
@@ -179,7 +178,7 @@ export function LeavePage() {
           onClick={() => open({ mode: "create" })}
         >
           <PlusIcon data-icon="inline-start" />
-          New request
+          Add New
         </Button>
       </PageHeading>
 
@@ -280,9 +279,7 @@ export function LeavePage() {
                 <LeaveCalendar
                   rows={visible}
                   today={today}
-                  onOpen={(row) =>
-                    open({ mode: "view", id: row.id, readOnly: true })
-                  }
+                  onOpen={(row) => open({ mode: "view", id: row.id })}
                 />
               ) : (
                 <Skeleton className="h-[28rem] w-full rounded-lg" />
@@ -299,23 +296,19 @@ export function LeavePage() {
           if (!next) close();
         }}
         title={text.title}
-        description={
-          viewing?.readOnly
-            ? "Details of this leave request."
-            : text.description
-        }
+        description={text.description}
         finalFocus={returnFocus}
       >
         {viewing && current && (
           <LeaveDetail
             key={viewing.id}
             row={current}
-            error={error}
-            readOnly={viewing.readOnly}
+            error={pendingDelete ? "" : error}
             initialFocus={viewing.focus}
             onApprove={(note) => review(current, "approved", note)}
             onReject={(note) => review(current, "rejected", note)}
             onEdit={() => open({ mode: "edit", id: current.id })}
+            onDelete={() => onAction("delete", current)}
           />
         )}
       </CrudDialog>
@@ -401,6 +394,7 @@ export function LeavePage() {
                 ) {
                   setNotice("Leave request deleted.");
                   setPendingDelete(null);
+                  if (panel?.mode === "view") dismiss();
                 }
               }}
             >

@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon, XIcon } from "lucide-react";
 
 import {
   type NavigationItem,
   useAppNavigation,
 } from "@/components/layout/app-navigation";
-import { filterMenuTree } from "@/components/layout/menu-search-tree";
-import { Button } from "@/components/ui/button";
+import { filterNavigation } from "@/components/layout/menu-search-tree";
 import {
   Command,
   CommandDialog,
@@ -20,6 +19,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
+import { useSidebar } from "@/components/ui/sidebar";
 
 function MenuTree({
   items,
@@ -52,19 +52,25 @@ function MenuTree({
   );
 }
 
-export function MenuSearch({ iconOnly = false }: { iconOnly?: boolean }) {
+/**
+ * Pencarian menu di sidebar. Sidebar terbuka: input yang memfilter menu di bawahnya
+ * (`query` dipegang AppSidebar). ⌘K, atau ikon saat sidebar diciutkan: dialog pencarian.
+ */
+export function MenuSearch({
+  query,
+  onQueryChange,
+  firstMatchUrl,
+}: {
+  query: string;
+  onQueryChange: (query: string) => void;
+  /** URL hasil pertama filter sidebar; dibuka dengan Enter. */
+  firstMatchUrl?: string;
+}) {
   const navigation = useAppNavigation();
+  const { state, isMobile } = useSidebar();
+  const collapsed = state === "collapsed" && !isMobile;
   const [search, setSearch] = useState("");
-  const menuGroups = navigation
-    .map((section) => ({
-      title: section.title,
-      items: filterMenuTree(
-        section.items,
-        search,
-        section.title.toLowerCase().includes(search.trim().toLowerCase()),
-      ),
-    }))
-    .filter((section) => section.items.length > 0);
+  const menuGroups = filterNavigation(navigation, search);
 
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -83,24 +89,57 @@ export function MenuSearch({ iconOnly = false }: { iconOnly?: boolean }) {
 
   return (
     <>
-      <Button
-        type="button"
-        variant="link"
-        size={iconOnly ? "icon-xs" : "default"}
-        aria-label="Search page"
-        className="px-0! font-normal text-muted-foreground hover:no-underline"
-        onClick={() => setOpen(true)}
-      >
-        <SearchIcon data-icon="inline-start" />
-        {!iconOnly && (
-          <span className="hidden items-center gap-2 sm:inline-flex">
-            Search page...
-            <Kbd className="border px-1.5 text-[10px]">
+      {collapsed ? (
+        <button
+          type="button"
+          aria-label="Search page"
+          title="Search page (⌘K)"
+          className="flex size-8 items-center justify-center self-center rounded-lg bg-white/10 text-sidebar-foreground/80 outline-none ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring [&_svg]:size-4"
+          onClick={() => setOpen(true)}
+        >
+          <SearchIcon />
+        </button>
+      ) : (
+        <div className="relative">
+          <SearchIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-sidebar-foreground/70"
+          />
+          <input
+            type="text"
+            role="searchbox"
+            aria-label="Search page"
+            placeholder="Search page..."
+            value={query}
+            autoComplete="off"
+            className="h-9 w-full rounded-lg bg-white/10 pr-14 pl-9 text-sm text-sidebar-foreground outline-none ring-1 ring-white/15 transition-colors placeholder:text-sidebar-foreground/70 hover:bg-white/15 focus-visible:bg-white/15 focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+            onChange={(event) => onQueryChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && query) {
+                event.preventDefault();
+                onQueryChange("");
+              } else if (event.key === "Enter" && firstMatchUrl) {
+                router.push(firstMatchUrl);
+                onQueryChange("");
+              }
+            }}
+          />
+          {query ? (
+            <button
+              type="button"
+              aria-label="Clear search"
+              className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/80 outline-none hover:bg-white/15 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring [&_svg]:size-3.5"
+              onClick={() => onQueryChange("")}
+            >
+              <XIcon />
+            </button>
+          ) : (
+            <Kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 border-white/20 bg-transparent px-1.5 text-[10px] text-sidebar-foreground/70">
               <span className="text-xs">⌘</span>K
             </Kbd>
-          </span>
-        )}
-      </Button>
+          )}
+        </div>
+      )}
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command shouldFilter={false}>
           <CommandInput

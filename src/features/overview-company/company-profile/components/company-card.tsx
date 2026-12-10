@@ -10,7 +10,7 @@ import { RichText } from "./rich-text";
 
 /**
  * Company entry on the profile list: logo on a white stage beside the name,
- * role, and tagline, so a company can be recognised before opening it.
+ * legal name, and tagline, so a company can be recognised before opening it.
  */
 export function CompanyCard({ company }: { company: CompanyProfile }) {
   return (
@@ -29,12 +29,12 @@ export function CompanyCard({ company }: { company: CompanyProfile }) {
           />
         </div>
         <div className="flex min-w-0 flex-col gap-1.5 border-l p-5">
-          <h3 className="font-heading text-lg leading-snug font-semibold tracking-tight">
-            {company.name}
-          </h3>
-          <p className="text-sm font-medium text-primary-text">
-            {company.role}
-          </p>
+          <div>
+            <h3 className="font-heading text-lg leading-snug font-semibold tracking-tight">
+              {company.name}
+            </h3>
+            <p className="text-sm text-muted-foreground">{company.legalName}</p>
+          </div>
           <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
             <RichText text={company.tagline} />
           </p>

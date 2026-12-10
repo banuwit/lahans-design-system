@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckIcon, PencilIcon, XIcon } from "lucide-react";
+import { CheckIcon, PencilIcon, Trash2Icon, XIcon } from "lucide-react";
 
 import { PersonAvatar } from "@/components/person-avatar";
 import { StatusBadge } from "@/components/status-badge";
@@ -19,31 +19,30 @@ import {
 } from "../utils/leave-options";
 
 /**
- * Isi sheet mode detail: data pengajuan dan, selama Pending, catatan reviewer
+ * Isi dialog detail: data pengajuan dan, selama Pending, catatan reviewer
  * dengan tombol Approve/Reject di footer.
  */
 export function LeaveDetail({
   row,
   error,
   initialFocus,
-  readOnly,
   onApprove,
   onReject,
   onEdit,
+  onDelete,
 }: {
   row: LeaveRow;
   error: string;
   /** "reject" memfokuskan catatan, mis. saat dibuka dari aksi Reject di tabel. */
   initialFocus?: "reject";
-  /** Hanya tampilkan data (mis. dari kalender): tanpa catatan, Approve/Reject, dan Edit. */
-  readOnly?: boolean;
   onApprove: (note: string) => void;
   onReject: (note: string) => void;
   onEdit: () => void;
+  onDelete: () => void;
 }) {
   const [note, setNote] = useState("");
   const [noteError, setNoteError] = useState("");
-  const reviewable = row.status === "pending" && !readOnly;
+  const reviewable = row.status === "pending";
   const facts = [
     {
       label: "Leave type",
@@ -157,6 +156,13 @@ export function LeaveDetail({
         <div className="flex flex-wrap items-center gap-2 border-t p-4">
           <Button variant="ghost" onClick={onEdit}>
             <PencilIcon data-icon="inline-start" /> Edit
+          </Button>
+          <Button
+            variant="ghost"
+            className="text-destructive hover:text-destructive"
+            onClick={onDelete}
+          >
+            <Trash2Icon data-icon="inline-start" /> Delete
           </Button>
           <div className="ml-auto flex gap-2">
             <Button

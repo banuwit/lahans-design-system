@@ -8,11 +8,14 @@ import type {
 } from "@tanstack/react-table";
 
 import { DataGridClient } from "@/components/data-grid/data-grid-client";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Card, CardContent } from "@/components/ui/card";
 import type { SalesReturn } from "../types/sales-return";
 import { salesReturns } from "../utils/sales-return-data";
 import { createSalesReturnColumns } from "./sales-return-columns";
 import { SalesReturnViewDialog } from "./sales-return-view-dialog";
+
+const NO_PINNING: ColumnPinningState = { start: [], end: [] };
 
 /** Tabel sales return; dirender di tab "Sales Return" halaman Sales. */
 export function SalesReturnList() {
@@ -23,7 +26,9 @@ export function SalesReturnList() {
   );
   const [visibility, setVisibility] = useState<ColumnVisibilityState>({});
   const [order, setOrder] = useState<ColumnOrderState>([]);
-  // No dan Number tetap terlihat saat tabel di-scroll horizontal.
+  // Desktop: No dan Number tetap terlihat saat tabel di-scroll horizontal.
+  // HP: tanpa pin, karena kolom pin memakan hampir seluruh lebar layar.
+  const isMobile = useIsMobile();
   const [pinning, setPinning] = useState<ColumnPinningState>({
     start: ["no", "number"],
     end: [],
@@ -39,7 +44,7 @@ export function SalesReturnList() {
             columnState={{
               visibility,
               order,
-              pinning,
+              pinning: isMobile ? NO_PINNING : pinning,
               onVisibilityChange: setVisibility,
               onOrderChange: setOrder,
               onPinningChange: setPinning,

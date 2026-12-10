@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { SearchFilter } from "@/components/filter/search-filter";
 import { SelectFilter } from "@/components/filter/select-filter";
+import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { LeaveRow } from "../types/leave";
 import { countByStatus, type LeaveFilters } from "../utils/leave-filter";
@@ -86,9 +87,12 @@ export function LeaveToolbar({
             >
               {option.label}
               {ready && (
-                <span className="text-xs text-muted-foreground tabular-nums">
+                <Badge
+                  variant="secondary"
+                  className="h-4.5 min-w-5 px-1.5 tabular-nums in-aria-pressed:bg-background"
+                >
                   {counts[option.value]}
-                </span>
+                </Badge>
               )}
             </ToggleGroupItem>
           ))}

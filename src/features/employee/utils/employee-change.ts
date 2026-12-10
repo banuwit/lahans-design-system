@@ -5,6 +5,15 @@ export function applyEmployeeChange(
   current: Employee[],
   change: EmployeeChange,
 ): Employee[] {
+  if (change.type === "import") {
+    const next = [...current];
+    for (const record of change.records) {
+      const index = next.findIndex((item) => item.id === record.id);
+      if (index === -1) next.push(record);
+      else next[index] = record;
+    }
+    return assertUnique(next);
+  }
   const record = change.type === "save" ? change.record : null;
   const id = record?.id ?? (change.type === "delete" ? change.id : "");
   const existing = current.find((item) => item.id === id);
@@ -25,6 +34,10 @@ export function applyEmployeeChange(
       ? [...current, record]
       : current.map((item) => (item.id === id ? record : item))
     : current.filter((item) => item.id !== id);
+  return assertUnique(next);
+}
+
+function assertUnique(next: Employee[]) {
   if (new Set(next.map((item) => item.employeeId)).size !== next.length)
     throw new Error("Employee ID is already in use. Use another value.");
   if (new Set(next.map((item) => item.email)).size !== next.length)

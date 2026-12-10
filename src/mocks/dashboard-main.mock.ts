@@ -30,14 +30,27 @@ export const previousMonthDailySales = [
   86, 91, 77, 83, 98, 92, 85, 99, 108, 76, 72,
 ] as const;
 
+/**
+ * Penjualan bulanan dalam juta Rupiah. Tahun lalu lengkap (Jan–Des); tahun ini
+ * baru Jan–Okt, karena November dihitung dari `previousMonthDailySales` dan
+ * Desember dari invoice yang berjalan.
+ */
+export const monthlySalesPreviousYear = [
+  1850, 1790, 1960, 2040, 2110, 1980, 2150, 2230, 2190, 2310, 2380, 2620,
+] as const;
+
+export const monthlySalesThisYear = [
+  2120, 2010, 2240, 2310, 2380, 2290, 2460, 2530, 2480, 2590,
+] as const;
+
 export const dashboardAgenda = [
   {
     id: "agenda-town-hall",
     date: "2026-12-11",
     title: "Town hall akhir tahun",
     detail: "Pengumuman untuk semua cabang, 09.00 di Kantor Pusat Bandung",
-    module: "Pengumuman",
-    href: "/pengumuman",
+    module: "Announcements",
+    href: "/announcements",
   },
   {
     id: "agenda-k3",

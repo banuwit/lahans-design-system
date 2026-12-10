@@ -1,19 +1,24 @@
 "use client";
 
 import { MoonIcon, PanelLeftIcon, PanelRightIcon, SunIcon } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 
 import { AppSwitcher } from "@/components/layout/app-switcher";
-import { MenuSearch } from "@/components/layout/menu-search";
 import { NavUser, type NavUserData } from "@/components/layout/nav-user";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
-export function AppHeaderActions({ user }: { user: NavUserData }) {
+type AppHeaderProps = {
+  user: NavUserData;
+  /** Slot tombol notifikasi (diisi dari layout agar layout shared tidak import feature). */
+  notifications?: ReactNode;
+};
+
+export function AppHeaderActions({ user, notifications }: AppHeaderProps) {
   return (
     <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
-      <AppSwitcher />
+      {notifications}
       {/* TODO: theme belum dipersist; akan diatur oleh fitur preferences baru. */}
       <Button
         variant="ghost"
@@ -69,7 +74,7 @@ function useScrolled() {
   );
 }
 
-export function AppSidebarHeader({ user }: { user: NavUserData }) {
+export function AppSidebarHeader({ user, notifications }: AppHeaderProps) {
   const scrolled = useScrolled();
 
   return (
@@ -87,8 +92,8 @@ export function AppSidebarHeader({ user }: { user: NavUserData }) {
         className="flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 transition-[width,height,background-color,box-shadow] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
       >
         <AppSidebarTrigger className="-ml-1" />
-        <MenuSearch />
-        <AppHeaderActions user={user} />
+        <AppSwitcher />
+        <AppHeaderActions user={user} notifications={notifications} />
       </header>
     </div>
   );

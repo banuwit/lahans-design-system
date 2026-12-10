@@ -115,13 +115,7 @@ export function CrudForm<T extends CrudRecord>({
       </Button>
       <Button type="submit" disabled={pending}>
         {pending && <Spinner data-icon="inline-start" />}
-        {layout === "panel"
-          ? "Save"
-          : record
-            ? "Save changes"
-            : layout === "sheet"
-              ? "Add"
-              : "Save"}
+        Save
       </Button>
     </>
   );

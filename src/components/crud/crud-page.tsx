@@ -7,11 +7,14 @@ import { cn } from "@/lib/utils";
 
 export function CrudPage({
   title,
+  currentPage = title,
   actions,
   children,
   sidePanel,
 }: {
   title: string;
+  /** Last breadcrumb item; defaults to the title. */
+  currentPage?: string;
   actions?: ReactNode;
   children: ReactNode;
   sidePanel?: ReactNode;
@@ -52,7 +55,7 @@ export function CrudPage({
         <AppBody>
           <PageHeading
             title={title}
-            currentPage={title}
+            currentPage={currentPage}
           >
             {actions}
           </PageHeading>
@@ -64,14 +67,15 @@ export function CrudPage({
           data-slot="crud-side-panel"
           inert={!open}
           className={cn(
-            "order-first w-full min-w-0 shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out motion-reduce:transition-none md:sticky md:top-12 md:order-last",
+            "order-first w-full min-w-0 shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out motion-reduce:transition-none md:sticky md:top-14 md:order-last",
             open && visible ? "md:w-[min(28rem,45cqw)]" : "md:w-0",
             open
               ? "max-md:animate-in max-md:fade-in max-md:duration-200"
               : "max-md:hidden",
           )}
         >
-          <div className="md:ml-auto md:w-[min(28rem,45cqw)]">
+          {/* The gap keeps the floating panel off the viewport edge (header/sidebar inset). */}
+          <div className="md:ml-auto md:w-[min(28rem,45cqw)] md:pt-2 md:pr-2 md:pb-2">
             {lastPanel}
           </div>
         </div>

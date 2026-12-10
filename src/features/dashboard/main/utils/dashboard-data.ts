@@ -82,6 +82,52 @@ export function salesSummary(
   };
 }
 
+export type MonthlySalesPoint = {
+  month: string;
+  /** Bulan yang sudah selesai tahun ini. */
+  current?: number;
+  previous: number;
+  /** Proyeksi bulan berjalan; hanya ada di satu titik. */
+  projected?: number;
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/**
+ * Tren penjualan bulanan tahun ini dibanding tahun lalu. Bulan yang sudah
+ * selesai digambar penuh; bulan berjalan hanya berupa proyeksi sesuai laju
+ * harian, supaya tidak tampak seperti penurunan.
+ */
+export function monthlySalesTrend(
+  thisYearMillions: readonly number[],
+  previousYearMillions: readonly number[],
+  lastFullMonthDailyMillions: readonly number[],
+  currentMonthProjection: number,
+) {
+  const lastFullMonth = lastFullMonthDailyMillions.reduce((sum, value) => sum + value, 0);
+  const done = [...thisYearMillions, lastFullMonth].map((value) => value * MILLION);
+  const previous = previousYearMillions.map((value) => value * MILLION);
+  const points: MonthlySalesPoint[] = previous.map((value, index) => ({
+    month: MONTHS[index]!,
+    previous: value,
+    current: done[index],
+    projected: index === done.length ? currentMonthProjection : undefined,
+  }));
+  const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
+  const total = sum(done);
+  const previousTotal = sum(previous.slice(0, done.length));
+  const previousSameMonth = previous[done.length] ?? 0;
+  return {
+    points,
+    total,
+    growth: previousTotal ? total / previousTotal - 1 : 0,
+    average: done.length ? total / done.length : 0,
+    monthsDone: done.length,
+    projectedMonth: MONTHS[done.length] ?? "",
+    projectedGrowth: previousSameMonth ? currentMonthProjection / previousSameMonth - 1 : 0,
+  };
+}
+
 export function receivablesSummary(invoices: readonly SalesInvoice[]) {
   const open = invoices.filter((invoice) => outstandingOf(invoice) > 0);
   const overLimit = open

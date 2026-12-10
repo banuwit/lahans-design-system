@@ -32,12 +32,18 @@ import { createAttendanceColumns } from "./attendance-columns";
 import { AttendanceCheckInList } from "./attendance-checkin-list";
 import { AttendanceDetailPanel } from "./attendance-detail-panel";
 import { AttendanceSummary } from "./attendance-summary";
-import { AttendanceToolbar } from "./attendance-toolbar";
+import {
+  AttendanceBranchFilter,
+  AttendanceToolbar,
+} from "./attendance-toolbar";
 
 // MapLibre butuh window dan WebGL, jadi peta hanya dirender di browser.
 const AttendanceMap = dynamic(
   () => import("./attendance-map").then((module) => module.AttendanceMap),
-  { ssr: false, loading: () => <Skeleton className="h-full w-full rounded-xl" /> },
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-full w-full rounded-xl" />,
+  },
 );
 
 type AttendanceView = "map" | "table";
@@ -49,11 +55,19 @@ export function AttendancePage() {
   const { records, ready } = useAttendance(date);
 
   // Satu set filter untuk kedua tab.
-  const [filters, setFilters] = useState<AttendanceFilters>(emptyAttendanceFilters);
+  const [filters, setFilters] = useState<AttendanceFilters>(
+    emptyAttendanceFilters,
+  );
   const filtered = hasAttendanceFilters(filters);
-  const rows = useMemo(() => filterAttendance(records, filters), [records, filters]);
+  const rows = useMemo(
+    () => filterAttendance(records, filters),
+    [records, filters],
+  );
   const checkedIn = useMemo(
-    () => rows.filter((record): record is CheckedInRecord => record.checkIn !== null),
+    () =>
+      rows.filter(
+        (record): record is CheckedInRecord => record.checkIn !== null,
+      ),
     [rows],
   );
 
@@ -61,37 +75,38 @@ export function AttendancePage() {
   // Bright sesuai permintaan; tema gelap memakai basemap gelap agar tidak menyilaukan.
   const basemap = dark ? "dark" : "bright";
 
-  const [view, setView] = useState<AttendanceView>("map");
+  const [view, setView] = useState<AttendanceView>("table");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = checkedIn.find((record) => record.employee.id === selectedId) ?? null;
+  const selected =
+    checkedIn.find((record) => record.employee.id === selectedId) ?? null;
 
   /** Dari tabel: pindah ke tab Map dan buka pegawai itu. */
   const locate = (employeeId: string) => {
     setSelectedId(employeeId);
     setView("map");
   };
-  const columns = useMemo(() => createAttendanceColumns({ onLocate: locate }), []);
+  const columns = useMemo(
+    () => createAttendanceColumns({ onLocate: locate }),
+    [],
+  );
   const [visibility, setVisibility] = useState<ColumnVisibilityState>({});
   const [order, setOrder] = useState<ColumnOrderState>([]);
-  const [pinning, setPinning] = useState<ColumnPinningState>({ start: [], end: [] });
+  const [pinning, setPinning] = useState<ColumnPinningState>({
+    start: [],
+    end: [],
+  });
 
   const dateLabel = date ? formatAttendanceDate(date) : "";
 
   return (
     <AppBody>
       <PageHeading title="Attendance" currentPage="Attendance">
-        <FormDatePicker
-          value={date}
-          onValueChange={(value) => {
-            if (!value) return;
-            setPicked(value);
+        <AttendanceBranchFilter
+          value={filters.branch}
+          onValueChange={(branch) => {
+            setFilters({ ...filters, branch });
             setSelectedId(null);
           }}
-          maxDate={today}
-          fromYear={2018}
-          toYear={Number(today.slice(0, 4)) || 2026}
-          aria-label="Attendance date"
-          className="w-44"
         />
       </PageHeading>
 
@@ -105,20 +120,33 @@ export function AttendancePage() {
             className="min-w-0 gap-4"
           >
             <AttendanceToolbar
-              records={records}
-              ready={ready}
               value={filters}
               onValueChange={(next) => {
                 setFilters(next);
                 setSelectedId(null);
               }}
+              dateFilter={
+                <FormDatePicker
+                  value={date}
+                  onValueChange={(value) => {
+                    if (!value) return;
+                    setPicked(value);
+                    setSelectedId(null);
+                  }}
+                  maxDate={today}
+                  fromYear={2018}
+                  toYear={Number(today.slice(0, 4)) || 2026}
+                  aria-label="Attendance date"
+                  className="w-full sm:w-44"
+                />
+              }
               end={
                 <TabsList aria-label="Attendance view">
-                  <TabsTrigger value="map" className="px-3">
-                    <MapIcon /> Map
-                  </TabsTrigger>
                   <TabsTrigger value="table" className="px-3">
                     <TableIcon /> Table
+                  </TabsTrigger>
+                  <TabsTrigger value="map" className="px-3">
+                    <MapIcon /> Map
                   </TabsTrigger>
                 </TabsList>
               }
@@ -151,7 +179,10 @@ export function AttendancePage() {
               >
                 <CardContent className="flex min-h-0 flex-1 flex-col">
                   {selected ? (
-                    <AttendanceDetailPanel record={selected} onBack={() => setSelectedId(null)} />
+                    <AttendanceDetailPanel
+                      record={selected}
+                      onBack={() => setSelectedId(null)}
+                    />
                   ) : (
                     <AttendanceCheckInList
                       records={checkedIn}
@@ -201,7 +232,9 @@ export function AttendancePage() {
                       : "Belum ada data absensi"
                 }
                 emptyDescription={
-                  filtered ? "Coba nama pegawai lain atau ubah filter." : undefined
+                  filtered
+                    ? "Coba nama pegawai lain atau ubah filter."
+                    : undefined
                 }
               />
             </TabsContent>

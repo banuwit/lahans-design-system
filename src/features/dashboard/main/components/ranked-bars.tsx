@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import type { RankedValue } from "../types/dashboard";
 
@@ -11,18 +10,14 @@ import type { RankedValue } from "../types/dashboard";
  */
 export function RankedBars({
   title,
-  description,
   items,
   format,
-  link,
   emptyText = "No data yet.",
   footer,
 }: {
   title: string;
-  description: string;
   items: readonly RankedValue[];
   format: (value: number) => string;
-  link: { href: string; label: string };
   emptyText?: string;
   footer?: ReactNode;
 }) {
@@ -32,15 +27,6 @@ export function RankedBars({
     <Card className="h-full min-w-0">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-        <CardAction>
-          <Link
-            href={link.href}
-            className="text-sm text-primary-text underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {link.label}
-          </Link>
-        </CardAction>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
         {items.length === 0 ? (

@@ -1,0 +1,17 @@
+/* React Flow follows the app theme inside the chart only. */
+.org-chart {
+  --xy-background-color: transparent;
+  --xy-node-color: var(--foreground);
+  --xy-edge-stroke: var(--border);
+  --xy-attribution-background-color: color-mix(in oklab, var(--background) 80%, transparent);
+}
+
+/* View only: handles are anchor points for the lines, not drag targets. */
+.org-chart .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.org-chart .react-flow__attribution a {
+  color: var(--muted-foreground);
+}

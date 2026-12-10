@@ -1,4 +1,7 @@
-import type { NavigationItem } from "@/components/layout/app-navigation";
+import type {
+  NavigationItem,
+  NavigationSection,
+} from "@/components/layout/app-navigation";
 
 export function filterMenuTree(
   items: NavigationItem[],
@@ -17,4 +20,22 @@ export function filterMenuTree(
 
     return item.url.startsWith("/") && matches ? [item] : [];
   });
+}
+
+/** Section yang judulnya cocok menampilkan seluruh menunya; selain itu hanya menu yang cocok. */
+export function filterNavigation(
+  navigation: NavigationSection[],
+  search: string,
+): NavigationSection[] {
+  const query = search.trim().toLowerCase();
+  return navigation
+    .map((section) => ({
+      ...section,
+      items: filterMenuTree(
+        section.items,
+        query,
+        section.title.toLowerCase().includes(query),
+      ),
+    }))
+    .filter((section) => section.items.length > 0);
 }

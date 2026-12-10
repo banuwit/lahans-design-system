@@ -11,4 +11,6 @@ export type EmployeeChange =
       isNew: boolean;
       expectedUpdatedAt?: string;
     }
-  | { type: "delete"; id: string };
+  | { type: "delete"; id: string }
+  /** Import CSV: Employee ID yang sudah ada di-update, sisanya ditambahkan. */
+  | { type: "import"; records: Employee[] };

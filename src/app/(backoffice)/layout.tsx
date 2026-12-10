@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppSidebarHeader } from "@/components/layout/app-sidebar-header";
 import { appThemeScript } from "@/components/layout/app-switcher-config";
+import { NotificationCenter } from "@/features/notification/components/notification-center";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 // Placeholder sampai session auth tersedia.
@@ -24,7 +25,7 @@ export default function BackofficeLayout({
         </Suspense>
         <SidebarInset className="min-w-0">
           <Suspense fallback={<div className="h-12 shrink-0 border-b" />}>
-            <AppSidebarHeader user={user} />
+            <AppSidebarHeader user={user} notifications={<NotificationCenter />} />
           </Suspense>
           {children}
         </SidebarInset>

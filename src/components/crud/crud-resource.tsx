@@ -46,6 +46,7 @@ export function CrudResource<T extends CrudRecord>({
   actionsInFirstColumn,
   defaultPageSize,
   pageSizeOptions,
+  headerActions,
 }: {
   title: string;
   heading?: string;
@@ -80,6 +81,8 @@ export function CrudResource<T extends CrudRecord>({
   defaultPageSize?: number;
   /** Pilihan jumlah baris; lihat `CrudList`. */
   pageSizeOptions?: number[];
+  /** Tombol tambahan di header, di kiri tombol Add New (mis. dropdown Import/Export). */
+  headerActions?: ReactNode;
 }) {
   const [panel, setPanel] = useState<Panel<T> | null>(null);
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
@@ -132,9 +135,7 @@ export function CrudResource<T extends CrudRecord>({
             </div>
           ))}
           <div>
-            <dt className="text-xs text-muted-foreground">
-              Last updated
-            </dt>
+            <dt className="text-xs text-muted-foreground">Last updated</dt>
             <dd className="text-sm">
               {new Date(panel.record.updatedAt).toLocaleString("en-GB")}
             </dd>
@@ -202,31 +203,34 @@ export function CrudResource<T extends CrudRecord>({
         ) : undefined
       }
       actions={
-        pattern === "page" ? (
-          <Button
-            nativeButton={false}
-            render={<Link href={`${basePath}/new`} />}
-          >
-            <PlusIcon data-icon="inline-start" />
-            Add New
-          </Button>
-        ) : (
-          <Button
-            ref={newButton}
-            disabled={pattern !== "inline" && !!panel}
-            onClick={() => {
-              if (pattern === "inline" && dirty) {
-                setNextPanel({ mode: "create" });
-                setDiscard(true);
-              } else if (panel?.mode !== "create") {
-                open({ mode: "create" });
-              }
-            }}
-          >
-            <PlusIcon data-icon="inline-start" />
-            Add New
-          </Button>
-        )
+        <>
+          {headerActions}
+          {pattern === "page" ? (
+            <Button
+              nativeButton={false}
+              render={<Link href={`${basePath}/new`} />}
+            >
+              <PlusIcon data-icon="inline-start" />
+              Add New
+            </Button>
+          ) : (
+            <Button
+              ref={newButton}
+              disabled={pattern !== "inline" && !!panel}
+              onClick={() => {
+                if (pattern === "inline" && dirty) {
+                  setNextPanel({ mode: "create" });
+                  setDiscard(true);
+                } else if (panel?.mode !== "create") {
+                  open({ mode: "create" });
+                }
+              }}
+            >
+              <PlusIcon data-icon="inline-start" />
+              Add New
+            </Button>
+          )}
+        </>
       }
     >
       {error && (

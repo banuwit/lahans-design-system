@@ -120,14 +120,14 @@ export function createAttendanceColumns({
           <div className="flex justify-end">
             <Button
               variant="ghost"
-              size="icon"
-              aria-label={`Show ${row.original.employee.name} on map`}
+              size="sm"
               onClick={(event) => {
                 event.stopPropagation();
                 onLocate(row.original.employee.id);
               }}
             >
-              <MapPinIcon />
+              <MapPinIcon data-icon="inline-start" />
+              Show on map
             </Button>
           </div>
         ) : null,

@@ -12,6 +12,7 @@ import {
 } from "../utils/employee-filter";
 import { EMPLOYEE_BASE_PATH } from "../utils/employee-options";
 import { employeeColumns } from "./employee-columns";
+import { EmployeeDataActions } from "./employee-data-actions";
 import { EmployeeFilterBar } from "./employee-filters";
 import { EmployeeForm } from "./employee-form";
 import { EmployeeStatusToggle } from "./employee-status-toggle";
@@ -32,6 +33,9 @@ export function EmployeePage() {
       actionsInFirstColumn
       defaultPageSize={10}
       pageSizeOptions={[10, 25, 50, 100]}
+      headerActions={
+        <EmployeeDataActions data={data} rows={rows} ready={ready} commit={commit} />
+      }
       summary={<EmployeeSummary rows={data} ready={ready} />}
       filterSlot={
         <EmployeeStatusToggle

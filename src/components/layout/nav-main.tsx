@@ -34,7 +34,14 @@ import {
 } from "@/components/ui/sidebar";
 import { ChevronRightIcon } from "lucide-react";
 
-export function NavMain({ items }: { items: NavigationSection[] }) {
+export function NavMain({
+  items,
+  expandAll = false,
+}: {
+  items: NavigationSection[];
+  /** Buka semua grup (dipakai saat menu difilter agar hasilnya terlihat). */
+  expandAll?: boolean;
+}) {
   const { state, isMobile } = useSidebar();
   const pathname = usePathname();
   const activePath = pathname;
@@ -135,8 +142,8 @@ export function NavMain({ items }: { items: NavigationSection[] }) {
               </SidebarMenuItem>
             ) : (
               <Collapsible
-                key={`${item.title}:${activePath}`}
-                defaultOpen={isNavigationItemActive(item, activePath)}
+                key={`${item.title}:${activePath}:${expandAll}`}
+                defaultOpen={expandAll || isNavigationItemActive(item, activePath)}
                 className="group/collapsible"
                 render={<SidebarMenuItem />}
               >
@@ -156,11 +163,10 @@ export function NavMain({ items }: { items: NavigationSection[] }) {
                     {item.items.map((child) =>
                       child.items?.length ? (
                         <Collapsible
-                          key={child.title}
-                          defaultOpen={isNavigationItemActive(
-                            child,
-                            activePath,
-                          )}
+                          key={`${child.title}:${expandAll}`}
+                          defaultOpen={
+                            expandAll || isNavigationItemActive(child, activePath)
+                          }
                           className="group/sub-collapsible"
                           render={<SidebarMenuSubItem />}
                         >

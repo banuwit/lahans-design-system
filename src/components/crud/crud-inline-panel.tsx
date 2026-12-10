@@ -44,7 +44,9 @@ export function CrudInlinePanel({
     <section
       aria-label={title}
       data-slot="crud-inline-panel"
-      className="flex h-[calc(100dvh-3rem)] w-full min-w-0 flex-col bg-background md:border-l"
+      // From md the panel floats like the header and sidebar: a card surface
+      // inset 0.5rem from the viewport, below the 3.5rem header shell.
+      className="flex h-[calc(100dvh-3rem)] w-full min-w-0 flex-col bg-background md:h-[calc(100dvh-4.5rem)] md:overflow-hidden md:rounded-xl md:bg-card md:text-card-foreground md:shadow-surface"
     >
       {actions && <CrudInlinePanelHeader title={title} actions={actions} />}
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">

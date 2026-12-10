@@ -68,7 +68,7 @@ const mainNavigation: NavigationSection[] = [
       { title: "Attendance", url: "/attendance", icon: <ClockIcon /> },
       { title: "Leave", url: "/leave", icon: <CalendarOffIcon /> },
       { title: "Payroll", url: "/payroll", icon: <WalletIcon /> },
-      { title: "Pengumuman", url: "/pengumuman", icon: <MegaphoneIcon /> },
+      { title: "Announcements", url: "/announcements", icon: <MegaphoneIcon /> },
     ],
   },
   {

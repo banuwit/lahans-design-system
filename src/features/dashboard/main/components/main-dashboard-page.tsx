@@ -4,6 +4,8 @@ import {
   attendanceToday,
   dashboardAgenda,
   dashboardAsOf,
+  monthlySalesPreviousYear,
+  monthlySalesThisYear,
   payrollCutoff,
   pendingLeaveRequests,
   previousMonthDailySales,
@@ -16,6 +18,7 @@ import { initialSalesReturns } from "@/mocks/sales-return.mock";
 import type { KpiItem } from "../types/dashboard";
 import {
   buildActionQueue,
+  monthlySalesTrend,
   receivablesSummary,
   returnsSummary,
   salesByBranch,
@@ -24,9 +27,10 @@ import {
 import { daysBetween, formatRupiahCompact } from "../utils/format";
 import { ActionQueue } from "./action-queue";
 import { AgendaPanel } from "./agenda-panel";
+import { AnnouncementFeed } from "./announcement-feed";
 import { DashboardHero } from "./dashboard-hero";
+import { MonthlySalesTrend } from "./monthly-sales-trend";
 import { RankedBars } from "./ranked-bars";
-import { SalesTrajectory } from "./sales-trajectory";
 import { WorkforceByDivision } from "./workforce-by-division";
 
 /**
@@ -40,6 +44,12 @@ export function MainDashboardPage() {
     previousMonthDailySales,
     dashboardAsOf,
     salesTargetMonth,
+  );
+  const salesTrend = monthlySalesTrend(
+    monthlySalesThisYear,
+    monthlySalesPreviousYear,
+    previousMonthDailySales,
+    sales.projected,
   );
   const receivables = receivablesSummary(initialSalesInvoices);
   const returns = returnsSummary(initialSalesReturns, dashboardAsOf);
@@ -102,29 +112,25 @@ export function MainDashboardPage() {
 
       <div className="grid min-w-0 gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">
-          <SalesTrajectory
-            series={sales.series}
-            monthToDate={sales.monthToDate}
-            projected={sales.projected}
-            target={sales.target}
-            targetProgress={sales.targetProgress}
-          />
+          <MonthlySalesTrend trend={salesTrend} year={Number(dashboardAsOf.slice(0, 4))} />
         </div>
         <ActionQueue items={actions} />
       </div>
 
-      <div className="grid min-w-0 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-3">
+        <div className="min-w-0 xl:col-span-2">
+          <AnnouncementFeed />
+        </div>
+        <AgendaPanel items={dashboardAgenda} asOf={dashboardAsOf} />
+      </div>
+
+      <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         <RankedBars
           title="Sales by branch"
-          description="December invoices per branch"
           items={salesByBranch(initialSalesInvoices)}
           format={formatRupiahCompact}
-          link={{ href: "/summary-sales", label: "Summary sales" }}
         />
         <WorkforceByDivision />
-        <div className="min-w-0 lg:col-span-2 xl:col-span-1">
-          <AgendaPanel items={dashboardAgenda} asOf={dashboardAsOf} />
-        </div>
       </div>
     </AppBody>
   );

@@ -176,6 +176,12 @@
   --sidebar-ring: var(--sidebar-foreground);
 }
 
+/* Tema gelap: sidebar solid, dibuat lebih gelap dari warna gelap aplikasi (dicampur hitam).
+   Harus setelah blok :root di atas (spesifisitas sama) agar token turunan ikut menyesuaikan. */
+.dark {
+  --sidebar: color-mix(in srgb, var(--app-sidebar-dark, #8e222b) 55%, #000);
+}
+
 /* Tema terang: gradasi diagonal dari warna terang aplikasi (kiri atas) ke warna
    gelapnya (kanan bawah). Tema gelap tidak memakai gradasi: --sidebar solid.
    --sidebar-gradient juga dipakai permukaan lain yang harus sewarna sidebar

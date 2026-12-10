@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { DataGridClient } from "@/components/data-grid/data-grid-client";
+import { useIsMobile } from "@/hooks/use-mobile";
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
 import { DataGridHeaderSort } from "@/components/data-grid/data-grid-header-sort";
@@ -21,7 +22,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -66,7 +66,6 @@ function CrudRowActions({ row }: { row: { id: string } }) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
             {basePath ? (
               <>
                 <DropdownMenuItem
@@ -280,6 +279,9 @@ export function CrudList<T extends { id: string }>({
     [columns, actionsInFirstColumn],
   );
   const searchColumn = columns[0];
+  // Di layar mobile kolom pin memakan hampir seluruh lebar, jadi pin hanya di desktop.
+  const isMobile = useIsMobile();
+  const pinStart = pinFirstColumn && !isMobile && searchColumn;
   const actions = {
     basePath,
     actionsMenu,
@@ -295,6 +297,8 @@ export function CrudList<T extends { id: string }>({
         <CardContent className="min-w-0">
           <CrudListActionsContext value={actions}>
             <DataGridClient
+              // Pinning hanya dibaca saat mount: remount saat breakpoint berganti.
+              key={pinStart ? "pinned" : "unpinned"}
               columns={gridColumns}
               data={rows}
               getRowId={(row) => row.id}
@@ -322,8 +326,7 @@ export function CrudList<T extends { id: string }>({
               showVisibilityToggle={false}
               showHeaderVisibilityToggle={false}
               defaultColumnPinning={{
-                start:
-                  pinFirstColumn && searchColumn ? ["no", searchColumn.key] : [],
+                start: pinStart ? ["no", searchColumn.key] : [],
                 end: pinActions && !actionsInFirstColumn ? ["actions"] : [],
               }}
               emptyTitle={
