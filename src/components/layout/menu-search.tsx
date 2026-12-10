@@ -87,14 +87,14 @@ export function MenuSearch({ iconOnly = false }: { iconOnly?: boolean }) {
         type="button"
         variant="link"
         size={iconOnly ? "icon-xs" : "default"}
-        aria-label="Search menu"
+        aria-label="Search page"
         className="px-0! font-normal text-muted-foreground hover:no-underline"
         onClick={() => setOpen(true)}
       >
         <SearchIcon data-icon="inline-start" />
         {!iconOnly && (
           <span className="hidden items-center gap-2 sm:inline-flex">
-            Search menu...
+            Search page...
             <Kbd className="border px-1.5 text-[10px]">
               <span className="text-xs">⌘</span>K
             </Kbd>

@@ -176,6 +176,7 @@ export function CrudList<T extends { id: string }>({
   filtersActive = false,
   moreFilters,
   moreFiltersActive = 0,
+  searchPlaceholder,
 }: {
   title: string;
   rows: T[];
@@ -200,6 +201,8 @@ export function CrudList<T extends { id: string }>({
   moreFilters?: ReactNode;
   /** Jumlah filter aktif di `moreFilters` (badge di tombol ikon filter). */
   moreFiltersActive?: number;
+  /** Placeholder pencarian; default `Search <label kolom pertama>...`. */
+  searchPlaceholder?: string;
 }) {
   const gridColumns = useMemo<ColumnDef<DataGridFeatures, T>[]>(
     () => [
@@ -273,7 +276,9 @@ export function CrudList<T extends { id: string }>({
                       searches: [
                         {
                           key: searchColumn.key,
-                          placeholder: `Search ${searchColumn.label.toLowerCase()}...`,
+                          placeholder:
+                            searchPlaceholder ??
+                            `Search ${searchColumn.label.toLowerCase()}...`,
                         },
                       ],
                     }

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import {
   type NavigationItem,
+  type NavigationSection,
   useAppNavigation,
 } from "@/components/layout/app-navigation";
 import {
@@ -41,15 +42,25 @@ export function NavigationBreadcrumb({ currentPage }: { currentPage: string }) {
   const navigation = useAppNavigation();
   // /dashboard me-re-export /dashboard/main.
   const currentPath = pathname === "/dashboard" ? "/dashboard/main" : pathname;
-  const trail = navigation
-    .map((section) => findNavigationTrail(section.items, currentPath))
-    .find((match) => match);
+  let section: NavigationSection | undefined;
+  let trail: NavigationItem[] | undefined;
+  for (const candidate of navigation) {
+    trail = findNavigationTrail(candidate.items, currentPath);
+    if (trail) {
+      section = candidate;
+      break;
+    }
+  }
 
-  if (!trail?.length) return null;
+  if (!section || !trail?.length) return null;
 
   const lastItem = trail.at(-1)!;
   const isNavigationPage = currentPath === lastItem.url;
-  const parents = isNavigationPage ? trail.slice(0, -1) : trail;
+  // Nama section tampil sebagai crumb pertama tanpa link (url "#").
+  const parents = [
+    { title: section.title, url: "#" },
+    ...(isNavigationPage ? trail.slice(0, -1) : trail),
+  ];
   const page = isNavigationPage ? lastItem.title : currentPage;
 
   return (

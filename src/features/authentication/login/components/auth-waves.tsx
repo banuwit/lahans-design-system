@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 
 // Latar panel login: pita garis-garis halus yang mengalir (canvas 2D).
 // Terinspirasi tampilan publik ReUI auth-2; implementasi sendiri, tanpa kode ReUI.
-// Palet: #8E222B (marun), #A08005 (emas), #003C1C (hijau) di atas latar netral #0a0a0a.
+// Palet = warna empat aplikasi Lahans (lihat AuthApps): #8E222B (marun, Lens),
+// #A08005 (emas, Impact), #2D4A94 (biru, Builder), #003C1C (hijau, Connect) di atas
+// latar netral #0a0a0a.
 
 type ColorStop = [offset: number, color: string];
 
@@ -29,7 +31,7 @@ type Ribbon = {
 
 const RIBBONS: Ribbon[] = [
   {
-    // Pita kedua: lebih redup, di belakang pita utama.
+    // Pita kedua: lebih redup, di belakang pita utama. Biru → marun → emas.
     lines: 26,
     alpha: 0.6,
     center: 0.6,
@@ -43,11 +45,11 @@ const RIBBONS: Ribbon[] = [
     spreadSpeed: 0.13,
     phase: 2.4,
     stops: [
-      [0, "rgb(160 128 5 / 0)"],
-      [0.18, "rgb(160 128 5 / 1)"],
+      [0, "rgb(45 74 148 / 0)"],
+      [0.18, "rgb(45 74 148 / 1)"],
       [0.5, "rgb(142 34 43 / 1)"],
-      [0.8, "rgb(0 60 28 / 1)"],
-      [1, "rgb(0 60 28 / 0)"],
+      [0.8, "rgb(160 128 5 / 1)"],
+      [1, "rgb(160 128 5 / 0)"],
     ],
   },
   {

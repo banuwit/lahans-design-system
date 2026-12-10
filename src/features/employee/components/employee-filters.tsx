@@ -22,7 +22,7 @@ import { departmentOptions } from "../utils/employee-options";
  * memakai varian yang berbeda (lihat komentar di tiap filter). Varian yang sudah
  * dicontohkan halaman Sales Invoice (`toolbar` config: `searches`, `facets` single
  * dan multi dengan apply mode) tidak diulang di sini. Status aktif/tidak aktif ada
- * di tab toolbar (`EmployeeStatusTabs`).
+ * di toggle group toolbar (`EmployeeStatusToggle`).
  */
 export function EmployeeFilterBar({
   rows,

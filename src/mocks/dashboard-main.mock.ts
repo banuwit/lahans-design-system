@@ -1,79 +1,75 @@
-// Data contoh untuk dashboard Main; belum terhubung ke API.
-import type { KpiItem } from "@/features/dashboard/main/types/dashboard";
+// Data contoh dashboard Main yang belum punya sumber mock sendiri (absensi,
+// cuti, payroll, agenda). Angka sales, retur, dan karyawan dihitung langsung dari
+// mock modulnya agar dashboard selalu konsisten dengan halaman modul.
+import type {
+  AgendaItem,
+  AttendanceToday,
+} from "@/features/dashboard/main/types/dashboard";
 
-export const dashboardMainMetrics = [
+/** Tanggal acuan dashboard (data terakhir di mock invoice/retur). */
+export const dashboardAsOf = "2026-12-09";
+
+/** Rekap absensi hari ini; total harus sama dengan jumlah karyawan aktif. */
+export const attendanceToday = {
+  present: 54,
+  late: 3,
+  onLeave: 3,
+  absent: 2,
+} as const satisfies AttendanceToday;
+
+export const pendingLeaveRequests = 4;
+
+export const payrollCutoff = "2026-12-20";
+
+/** Target penjualan Desember 2026 (Rupiah). */
+export const salesTargetMonth = 2_800_000_000;
+
+/** Penjualan harian November 2026 dalam juta Rupiah, tanggal 1–30. */
+export const previousMonthDailySales = [
+  70, 95, 88, 102, 64, 110, 92, 74, 85, 90, 84, 97, 101, 72, 88, 93, 79, 95, 104,
+  86, 91, 77, 83, 98, 92, 85, 99, 108, 76, 72,
+] as const;
+
+export const dashboardAgenda = [
   {
-    label: "Monthly revenue",
-    value: "$84,250",
-    delta: { value: "+12.5%", direction: "up", sentiment: "good" },
-    context: "vs September",
-    trend: [61, 63, 62, 66, 68, 67, 71, 73, 72, 76, 79, 84],
+    id: "agenda-town-hall",
+    date: "2026-12-11",
+    title: "Town hall akhir tahun",
+    detail: "Pengumuman untuk semua cabang, 09.00 di Kantor Pusat Bandung",
+    module: "Pengumuman",
+    href: "/pengumuman",
   },
   {
-    label: "New customers",
-    value: "1,234",
-    delta: { value: "-20%", direction: "down", sentiment: "bad" },
-    context: "vs September",
-    trend: [1710, 1660, 1690, 1580, 1610, 1540, 1490, 1520, 1430, 1390, 1310, 1234],
+    id: "agenda-k3",
+    date: "2026-12-15",
+    title: "Batas akhir modul K3 Gudang",
+    detail: "41 dari 60 peserta sudah lulus",
+    module: "E-Learning",
+    href: "/e-learning",
+    progress: 68,
   },
   {
-    label: "Active accounts",
-    value: "45,678",
-    delta: { value: "+3.1%", direction: "up", sentiment: "good" },
-    context: "vs September",
-    trend: [41.2, 41.8, 42.1, 42.6, 43.0, 43.3, 43.9, 44.2, 44.6, 44.9, 45.3, 45.7],
+    id: "agenda-strategy",
+    date: "2026-12-17",
+    title: "Review strategi Q1 2027",
+    detail: "Draft OKR divisi Sales dan Production",
+    module: "Strategic Management",
+    href: "/strategic-management",
   },
   {
-    label: "Net revenue retention",
-    value: "108%",
-    delta: { value: "+2.4 pts", direction: "up", sentiment: "good" },
-    context: "vs last year",
-    trend: [101, 102, 102, 103, 104, 104, 105, 105, 106, 106, 107, 108],
+    id: "agenda-payroll",
+    date: payrollCutoff,
+    title: "Cut-off payroll Desember",
+    detail: "Lembur dan cuti setelah tanggal ini masuk periode Januari",
+    module: "Payroll",
+    href: "/payroll",
   },
-] as const satisfies readonly KpiItem[];
-
-export type DashboardCustomer = {
-  id: string;
-  name: string;
-  email: string;
-  status: "Subscribed" | "Inactive" | "Unsubscribed";
-  billing: "Paid" | "Pending" | "Overdue" | "Trial";
-  plan: "Enterprise" | "Growth" | "Pro" | "Starter";
-  /** Monthly recurring revenue in USD. */
-  mrr: number;
-  joined: string;
-};
-
-const names = [
-  "Sarah Parker", "Michael Brown", "Linda Chen", "David Lee", "Emily White",
-  "Jessica Wong", "Kevin Harris", "Priya Shah", "Daniel Hall", "Ava Mitchell",
-  "Noah Carter", "Sophia Turner", "Liam Collins", "Mia Roberts", "Ethan Brooks",
-  "Grace Murphy", "Lucas Bennett", "Zoe Kelly", "Ryan Cooper", "Chloe Adams",
-];
-const statuses = ["Subscribed", "Subscribed", "Inactive", "Subscribed", "Unsubscribed"] as const;
-const billings = ["Paid", "Pending", "Overdue", "Trial", "Paid"] as const;
-const plans = ["Enterprise", "Growth", "Pro", "Starter"] as const;
-const planPrice = { Enterprise: 1200, Growth: 480, Pro: 160, Starter: 40 } as const;
-
-export const dashboardCustomers: DashboardCustomer[] = names.map((name, index) => {
-  const plan = plans[index % plans.length]!;
-  const billing = billings[index % billings.length]!;
-  return {
-    id: String(18425 - index),
-    name,
-    email: `${name.toLowerCase().replace(" ", ".")}@example.com`,
-    status: billing === "Overdue" ? "Subscribed" : statuses[index % statuses.length]!,
-    billing,
-    plan,
-    mrr: billing === "Trial" ? 0 : planPrice[plan],
-    joined: new Date(Date.UTC(2026, 9, 15 - index * 4)).toISOString().slice(0, 10),
-  };
-});
-
-/** Daily product activity sampled every three days, oldest first. */
-export const customerActivity = Array.from({ length: 31 }, (_, index) => ({
-  date: new Date(Date.UTC(2026, 6, 31 + index * 3)).toISOString().slice(0, 10),
-  activeAccounts: Math.round(5600 + index * 22 + Math.sin(index * 0.7) * 260),
-  returningUsers: Math.round(3900 + index * 14 + Math.cos(index * 0.65) * 190),
-  newCustomers: Math.round(980 - index * 9 + Math.sin(index * 1.7) * 160),
-}));
+  {
+    id: "agenda-holiday",
+    date: "2026-12-25",
+    title: "Libur Hari Natal",
+    detail: "Cabang tutup, pengiriman dijadwalkan ulang ke 28 Des",
+    module: "Calendar",
+    href: "/calendar",
+  },
+] as const satisfies readonly AgendaItem[];

@@ -22,7 +22,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <AppLogo tone="white" className="w-24 group-data-[collapsible=icon]:w-8" />
         </div>
       </SidebarHeader>
-      <SidebarContent className="group-data-[collapsible=icon]:overflow-y-auto">
+      <SidebarContent className="gap-0 group-data-[collapsible=icon]:overflow-y-auto">
         <NavMain items={navigation} />
       </SidebarContent>
     </Sidebar>

@@ -59,9 +59,10 @@ export function DataGridMoreFiltersToggle({
 }) {
   return (
     <Button
-      variant={open ? "secondary" : "outline"}
+      variant="outline"
       size="icon"
-      className="relative"
+      // Saat terbuka border tetap ada; hanya background yang berganti ke secondary.
+      className="relative aria-expanded:bg-secondary aria-expanded:text-secondary-foreground aria-expanded:hover:bg-secondary dark:aria-expanded:bg-secondary dark:aria-expanded:hover:bg-secondary"
       aria-label={open ? "Hide filters" : "Show filters"}
       aria-expanded={open}
       aria-controls={controlsId}

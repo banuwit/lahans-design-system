@@ -1,4 +1,4 @@
-import type { SalesInvoice } from "@/features/sales-invoice/types/sales-invoice";
+import type { SalesInvoice } from "@/features/sales/invoice/types/sales-invoice";
 
 // Data awal frontend-only; akan diganti respons API daftar sales invoice.
 export const initialSalesInvoices = [

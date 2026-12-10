@@ -6,8 +6,9 @@
  */
 export const FILTER_TRIGGER_EMPTY = "text-muted-foreground";
 
+/** Picked state: the app's soft `secondary` tint with a primary border. */
 export const FILTER_TRIGGER_ACTIVE =
-  "border-primary/50 bg-primary/5 text-primary-text dark:bg-primary/10";
+  "border-primary/50 bg-secondary text-secondary-foreground dark:bg-secondary";
 
 /** The × that clears an active filter: muted at rest, destructive on hover. */
 export const FILTER_CLEAR_ICON =

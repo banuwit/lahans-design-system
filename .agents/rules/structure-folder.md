@@ -18,7 +18,8 @@ src/
 │   ├── (backoffice)/           # Wajib. Halaman dengan shell dashboard
 │   │   ├── layout.tsx          # Wajib. Sidebar + header, masing-masing dalam <Suspense>
 │   │   ├── loading.tsx         # Wajib. Fallback Suspense untuk konten halaman (Cache Components)
-│   │   ├── (page)/             # Wajib. Section sidebar "Page"
+│   │   ├── (<section>)/        # Satu route group per section sidebar: (dashboard), (human-resource), (operational), …
+│   │   ├── [...slug]/          # Wajib. Catch-all: URL/menu tanpa page.tsx → 404 di dalam shell
 │   │   └── (account)/          # Wajib. Halaman menu akun di luar sidebar (profile, change-password)
 │   └── api/v1/<resource>/route.ts   # Saat dibutuhkan. Route Handler REST
 │
@@ -97,13 +98,14 @@ src/features/<fitur>/
 
 ### Route group `(backoffice)` mengikuti sidebar
 
-- Setiap `page.tsx` di `(backoffice)` berada di route group yang sama dengan section sidebar tempat menunya tampil di `components/layout/app-navigation.tsx`. Project ini hanya memakai section `(page)`. Halaman dari menu akun yang tidak ada di sidebar (`nav-user.tsx`) masuk `(account)`. Route group tidak masuk URL.
-- Section baru (mis. `(playground)`, `(documentation)`) hanya dibuat atas permintaan pengguna, sebagai route group sejajar `(page)` dan section baru di `app-navigation.tsx`.
+- Setiap `page.tsx` di `(backoffice)` berada di route group yang sama dengan section sidebar tempat menunya tampil di `components/layout/app-navigation.tsx`. Section saat ini: Dashboard `(dashboard)`, Human Resource `(human-resource)`, Human Capital `(human-capital)`, Operational `(operational)`, Report `(report)`; group dibuat saat halaman pertama section itu dibuat. Halaman dari menu akun yang tidak ada di sidebar (`nav-user.tsx`) masuk `(account)`. Route group tidak masuk URL.
+- Section baru (mis. `(playground)`, `(documentation)`) hanya dibuat atas permintaan pengguna, sebagai route group sejajar group section lain dan section baru di `app-navigation.tsx`.
 - Di dalam group, menu induk dengan submenu menjadi folder induk dengan anak per submenu (`(page)/dashboard/{main,sales,…}`, `(page)/ai-chat/{page,panel,float}`); menu tanpa submenu menjadi folder sendiri sejajar menu lain (`(page)/ai-usage`, `(page)/calendar`). URL-nya `/dashboard/main`, `/ai-chat/page`, `/ai-usage`, `/calendar`.
 - Mengubah segmen URL halaman yang sudah ada harus atas permintaan pengguna.
 - Satu URL hanya boleh dimiliki satu group.
+- Menu boleh didaftarkan di `app-navigation.tsx` sebelum halamannya ada; URL-nya ditangkap `(backoffice)/[...slug]` dan menampilkan 404 di dalam shell sampai `page.tsx` dibuat di group section-nya.
 - Jangan menambah `layout.tsx` di group ini hanya untuk pengelompokan; shell tetap di `(backoffice)/layout.tsx`.
-- Urutan menu level atas di `app-navigation.tsx` alfabetis per section (tanpa memperhatikan huruf besar-kecil); pengecualiannya Dashboard selalu pertama di Page. Di submenu Dashboard, Main selalu pertama dan sisanya alfabetis; submenu lain mempertahankan urutan yang ada. Menu baru disisipkan sesuai abjad.
+- Urutan menu level atas di `app-navigation.tsx` alfabetis per section (tanpa memperhatikan huruf besar-kecil); urutan section mengikuti `app-navigation.tsx`. Di section Dashboard (dan submenu Dashboard bila ada), Main selalu pertama dan sisanya alfabetis; submenu lain mempertahankan urutan yang ada. Menu baru disisipkan sesuai abjad.
 - Hanya `src/app/` yang dikelompokkan per section; `src/features/` tidak.
 
 ### Hubungan route dan fitur

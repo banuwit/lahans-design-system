@@ -1,30 +1,43 @@
-export const usdWhole = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
-
-export const numberCompact = new Intl.NumberFormat("en-US", {
+const rupiahCompact = new Intl.NumberFormat("id-ID", {
   notation: "compact",
   maximumFractionDigits: 1,
 });
 
-const shortDate = new Intl.DateTimeFormat("en-US", {
+const rupiahFull = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
+
+const percent = new Intl.NumberFormat("en-US", {
+  style: "percent",
+  maximumFractionDigits: 0,
+});
+
+/** "Rp 908,8 jt", "Rp 2,8 M". */
+export const formatRupiahCompact = (value: number) => `Rp ${rupiahCompact.format(value)}`;
+
+/** "Rp 296.800". */
+export const formatRupiah = (value: number) => `Rp ${rupiahFull.format(value)}`;
+
+export const formatPercent = (ratio: number) => percent.format(ratio);
+
+const toDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+const longDate = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
   day: "numeric",
-  month: "short",
+  month: "long",
   year: "numeric",
   timeZone: "UTC",
 });
 
-/** Formats an ISO date (YYYY-MM-DD or full ISO) as "Oct 29, 2026" in UTC. */
-export function formatShortDate(iso: string) {
-  return shortDate.format(new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso));
-}
+const dayNumber = new Intl.DateTimeFormat("en-GB", { day: "2-digit", timeZone: "UTC" });
+const monthShort = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
 
-export function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
+/** "Wednesday 9 December 2026". */
+export const formatLongDate = (iso: string) => longDate.format(toDate(iso));
+
+export const formatDayNumber = (iso: string) => dayNumber.format(toDate(iso));
+
+export const formatMonthShort = (iso: string) => monthShort.format(toDate(iso));
+
+/** Whole days from `fromIso` to `toIso`. */
+export const daysBetween = (fromIso: string, toIso: string) =>
+  Math.round((toDate(toIso).getTime() - toDate(fromIso).getTime()) / 86_400_000);

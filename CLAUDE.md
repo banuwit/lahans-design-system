@@ -42,7 +42,7 @@ Some examples in these files reference features that were removed. Trust the act
 
 - **Routes (`src/app`)** use route groups:
   - `(auth)` — login, standalone layout.
-  - `(backoffice)` — app shell layout: sidebar, header, team switcher. It contains `(page)` for sidebar menu pages (dashboard, employee) and `(account)` for user-menu pages (change-password).
+  - `(backoffice)` — app shell layout: sidebar, header, team switcher. It contains one route group per sidebar section (`(dashboard)`, `(human-resource)`, `(operational)`, …), `(account)` for user-menu pages (change-password), and a `[...slug]` catch-all that renders the 404 inside the shell for any URL without a page — so a menu can be registered before its page exists.
   - `/` redirects to `/login`.
 - **Route files stay thin.** A `page.tsx` only reads params and renders a page component from `src/features/<feature>/components`.
 - **Features (`src/features/<feature>`)** each have `components/`, `hooks/`, `schemas/`, `types/`, `utils/`. Sub-features nest the same way, e.g. `authentication/login`, `dashboard/main`.

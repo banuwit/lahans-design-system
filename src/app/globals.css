@@ -69,8 +69,10 @@
   --primary-text: var(--app-primary-text-light, #8e222b);
   /* Default hover tombol primary (dulu di-set inline oleh Preferences). */
   --app-primary-hover: color-mix(in oklch, var(--primary) 90%, black);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
+  /* Secondary per aplikasi: tint lembut dari primary (sama dengan filter aktif),
+     transparan agar menyatu dengan permukaan di bawahnya. */
+  --secondary: color-mix(in oklab, var(--primary) 5%, transparent);
+  --secondary-foreground: var(--primary-text);
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
@@ -113,8 +115,8 @@
   --primary: var(--app-primary-dark, color-mix(in oklch, #e92229 90%, white));
   --primary-foreground: var(--app-primary-foreground, #fff);
   --primary-text: var(--app-primary-text-dark, color-mix(in oklch, #e92229 65%, white));
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
+  --secondary: color-mix(in oklab, var(--primary) 10%, transparent);
+  --secondary-foreground: var(--primary-text);
   --muted: oklch(0.274 0.006 286.033);
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.274 0.006 286.033);
@@ -175,14 +177,42 @@
 }
 
 /* Tema terang: gradasi diagonal dari warna terang aplikasi (kiri atas) ke warna
-   gelapnya (kanan bawah). Tema gelap tidak memakai gradasi: --sidebar solid. */
-:root:not(.dark) [data-slot="sidebar-inner"],
-:root:not(.dark) [data-slot="sidebar"][data-mobile="true"] {
-  background-image: linear-gradient(
+   gelapnya (kanan bawah). Tema gelap tidak memakai gradasi: --sidebar solid.
+   --sidebar-gradient juga dipakai permukaan lain yang harus sewarna sidebar
+   (mis. card welcome dashboard lewat utility bg-sidebar-surface). Varian
+   -reverse membalik arahnya: gelap di kiri atas, terang di kanan bawah. */
+:root {
+  --sidebar-gradient: linear-gradient(
     160deg,
     var(--app-sidebar-light, #e92229) 0%,
     var(--sidebar) 100%
   );
+  --sidebar-gradient-reverse: linear-gradient(
+    160deg,
+    var(--sidebar) 0%,
+    var(--app-sidebar-light, #e92229) 100%
+  );
+}
+
+:root:not(.dark) [data-slot="sidebar-inner"],
+:root:not(.dark) [data-slot="sidebar"][data-mobile="true"] {
+  background-image: var(--sidebar-gradient);
+}
+
+@utility bg-sidebar-surface {
+  background-color: var(--sidebar);
+
+  :root:not(.dark) & {
+    background-image: var(--sidebar-gradient);
+  }
+}
+
+@utility bg-sidebar-surface-reverse {
+  background-color: var(--sidebar);
+
+  :root:not(.dark) & {
+    background-image: var(--sidebar-gradient-reverse);
+  }
 }
 
 /* Sidebar floating tanpa ring/border; bayangan tetap. */
@@ -195,7 +225,7 @@
   border-color: #fff;
 }
 
-/* Teks menu navigasi sidebar (bukan team switcher) diredam (putih 70%); putih penuh saat hover, fokus, atau aktif.
+/* Teks menu navigasi sidebar (bukan team switcher): medium, diredam (putih 70%); putih penuh saat hover, fokus, atau aktif.
    Ikon ikut warna teks (currentColor). */
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-button"],
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"] {
@@ -240,13 +270,11 @@
   background-color: #fff;
 }
 
-/* Judul grup sidebar: mono, kapital, spasi huruf lebar. */
+/* Judul grup sidebar: 11px, semibold, kapital, putih 60%. */
 [data-slot="sidebar-group-label"] {
   color: color-mix(in srgb, var(--sidebar-foreground) 60%, transparent);
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
@@ -262,6 +290,16 @@
 .dark [data-slot="app-header"] {
   /* Lebih terang dari body (#0a0a0a) agar header floating tetap terlihat. */
   --header-surface: var(--app-header-dark, var(--card));
+}
+
+/* Header saat halaman di-scroll: semi-transparan + blur agar konten di belakangnya
+   terlihat samar. Tanpa dukungan backdrop-filter, header tetap solid. */
+@supports (backdrop-filter: blur(1px)) {
+  [data-slot="app-sidebar-header-shell"][data-scrolled] [data-slot="app-header"] {
+    background-color: color-mix(in oklab, var(--header-surface) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: var(--surface-shadow);
+  }
 }
 
 [data-slot="sidebar-wrapper"],

@@ -1,100 +1,85 @@
-import { ArrowDownIcon, UserPlusIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
-import type { DashboardCustomer } from "@/mocks/dashboard-main.mock";
-
-import { usdWhole } from "../utils/format";
+import type { AttendanceToday, KpiItem } from "../types/dashboard";
+import { formatLongDate } from "../utils/format";
+import { AttendanceDial } from "./attendance-dial";
+import { DashboardHeroArt } from "./dashboard-hero-art";
+import { TrendDelta } from "./trend-delta";
 
 /**
- * Opening banner of the dashboard. Its gradient is built from the active app's
- * colors (--app-sidebar-dark → --app-sidebar-light), so it follows the
- * AppSwitcher the same way the sidebar does. Text sits on the dark end so it
- * stays legible for light app colors like Impact's yellow.
+ * Opening panel: welcome heading, headline KPIs as translucent tiles, and
+ * today's attendance dial. The background follows the sidebar colors
+ * (bg-sidebar-surface-reverse), so it changes with the AppSwitcher. The
+ * abstract circle illustration fills the background at low opacity.
  */
 export function DashboardHero({
-  customers,
+  asOf,
+  userName,
+  kpis,
+  attendance,
 }: {
-  customers: readonly DashboardCustomer[];
+  asOf: string;
+  userName: string;
+  kpis: readonly KpiItem[];
+  attendance: AttendanceToday;
 }) {
-  const overdue = customers.filter((customer) => customer.billing === "Overdue");
-  const atRisk = overdue.reduce((sum, customer) => sum + customer.mrr, 0);
-  const stats = [
-    { label: "Customers", value: customers.length.toString() },
-    {
-      label: "Paying",
-      value: customers.filter((customer) => customer.mrr > 0).length.toString(),
-    },
-    {
-      label: "Monthly revenue",
-      value: usdWhole.format(customers.reduce((sum, customer) => sum + customer.mrr, 0)),
-    },
-  ];
-
   return (
     <section
       aria-labelledby="dashboard-hero-title"
       data-slot="dashboard-hero"
-      className="relative isolate overflow-hidden rounded-xl px-6 py-7 text-white shadow-surface sm:px-8"
+      className="relative isolate overflow-hidden rounded-2xl text-white shadow-surface"
     >
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10"
-        style={{
-          backgroundImage:
-            "radial-gradient(120% 140% at 85% 20%, rgb(255 255 255 / 0.16) 0, transparent 40%), linear-gradient(135deg, var(--app-sidebar-dark, #8e222b) 0%, var(--app-sidebar-dark, #8e222b) 35%, color-mix(in oklab, var(--app-sidebar-light, #e92229) 45%, var(--app-sidebar-dark, #8e222b)) 100%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute -top-20 -right-16 -z-10 size-72 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.14),transparent_65%)]"
-      />
-
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex max-w-xl flex-col gap-2">
-          <h2
-            id="dashboard-hero-title"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            Welcome back, User
-          </h2>
-          <p className="text-sm leading-relaxed text-white/80">
-            {overdue.length} {overdue.length === 1 ? "account is" : "accounts are"} overdue,
-            holding {usdWhole.format(atRisk)} in monthly revenue. Follow up before the end
-            of the week.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button
-              nativeButton={false}
-              render={<a href="#needs-attention" />}
-              className="bg-white text-zinc-900 hover:bg-white/90"
+      <div aria-hidden className="absolute inset-0 -z-10 bg-sidebar-surface-reverse" />
+      <DashboardHeroArt />
+      <div className="grid gap-5 p-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+        <div className="@container/hero flex min-w-0 flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <p className="text-sm text-white/75">
+              <time dateTime={asOf}>{formatLongDate(asOf)}</time>
+            </p>
+            <h2
+              id="dashboard-hero-title"
+              className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
             >
-              <ArrowDownIcon data-icon="inline-start" />
-              Review overdue accounts
-            </Button>
-            <Button
-              nativeButton={false}
-              render={<Link href="/employee/new" />}
-              variant="ghost"
-              className="border border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white"
-            >
-              <UserPlusIcon data-icon="inline-start" />
-              Add employee
-            </Button>
+              Welcome back, {userName}
+            </h2>
           </div>
+
+          <ul aria-label="Key metrics" className="grid grid-cols-2 gap-2 @2xl/hero:grid-cols-4">
+            {kpis.map((item) => (
+              <li key={item.label} className="min-w-0">
+                <Link
+                  href={item.href}
+                  title={`${item.section}: ${item.label}`}
+                  className="group/kpi flex h-full flex-col gap-0.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 shadow-xs outline-none backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <span className="flex items-center justify-between gap-1 text-xs text-white/75">
+                    <span className="truncate">{item.label}</span>
+                    <ArrowUpRightIcon
+                      aria-hidden
+                      className="size-3 shrink-0 opacity-0 transition-opacity group-hover/kpi:opacity-100 group-focus-visible/kpi:opacity-100"
+                    />
+                  </span>
+                  <span className="font-heading text-lg leading-tight font-semibold tracking-tight tabular-nums">
+                    {item.value}
+                  </span>
+                  {(item.delta || item.context) && (
+                    <span className="flex min-w-0 items-center gap-x-1 text-[0.6875rem] text-white/70">
+                      {item.delta && <TrendDelta delta={item.delta} className="text-[0.6875rem] text-white" />}
+                      {item.context && <span className="truncate">{item.context}</span>}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <dl className="grid grid-cols-3 gap-3">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex min-w-24 flex-col gap-1 rounded-lg border border-white/20 bg-white/10 px-4 py-3"
-            >
-              <dt className="text-xs text-white/75">{stat.label}</dt>
-              <dd className="text-lg font-semibold tabular-nums">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="flex flex-col gap-1 lg:self-stretch lg:justify-center lg:border-l lg:border-white/15 lg:pl-8">
+          <h3 className="text-sm font-medium text-white/80">Attendance today</h3>
+          <AttendanceDial attendance={attendance} />
+        </div>
       </div>
     </section>
   );

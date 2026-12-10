@@ -40,11 +40,12 @@ export function NavMain({ items }: { items: NavigationSection[] }) {
   const activePath = pathname;
 
   return items.map((section) => (
-    <SidebarGroup key={section.title}>
-      <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">
+    // Section rapat: jarak antar section 8px (py-1) dan label setinggi 24px (h-6).
+    <SidebarGroup key={section.title} className="py-1">
+      <SidebarGroupLabel className="h-6 group-data-[collapsible=icon]:hidden">
         {section.title}
       </SidebarGroupLabel>
-      <SidebarMenu>
+      <SidebarMenu className="gap-0">
         {section.items.map((item) =>
           item.items?.length ? (
             state === "collapsed" && !isMobile ? (

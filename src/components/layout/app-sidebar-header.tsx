@@ -1,6 +1,7 @@
 "use client";
 
 import { MoonIcon, PanelLeftIcon, PanelRightIcon, SunIcon } from "lucide-react";
+import { useSyncExternalStore } from "react";
 
 import { AppSwitcher } from "@/components/layout/app-switcher";
 import { MenuSearch } from "@/components/layout/menu-search";
@@ -54,18 +55,36 @@ function AppSidebarTrigger({ className }: { className?: string }) {
   );
 }
 
+// Halaman di-scroll oleh window; true begitu konten bergeser dari posisi atas.
+function subscribeScroll(notify: () => void) {
+  window.addEventListener("scroll", notify, { passive: true });
+  return () => window.removeEventListener("scroll", notify);
+}
+
+function useScrolled() {
+  return useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > 0,
+    () => false,
+  );
+}
+
 export function AppSidebarHeader({ user }: { user: NavUserData }) {
+  const scrolled = useScrolled();
+
   return (
     // Header floating seperti sidebar. Celah ke sidebar 16px (8px padding sidebar + px-2),
     // celah ke konten 16px (py-4 AppBody); tepi luar 8px seperti sidebar.
-    // Shell mewarisi warna body supaya konten yang di-scroll tidak terlihat di celah atas.
+    // Shell transparan: konten mengalir sampai ke bawah header. Saat halaman di-scroll
+    // (data-scrolled), header menjadi semi-transparan dengan backdrop blur (globals.css).
     <div
       data-slot="app-sidebar-header-shell"
-      className="sticky top-0 z-20 shrink-0 bg-inherit px-2 pt-2"
+      data-scrolled={scrolled || undefined}
+      className="sticky top-0 z-20 shrink-0 px-2 pt-2"
     >
       <header
         data-slot="app-header"
-        className="flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+        className="flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 transition-[width,height,background-color,box-shadow] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
       >
         <AppSidebarTrigger className="-ml-1" />
         <MenuSearch />

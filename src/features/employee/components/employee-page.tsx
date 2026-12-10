@@ -14,7 +14,7 @@ import { EMPLOYEE_BASE_PATH } from "../utils/employee-options";
 import { employeeColumns } from "./employee-columns";
 import { EmployeeFilterBar } from "./employee-filters";
 import { EmployeeForm } from "./employee-form";
-import { EmployeeStatusTabs } from "./employee-status-tabs";
+import { EmployeeStatusToggle } from "./employee-status-toggle";
 import { EmployeeSummary } from "./employee-summary";
 
 export function EmployeePage() {
@@ -27,9 +27,10 @@ export function EmployeePage() {
       title="Employee"
       pattern="page"
       pagination="advance"
+      searchPlaceholder="Search name..."
       summary={<EmployeeSummary rows={data} ready={ready} />}
       filterSlot={
-        <EmployeeStatusTabs
+        <EmployeeStatusToggle
           value={filters.status}
           onValueChange={(status) => setFilters({ ...filters, status })}
         />

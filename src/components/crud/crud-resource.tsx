@@ -41,6 +41,7 @@ export function CrudResource<T extends CrudRecord>({
   filtersActive,
   moreFilters,
   moreFiltersActive,
+  searchPlaceholder,
 }: {
   title: string;
   heading?: string;
@@ -65,6 +66,8 @@ export function CrudResource<T extends CrudRecord>({
   /** Filter lain yang bisa disembunyikan; lihat `CrudList`. */
   moreFilters?: ReactNode;
   moreFiltersActive?: number;
+  /** Placeholder pencarian daftar; lihat `CrudList`. */
+  searchPlaceholder?: string;
 }) {
   const [panel, setPanel] = useState<Panel<T> | null>(null);
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
@@ -245,6 +248,7 @@ export function CrudResource<T extends CrudRecord>({
         filtersActive={filtersActive}
         moreFilters={moreFilters}
         moreFiltersActive={moreFiltersActive}
+        searchPlaceholder={searchPlaceholder}
         onView={(row) => open({ mode: "view", record: row })}
         onEdit={(row) => open({ mode: "edit", record: row })}
         onDelete={(row) => {
