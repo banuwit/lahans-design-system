@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lahans Design System
 
-## Getting Started
+Aplikasi backoffice dan kumpulan komponen UI untuk Lahans: layout aplikasi, CRUD, data grid, filter, form, chart, gantt, dan map. Dibangun dengan Next.js App Router.
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router, Cache Components, React Compiler)
+- React 19, TypeScript
+- Tailwind CSS v4 dan `tw-animate-css`
+- [shadcn/ui](https://ui.shadcn.com) style `base-nova` di atas [Base UI](https://base-ui.com)
+- Zod v4, TanStack Table, Recharts, Embla Carousel, MapLibre GL
+
+## Memulai
+
+Butuh Node.js dan [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Halaman `/` akan diarahkan ke `/login`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Skrip
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Perintah               | Fungsi                                  |
+| ---------------------- | --------------------------------------- |
+| `pnpm dev`             | Server pengembangan (Turbopack)         |
+| `pnpm build`           | Build produksi                          |
+| `pnpm start`           | Menjalankan hasil build                 |
+| `pnpm lint`            | ESLint                                  |
+| `npx tsc --noEmit -p .` | Pemeriksaan tipe                       |
 
-## Learn More
+Project ini belum punya test otomatis. Sebelum push, pastikan typecheck, lint, dan build lolos.
 
-To learn more about Next.js, take a look at the following resources:
+## Halaman
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route                       | Keterangan                        |
+| --------------------------- | --------------------------------- |
+| `/login`                    | Login (data mock)                 |
+| `/dashboard/main`           | Dashboard utama                   |
+| `/employee`                 | Daftar karyawan, CRUD pola halaman |
+| `/employee/new`, `/employee/[id]`, `/employee/[id]/edit` | Tambah, detail, ubah karyawan |
+| `/change-password`          | Ganti password                    |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Belum ada backend. Semua data berasal dari `src/mocks`, dan perubahan disimpan di localStorage browser.
 
-## Deploy on Vercel
+## Struktur folder
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/            # Route: (auth) dan (backoffice) → (page), (account)
+├── features/       # Kode per fitur: components, hooks, schemas, types, utils
+├── components/     # Komponen bersama: ui (shadcn), layout, crud, data-grid, filter, ...
+├── mocks/          # Data mock (*.mock.ts)
+├── hooks/          # Hook bersama
+├── lib/            # Utilitas inti (cn, highlighter, maplibre)
+└── utils/          # Helper bersama
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Arah impor: `app → features → components / lib / hooks / utils`. Komponen di `src/components` tidak boleh mengimpor dari `@/features` atau `@/mocks`.
+
+## Panduan
+
+Konvensi lengkap ada di `.agents/rules/`:
+
+- `structure-folder.md`, `structure-frontend.md`: struktur folder, penamaan, pola halaman
+- `crud-pattern.md`: membuat halaman CRUD
+- `data-grid.md`: komponen Data Grid
+- `filter.md`: komponen Filter
+
+Untuk menambah komponen shadcn:
+
+```bash
+pnpm dlx shadcn@latest add <nama-komponen>
+```

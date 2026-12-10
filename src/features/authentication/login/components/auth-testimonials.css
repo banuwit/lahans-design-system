@@ -1,0 +1,22 @@
+/* Progress indikator slide aktif; akhir animasi memicu slide berikutnya (autoplay). */
+@keyframes auth-testimonial-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.auth-testimonial-progress {
+  transform-origin: left center;
+  animation: auth-testimonial-progress var(--auth-autoplay-ms, 5000ms) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Tanpa animasi = tanpa autoplay; pengguna berpindah slide lewat indikator. */
+  .auth-testimonial-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

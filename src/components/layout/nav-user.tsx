@@ -1,0 +1,99 @@
+"use client";
+
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import Link from "next/link";
+import { KeyRound, LogOutIcon } from "lucide-react";
+
+export type NavUserData = {
+  name: string;
+  email: string;
+};
+
+export function NavUser({
+  user,
+  placement = "header",
+}: {
+  user: NavUserData;
+  placement?: "header" | "rail";
+}) {
+  const inRail = placement === "rail";
+  const initials = user.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            className={
+              inRail
+                ? "size-9 p-0 hover:bg-sidebar-accent aria-expanded:bg-sidebar-accent"
+                : "h-9 gap-2 px-1.5"
+            }
+            aria-label={`Account menu for ${user.name}`}
+          />
+        }
+      >
+        <Avatar size="sm">
+          <AvatarFallback>{initials}</AvatarFallback>
+        </Avatar>
+        {!inRail && (
+          <span className="hidden max-w-28 truncate sm:block">{user.name}</span>
+        )}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        className="w-fit"
+        side={inRail ? "right" : "bottom"}
+        align="end"
+        sideOffset={4}
+      >
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="p-0 font-normal">
+            <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+              <Avatar>
+                <AvatarFallback>{initials}</AvatarFallback>
+              </Avatar>
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-medium">{user.name}</span>
+                <span className="truncate text-xs">{user.email}</span>
+              </div>
+            </div>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem render={<Link href="/change-password" />}>
+            <KeyRound />
+            Change Password
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          variant="destructive"
+          className="hover:bg-destructive/10 dark:hover:bg-destructive/20"
+        >
+          <LogOutIcon />
+          Log out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
