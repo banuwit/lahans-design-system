@@ -1,18 +1,20 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { MapPinIcon } from "lucide-react";
+import { CameraIcon, MapPinIcon } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
 import { PersonAvatar } from "@/components/person-avatar";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
-import type { AttendanceRecord } from "../types/attendance";
+import type { AttendanceRecord, CheckedInRecord } from "../types/attendance";
 import { statusLabels, statusTones } from "../utils/attendance-format";
 
 export function createAttendanceColumns({
   onLocate,
+  onViewSelfie,
 }: {
   onLocate: (employeeId: string) => void;
+  onViewSelfie: (record: CheckedInRecord) => void;
 }): ColumnDef<DataGridFeatures, AttendanceRecord>[] {
   return [
     {
@@ -22,7 +24,9 @@ export function createAttendanceColumns({
       enableHiding: false,
       cell: ({ row, table }) => {
         const { pageIndex, pageSize } = table.store.state.pagination;
-        const position = table.getRowModel().rows.findIndex((item) => item.id === row.id);
+        const position = table
+          .getRowModel()
+          .rows.findIndex((item) => item.id === row.id);
         return (
           <span className="text-muted-foreground tabular-nums">
             {pageIndex * pageSize + position + 1}
@@ -40,6 +44,7 @@ export function createAttendanceColumns({
           <PersonAvatar
             name={row.original.employee.name}
             src={row.original.checkIn?.photoUrl}
+            fallback="icon"
             size="lg"
           />
           <div className="min-w-0">
@@ -62,23 +67,15 @@ export function createAttendanceColumns({
       ),
     },
     {
-      id: "position",
-      accessorFn: (row) => row.employee.position,
-      header: () => <DataGridHeader title="Position" />,
-      enableSorting: false,
-      cell: ({ row }) => (
-        <div className="min-w-40">
-          <p className="truncate">{row.original.employee.position}</p>
-          <p className="text-xs text-muted-foreground">{row.original.employee.department}</p>
-        </div>
-      ),
-    },
-    {
       id: "branch",
       accessorFn: (row) => row.employee.branch,
       header: () => <DataGridHeader title="Branch" />,
       enableSorting: false,
-      cell: ({ row }) => <span className="whitespace-nowrap">{row.original.employee.branch}</span>,
+      cell: ({ row }) => (
+        <span className="whitespace-nowrap">
+          {row.original.employee.branch}
+        </span>
+      ),
     },
     {
       id: "checkIn",
@@ -86,7 +83,15 @@ export function createAttendanceColumns({
       header: () => <DataGridHeader title="Check-in" />,
       enableSorting: false,
       cell: ({ row }) => (
-        <span className="tabular-nums">{row.original.checkIn?.time ?? "–"}</span>
+        <span
+          className={
+            row.original.checkIn
+              ? "font-medium text-emerald-700 tabular-nums dark:text-emerald-400"
+              : "text-muted-foreground tabular-nums"
+          }
+        >
+          {row.original.checkIn?.time ?? "–"}
+        </span>
       ),
     },
     {
@@ -94,7 +99,13 @@ export function createAttendanceColumns({
       header: () => <DataGridHeader title="Check-out" />,
       enableSorting: false,
       cell: ({ row }) => (
-        <span className="text-muted-foreground tabular-nums">
+        <span
+          className={
+            row.original.checkOut
+              ? "font-medium text-red-700 tabular-nums dark:text-red-400"
+              : "text-muted-foreground tabular-nums"
+          }
+        >
           {row.original.checkOut ?? "–"}
         </span>
       ),
@@ -115,22 +126,42 @@ export function createAttendanceColumns({
       header: () => <span className="sr-only">Actions</span>,
       enableSorting: false,
       enableHiding: false,
-      cell: ({ row }) =>
-        row.original.checkIn ? (
-          <div className="flex justify-end">
+      cell: ({ row }) => {
+        const { checkIn, employee } = row.original;
+        const hasSelfie = !!checkIn?.photoUrl;
+        return (
+          <div className="flex justify-end gap-1">
             <Button
               variant="ghost"
-              size="sm"
-              onClick={(event) => {
-                event.stopPropagation();
-                onLocate(row.original.employee.id);
-              }}
+              size="icon"
+              disabled={!checkIn}
+              aria-label={`Show ${employee.name} on map`}
+              title="Show on map"
+              onClick={() => onLocate(employee.id)}
             >
-              <MapPinIcon data-icon="inline-start" />
-              Show on map
+              <MapPinIcon
+                className={
+                  checkIn ? "text-emerald-600 dark:text-emerald-400" : undefined
+                }
+              />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={!hasSelfie}
+              aria-label={`View selfie of ${employee.name}`}
+              title={hasSelfie ? "View selfie" : "No selfie"}
+              onClick={() => onViewSelfie(row.original as CheckedInRecord)}
+            >
+              <CameraIcon
+                className={
+                  hasSelfie ? "text-blue-600 dark:text-blue-400" : undefined
+                }
+              />
             </Button>
           </div>
-        ) : null,
+        );
+      },
     },
   ];
 }

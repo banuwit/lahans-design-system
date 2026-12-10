@@ -55,7 +55,10 @@ export function AttendanceToolbar({
 }) {
   const options = [
     { value: ALL, label: "All" },
-    ...ATTENDANCE_STATUSES.map((status) => ({ value: status, label: statusLabels[status] })),
+    ...ATTENDANCE_STATUSES.map((status) => ({
+      value: status,
+      label: statusLabels[status],
+    })),
   ] as const;
 
   return (
@@ -78,7 +81,10 @@ export function AttendanceToolbar({
             // Klik ulang item aktif mengosongkan pilihan; abaikan agar selalu ada satu.
             const next = values[0];
             if (next === undefined) return;
-            onValueChange({ ...value, status: next === ALL ? null : (next as AttendanceStatus) });
+            onValueChange({
+              ...value,
+              status: next === ALL ? null : (next as AttendanceStatus),
+            });
           }}
         >
           {options.map((option) => (

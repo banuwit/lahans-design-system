@@ -30,7 +30,11 @@ export function AttendanceCheckInList({
       <div>
         <p className="font-semibold">
           Check-ins{" "}
-          {ready && <span className="font-normal text-muted-foreground tabular-nums">{records.length}</span>}
+          {ready && (
+            <span className="font-normal text-muted-foreground tabular-nums">
+              {records.length}
+            </span>
+          )}
         </p>
         <p className="text-xs text-muted-foreground">{dateLabel}</p>
       </div>
@@ -57,20 +61,34 @@ export function AttendanceCheckInList({
                   onClick={() => onSelect(record.employee.id)}
                   className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                 >
-                  <PersonAvatar name={record.employee.name} src={record.checkIn.photoUrl} size="lg" />
+                  <PersonAvatar
+                    name={record.employee.name}
+                    src={record.checkIn.photoUrl}
+                    fallback="icon"
+                    size="lg"
+                  />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium">{record.employee.name}</span>
+                    <span className="block truncate text-sm font-medium">
+                      {record.employee.name}
+                    </span>
                     <span className="block truncate text-xs text-muted-foreground">
-                      {record.checkIn.location === "field" ? "Field visit" : record.employee.branch}
+                      {record.checkIn.location === "field"
+                        ? "Field visit"
+                        : record.employee.branch}
                     </span>
                   </span>
                   <span className="flex items-center gap-1.5 text-xs tabular-nums">
                     <span
                       aria-hidden
-                      className={cn("size-1.5 rounded-full", statusFillClasses[record.status])}
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        statusFillClasses[record.status],
+                      )}
                     />
                     {record.checkIn.time}
-                    <span className="sr-only">, {statusLabels[record.status]}</span>
+                    <span className="sr-only">
+                      , {statusLabels[record.status]}
+                    </span>
                   </span>
                 </button>
               </li>

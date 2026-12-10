@@ -14,6 +14,13 @@ import { DataGridClient } from "@/components/data-grid/data-grid-client";
 import { FormDatePicker } from "@/components/form/form-date-picker";
 import { PageHeading } from "@/components/page-heading";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -77,6 +84,8 @@ export function AttendancePage() {
 
   const [view, setView] = useState<AttendanceView>("table");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  /** Record yang selfie-nya sedang dibuka di dialog. */
+  const [selfie, setSelfie] = useState<CheckedInRecord | null>(null);
   const selected =
     checkedIn.find((record) => record.employee.id === selectedId) ?? null;
 
@@ -86,7 +95,8 @@ export function AttendancePage() {
     setView("map");
   };
   const columns = useMemo(
-    () => createAttendanceColumns({ onLocate: locate }),
+    () =>
+      createAttendanceColumns({ onLocate: locate, onViewSelfie: setSelfie }),
     [],
   );
   const [visibility, setVisibility] = useState<ColumnVisibilityState>({});
@@ -210,15 +220,6 @@ export function AttendancePage() {
                   onOrderChange: setOrder,
                   onPinningChange: setPinning,
                 }}
-                getRowProps={(row) =>
-                  row.checkIn
-                    ? {
-                        onClick: () => locate(row.employee.id),
-                        title: "Show on map",
-                        className: "cursor-pointer",
-                      }
-                    : {}
-                }
                 pagination="advance"
                 defaultPageSize={10}
                 pageSizeOptions={[10, 25, 50, 100]}
@@ -241,6 +242,22 @@ export function AttendancePage() {
           </Tabs>
         </CardContent>
       </Card>
+      <Dialog
+        open={selfie !== null}
+        onOpenChange={(open) => !open && setSelfie(null)}
+      >
+        <DialogContent className="sm:max-w-md">
+          {selfie && (
+            <>
+              <DialogHeader>
+                <DialogTitle>Check-in detail</DialogTitle>
+                <DialogDescription>{dateLabel}</DialogDescription>
+              </DialogHeader>
+              <AttendanceDetailPanel record={selfie} />
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </AppBody>
   );
 }

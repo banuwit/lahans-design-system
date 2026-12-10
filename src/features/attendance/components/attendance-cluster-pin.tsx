@@ -1,6 +1,7 @@
 "use client";
 
 import type { CheckedInRecord } from "../types/attendance";
+import { SelfieImage } from "./attendance-selfie";
 
 /** Kelompok pin yang bertumpuk: tiga foto pertama + jumlah; klik untuk zoom ke kelompok. */
 export function AttendanceClusterPin({
@@ -13,7 +14,8 @@ export function AttendanceClusterPin({
   const preview = members.slice(0, 3);
   const late = members.filter((member) => member.status === "late").length;
   const branches = new Set(members.map((member) => member.employee.branch));
-  const place = branches.size === 1 ? [...branches][0] : `${branches.size} branches`;
+  const place =
+    branches.size === 1 ? [...branches][0] : `${branches.size} branches`;
   return (
     <button
       type="button"
@@ -25,20 +27,17 @@ export function AttendanceClusterPin({
       <span className="relative flex items-center gap-1.5 rounded-full bg-card py-1 pr-3 pl-1 shadow-md ring-1 ring-foreground/10 transition-shadow group-hover:shadow-lg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring">
         <span className="flex">
           {preview.map((member, index) => (
-            // Foto dari URL eksternal API absensi; next/image butuh remotePatterns per host.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <SelfieImage
               key={member.id}
-              src={member.checkIn.photoUrl}
-              alt=""
-              loading="lazy"
-              draggable={false}
+              photoUrl={member.checkIn.photoUrl}
               className="size-8 rounded-full bg-muted object-cover ring-2 ring-card not-first:-ml-3"
               style={{ zIndex: preview.length - index }}
             />
           ))}
         </span>
-        <span className="text-sm font-semibold tabular-nums">{members.length}</span>
+        <span className="text-sm font-semibold tabular-nums">
+          {members.length}
+        </span>
         {late > 0 && (
           <span
             aria-hidden
@@ -48,7 +47,10 @@ export function AttendanceClusterPin({
           </span>
         )}
       </span>
-      <span aria-hidden className="-mt-1 size-2.5 rotate-45 bg-card shadow-sm" />
+      <span
+        aria-hidden
+        className="-mt-1 size-2.5 rotate-45 bg-card shadow-sm"
+      />
     </button>
   );
 }

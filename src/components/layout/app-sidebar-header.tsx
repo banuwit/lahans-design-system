@@ -89,7 +89,7 @@ export function AppSidebarHeader({ user, notifications }: AppHeaderProps) {
     >
       <header
         data-slot="app-header"
-        className="flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 transition-[width,height,background-color,box-shadow] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+        className="flex h-12 shrink-0 items-center gap-2 rounded-xl px-3 transition-[width,height,background-color,box-shadow] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
       >
         <AppSidebarTrigger className="-ml-1" />
         <AppSwitcher />

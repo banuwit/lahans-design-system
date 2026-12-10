@@ -28,7 +28,7 @@ export function DashboardHero({
     <section
       aria-labelledby="dashboard-hero-title"
       data-slot="dashboard-hero"
-      className="relative isolate overflow-hidden rounded-2xl text-white shadow-surface"
+      className="relative isolate overflow-hidden rounded-xl text-white shadow-surface"
     >
       <div aria-hidden className="absolute inset-0 -z-10 bg-sidebar-surface-reverse" />
       <DashboardHeroArt />
@@ -52,7 +52,7 @@ export function DashboardHero({
                 <Link
                   href={item.href}
                   title={`${item.section}: ${item.label}`}
-                  className="group/kpi flex h-full flex-col gap-0.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 shadow-xs outline-none backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"
+                  className="group/kpi flex h-full flex-col gap-0.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2 shadow-xs outline-none backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <span className="flex items-center justify-between gap-1 text-xs text-white/75">
                     <span className="truncate">{item.label}</span>

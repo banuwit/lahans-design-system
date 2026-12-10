@@ -11,6 +11,7 @@ import {
   filterEmployees,
 } from "../utils/employee-filter";
 import { EMPLOYEE_BASE_PATH } from "../utils/employee-options";
+import { EmployeeCard } from "./employee-card";
 import { employeeColumns } from "./employee-columns";
 import { EmployeeDataActions } from "./employee-data-actions";
 import { EmployeeFilterBar } from "./employee-filters";
@@ -52,6 +53,7 @@ export function EmployeePage() {
       error={error}
       reload={reload}
       columns={employeeColumns}
+      galleryCard={(row, actions) => <EmployeeCard employee={row} actions={actions} />}
       label={(row) => row.name}
       onSave={(record, isNew, expectedUpdatedAt) =>
         commit({ type: "save", record, isNew, expectedUpdatedAt })

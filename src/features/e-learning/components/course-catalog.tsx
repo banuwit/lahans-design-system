@@ -24,6 +24,14 @@ const PAGE_SIZE = 9;
 /** Toggle value of the "all categories" item. */
 const ALL = "all";
 
+/** Pill-shaped category item; separated items need their own selected tint. */
+const activeToggle =
+  "snap-start rounded-full px-4 aria-pressed:bg-primary/12 aria-pressed:text-secondary-foreground aria-pressed:hover:bg-primary/12 aria-pressed:hover:text-secondary-foreground dark:aria-pressed:bg-primary/20 dark:aria-pressed:hover:bg-primary/20";
+
+/** Baris toggle yang digeser horizontal seperti app mobile: tanpa scrollbar, berhenti di tiap item. */
+const swipeRow =
+  "-mx-1 max-w-full snap-x snap-proximity overflow-x-auto overscroll-x-contain px-1 py-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
 const roleOptions = Object.entries(COURSE_ROLE_LABEL).map(([value, label]) => ({
   value,
   label,
@@ -120,31 +128,30 @@ export function CourseCatalog({
             onValueChange={(value) => update(() => setLevel(value))}
             placeholder="Semua tingkat"
           />
-          {/* Scrolls sideways on narrow screens. */}
-          <div className="-mx-1 max-w-full overflow-x-auto px-1">
-            <ToggleGroup
-              aria-label="Kategori"
-              variant="outline"
-              spacing={0}
-              value={[category ?? ALL]}
-              onValueChange={(values) => {
-                // Clicking the active item empties the pick; keep one selected.
-                const next = values[0];
-                if (next === undefined) return;
-                update(() => setCategory(next === ALL ? null : next));
-              }}
-            >
-              {categoryOptions.map((option) => (
-                <ToggleGroupItem
-                  key={option.value}
-                  value={option.value}
-                  className="aria-pressed:bg-primary/12 aria-pressed:text-secondary-foreground aria-pressed:hover:bg-primary/12 aria-pressed:hover:text-secondary-foreground dark:aria-pressed:bg-primary/20 dark:aria-pressed:hover:bg-primary/20"
-                >
-                  {option.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
+        </div>
+        {/* Category filter on its own row; swipes sideways on narrow screens. */}
+        <div className={`${swipeRow} w-full`}>
+          <ToggleGroup
+            aria-label="Kategori"
+            variant="outline"
+            value={[category ?? ALL]}
+            onValueChange={(values) => {
+              // Clicking the active item empties the pick; keep one selected.
+              const next = values[0];
+              if (next === undefined) return;
+              update(() => setCategory(next === ALL ? null : next));
+            }}
+          >
+            {categoryOptions.map((option) => (
+              <ToggleGroupItem
+                key={option.value}
+                value={option.value}
+                className={activeToggle}
+              >
+                {option.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
         </div>
       </Card>
 

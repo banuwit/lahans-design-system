@@ -627,7 +627,7 @@ export function AnnouncementForm({
           disabled={pending}
           onClick={() => void submit(true)}
         >
-          Save draft
+          Save as draft
         </Button>
         <Button type="submit" disabled={pending}>
           {pending && <Spinner data-icon="inline-start" />}

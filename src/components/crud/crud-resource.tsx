@@ -47,6 +47,11 @@ export function CrudResource<T extends CrudRecord>({
   defaultPageSize,
   pageSizeOptions,
   headerActions,
+  galleryCard,
+  embedded = false,
+  rowActions,
+  rowMenuItems,
+  cardHeader,
 }: {
   title: string;
   heading?: string;
@@ -83,6 +88,22 @@ export function CrudResource<T extends CrudRecord>({
   pageSizeOptions?: number[];
   /** Tombol tambahan di header, di kiri tombol Add New (mis. dropdown Import/Export). */
   headerActions?: ReactNode;
+  /** Card per baris untuk tab Gallery; lihat `CrudList`. */
+  galleryCard?: (row: T, actions: ReactNode) => ReactNode;
+  /**
+   * Dipakai di dalam halaman lain (mis. satu tab): tanpa judul halaman, dan tombol
+   * Add New + `headerActions` pindah ke toolbar card daftar. Tidak untuk pola `inline`.
+   */
+  embedded?: boolean;
+  /**
+   * Aksi baris: `"menu"` (dropdown ellipsis) atau `"buttons"` (deretan tombol View/Edit/Delete).
+   * Default: menu untuk pola `page`/`dialog`, tombol untuk `sheet`/`inline`.
+   */
+  rowActions?: "menu" | "buttons";
+  /** Item tambahan di dropdown aksi baris; lihat `CrudList`. */
+  rowMenuItems?: (row: T) => ReactNode;
+  /** Konten di dalam card daftar, di atas toolbar; lihat `CrudList.header`. */
+  cardHeader?: ReactNode;
 }) {
   const [panel, setPanel] = useState<Panel<T> | null>(null);
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
@@ -176,63 +197,38 @@ export function CrudResource<T extends CrudRecord>({
         error,
       })
     ) : null;
-  return (
-    <CrudPage
-      title={heading ?? title}
-      sidePanel={
-        pattern === "inline" && panel ? (
-          <CrudInlinePanel
-            title={panelTitle}
-            actions={
-              panel.mode === "view" ? (
-                <Button variant="outline" onClick={close}>
-                  Cancel
-                </Button>
-              ) : undefined
+  const addActions = (
+    <>
+      {headerActions}
+      {pattern === "page" ? (
+        <Button
+          nativeButton={false}
+          render={<Link href={`${basePath}/new`} />}
+        >
+          <PlusIcon data-icon="inline-start" />
+          Add New
+        </Button>
+      ) : (
+        <Button
+          ref={newButton}
+          disabled={pattern !== "inline" && !!panel}
+          onClick={() => {
+            if (pattern === "inline" && dirty) {
+              setNextPanel({ mode: "create" });
+              setDiscard(true);
+            } else if (panel?.mode !== "create") {
+              open({ mode: "create" });
             }
-          >
-            <div
-              className={
-                panel.mode === "view" ? "p-4 md:p-6" : "h-full min-h-0"
-              }
-              key={panel.mode + ("record" in panel ? panel.record.id : "new")}
-            >
-              {content}
-            </div>
-          </CrudInlinePanel>
-        ) : undefined
-      }
-      actions={
-        <>
-          {headerActions}
-          {pattern === "page" ? (
-            <Button
-              nativeButton={false}
-              render={<Link href={`${basePath}/new`} />}
-            >
-              <PlusIcon data-icon="inline-start" />
-              Add New
-            </Button>
-          ) : (
-            <Button
-              ref={newButton}
-              disabled={pattern !== "inline" && !!panel}
-              onClick={() => {
-                if (pattern === "inline" && dirty) {
-                  setNextPanel({ mode: "create" });
-                  setDiscard(true);
-                } else if (panel?.mode !== "create") {
-                  open({ mode: "create" });
-                }
-              }}
-            >
-              <PlusIcon data-icon="inline-start" />
-              Add New
-            </Button>
-          )}
-        </>
-      }
-    >
+          }}
+        >
+          <PlusIcon data-icon="inline-start" />
+          Add New
+        </Button>
+      )}
+    </>
+  );
+  const body = (
+    <>
       {error && (
         <Alert variant="destructive">
           <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
@@ -258,7 +254,11 @@ export function CrudResource<T extends CrudRecord>({
         label={label}
         basePath={basePath}
         pinActions={pattern === "inline"}
-        actionsMenu={pattern === "page" || pattern === "dialog"}
+        actionsMenu={
+          rowActions
+            ? rowActions === "menu"
+            : pattern === "page" || pattern === "dialog"
+        }
         pagination={pagination}
         filterSlot={filterSlot}
         filtersActive={filtersActive}
@@ -269,6 +269,10 @@ export function CrudResource<T extends CrudRecord>({
         actionsInFirstColumn={actionsInFirstColumn}
         defaultPageSize={defaultPageSize}
         pageSizeOptions={pageSizeOptions}
+        galleryCard={galleryCard}
+        toolbarActions={embedded ? addActions : undefined}
+        rowMenuItems={rowMenuItems}
+        header={cardHeader}
         onView={(row) => open({ mode: "view", record: row })}
         onEdit={(row) => open({ mode: "edit", record: row })}
         onDelete={(row) => {
@@ -389,6 +393,38 @@ export function CrudResource<T extends CrudRecord>({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </>
+  );
+  if (embedded) return <div className="flex min-w-0 flex-col gap-4">{body}</div>;
+  return (
+    <CrudPage
+      title={heading ?? title}
+      sidePanel={
+        pattern === "inline" && panel ? (
+          <CrudInlinePanel
+            title={panelTitle}
+            actions={
+              panel.mode === "view" ? (
+                <Button variant="outline" onClick={close}>
+                  Cancel
+                </Button>
+              ) : undefined
+            }
+          >
+            <div
+              className={
+                panel.mode === "view" ? "p-4 md:p-6" : "h-full min-h-0"
+              }
+              key={panel.mode + ("record" in panel ? panel.record.id : "new")}
+            >
+              {content}
+            </div>
+          </CrudInlinePanel>
+        ) : undefined
+      }
+      actions={addActions}
+    >
+      {body}
     </CrudPage>
   );
 }

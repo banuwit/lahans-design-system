@@ -1,17 +1,20 @@
 "use client";
 
-import { createContext, use, useMemo, type ReactNode } from "react";
+import { createContext, use, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   EllipsisVerticalIcon,
   EyeIcon,
+  LayoutGridIcon,
   PencilIcon,
+  TableIcon,
   Trash2Icon,
 } from "lucide-react";
 
 import { DataGridClient } from "@/components/data-grid/data-grid-client";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
 import { DataGridHeaderSort } from "@/components/data-grid/data-grid-header-sort";
@@ -25,6 +28,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
+/** Gallery: 12 card per halaman habis dibagi 3 dan 4 kolom, tanpa baris timpang. */
+const GALLERY_PAGE_SIZE = 12;
+const GALLERY_PAGE_SIZE_OPTIONS = [12, 24, 48, 96];
 
 export type CrudColumn<T> = {
   key: string;
@@ -41,15 +48,17 @@ type CrudListActions = {
   onView: (row: { id: string }) => void;
   onEdit: (row: { id: string }) => void;
   onDelete: (row: { id: string }) => void;
+  menuItems?: (row: { id: string }) => ReactNode;
 };
 
 // Aksi baris lewat context agar definisi kolom tetap stabil antar-render.
 const CrudListActionsContext = createContext<CrudListActions | null>(null);
 
-function CrudRowActions({ row }: { row: { id: string } }) {
+export function CrudRowActions({ row }: { row: { id: string } }) {
   const actions = use(CrudListActionsContext);
   if (!actions) return null;
-  const { label, basePath, actionsMenu, onView, onEdit, onDelete } = actions;
+  const { label, basePath, actionsMenu, onView, onEdit, onDelete, menuItems } =
+    actions;
   if (actionsMenu) {
     return (
       <DropdownMenu>
@@ -94,6 +103,12 @@ function CrudRowActions({ row }: { row: { id: string } }) {
               </>
             )}
           </DropdownMenuGroup>
+          {menuItems && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>{menuItems(row)}</DropdownMenuGroup>
+            </>
+          )}
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onClick={() => onDelete(row)}>
             <Trash2Icon />
@@ -108,20 +123,22 @@ function CrudRowActions({ row }: { row: { id: string } }) {
       {basePath ? (
         <>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             nativeButton={false}
             render={<Link href={`${basePath}/${row.id}`} />}
             aria-label={`View ${label(row)}`}
+            title="View"
           >
             <EyeIcon />
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             nativeButton={false}
             render={<Link href={`${basePath}/${row.id}/edit`} />}
             aria-label={`Edit ${label(row)}`}
+            title="Edit"
           >
             <PencilIcon />
           </Button>
@@ -129,28 +146,31 @@ function CrudRowActions({ row }: { row: { id: string } }) {
       ) : (
         <>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             onClick={() => onView(row)}
             aria-label={`View ${label(row)}`}
+            title="View"
           >
             <EyeIcon />
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             onClick={() => onEdit(row)}
             aria-label={`Edit ${label(row)}`}
+            title="Edit"
           >
             <PencilIcon />
           </Button>
         </>
       )}
       <Button
-        variant="ghost"
+        variant="destructive"
         size="icon"
         onClick={() => onDelete(row)}
         aria-label={`Delete ${label(row)}`}
+        title="Delete"
       >
         <Trash2Icon />
       </Button>
@@ -180,6 +200,10 @@ export function CrudList<T extends { id: string }>({
   actionsInFirstColumn = false,
   defaultPageSize,
   pageSizeOptions,
+  galleryCard,
+  toolbarActions,
+  rowMenuItems,
+  header,
 }: {
   title: string;
   rows: T[];
@@ -214,7 +238,20 @@ export function CrudList<T extends { id: string }>({
   defaultPageSize?: number;
   /** Pilihan jumlah baris di pagination advance; default `PAGE_SIZE_OPTIONS` grid. */
   pageSizeOptions?: number[];
+  /**
+   * Menambah tab Table / Gallery. Menerima baris dan menu aksinya (`CrudRowActions`),
+   * mengembalikan satu card. Gallery memakai toolbar, filter, dan pagination yang sama.
+   */
+  galleryCard?: (row: T, actions: ReactNode) => ReactNode;
+  /** Tombol di kanan toolbar card (mis. Add New, Actions), setelah tab Table/Gallery. */
+  toolbarActions?: ReactNode;
+  /** Item tambahan di dropdown aksi baris (antara Edit dan Delete); hanya untuk `actionsMenu`. */
+  rowMenuItems?: (row: T) => ReactNode;
+  /** Bar di tepi atas card, di atas toolbar (mis. `TabsList` halaman bertab). */
+  header?: ReactNode;
 }) {
+  const [view, setView] = useState<"table" | "gallery">("gallery");
+  const gallery = !!galleryCard && view === "gallery";
   const gridColumns = useMemo<ColumnDef<DataGridFeatures, T>[]>(
     () => [
       {
@@ -289,12 +326,15 @@ export function CrudList<T extends { id: string }>({
     onView,
     onEdit,
     onDelete,
+    menuItems: rowMenuItems,
   } as CrudListActions;
 
   return (
     <section aria-label={`${title} list`} className="min-w-0">
-      <Card>
-        <CardContent className="min-w-0">
+      {/* Dengan `header`: bar di tepi atas card (garis bawah), seperti tab di halaman kursus. */}
+      <Card className={header ? "gap-0 py-0" : undefined}>
+        {header && <div className="overflow-x-auto border-b px-4 pt-2 sm:px-6">{header}</div>}
+        <CardContent className={header ? "min-w-0 py-(--card-spacing)" : "min-w-0"}>
           <CrudListActionsContext value={actions}>
             <DataGridClient
               // Pinning hanya dibaca saat mount: remount saat breakpoint berganti.
@@ -321,8 +361,46 @@ export function CrudList<T extends { id: string }>({
               moreFilterSlotActive={moreFiltersActive}
               loading={loading}
               pagination={pagination}
-              defaultPageSize={defaultPageSize}
-              pageSizeOptions={pageSizeOptions}
+              defaultPageSize={gallery ? GALLERY_PAGE_SIZE : defaultPageSize}
+              pageSizeOptions={gallery ? GALLERY_PAGE_SIZE_OPTIONS : pageSizeOptions}
+              actions={
+                galleryCard || toolbarActions ? (
+                  <>
+                    {galleryCard && (
+                      <Tabs
+                        value={view}
+                        onValueChange={(next) => setView(next as "table" | "gallery")}
+                      >
+                        <TabsList aria-label={`${title} view`}>
+                          <TabsTrigger value="gallery" className="px-3">
+                            <LayoutGridIcon /> Gallery
+                          </TabsTrigger>
+                          <TabsTrigger value="table" className="px-3">
+                            <TableIcon /> Table
+                          </TabsTrigger>
+                        </TabsList>
+                      </Tabs>
+                    )}
+                    {toolbarActions}
+                  </>
+                ) : undefined
+              }
+              renderBody={
+                gallery
+                  ? (galleryRows) => (
+                      <ul
+                        aria-label={`${title} gallery`}
+                        className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @3xl/main:grid-cols-3 @6xl/main:grid-cols-4"
+                      >
+                        {galleryRows.map((row) => (
+                          <li key={row.id} className="min-w-0">
+                            {galleryCard(row, <CrudRowActions row={row} />)}
+                          </li>
+                        ))}
+                      </ul>
+                    )
+                  : undefined
+              }
               showVisibilityToggle={false}
               showHeaderVisibilityToggle={false}
               defaultColumnPinning={{

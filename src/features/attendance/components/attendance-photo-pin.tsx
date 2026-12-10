@@ -1,8 +1,13 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { SelfieImage } from "./attendance-selfie";
 import type { CheckedInRecord } from "../types/attendance";
-import { statusFillClasses, statusLabels, statusRingClasses } from "../utils/attendance-format";
+import {
+  statusFillClasses,
+  statusLabels,
+  statusRingClasses,
+} from "../utils/attendance-format";
 
 /** Pin peta berupa foto selfie check-in; warna cincin mengikuti status. */
 export function AttendancePhotoPin({
@@ -32,17 +37,18 @@ export function AttendancePhotoPin({
           selected ? "size-14" : "size-10",
         )}
       >
-        {/* Foto dari URL eksternal API absensi; next/image butuh remotePatterns per host. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={checkIn.photoUrl}
-          alt=""
-          loading="lazy"
-          draggable={false}
+        <SelfieImage
+          photoUrl={checkIn.photoUrl}
           className="size-full object-cover"
         />
       </span>
-      <span aria-hidden className={cn("-mt-0.5 h-2.5 w-[3px] rounded-b-full", statusFillClasses[status])} />
+      <span
+        aria-hidden
+        className={cn(
+          "-mt-0.5 h-2.5 w-[3px] rounded-b-full",
+          statusFillClasses[status],
+        )}
+      />
       <span aria-hidden className="size-1.5 rounded-full bg-foreground/40" />
     </button>
   );

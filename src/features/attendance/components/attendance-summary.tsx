@@ -1,5 +1,10 @@
 import type { LucideIcon } from "lucide-react";
-import { AlarmClockIcon, CalendarOffIcon, UserCheckIcon, UserXIcon } from "lucide-react";
+import {
+  AlarmClockIcon,
+  CalendarOffIcon,
+  UserCheckIcon,
+  UserXIcon,
+} from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -12,7 +17,10 @@ type SummaryItem = {
   tone: string;
 };
 
-function count(rows: readonly AttendanceRecord[], ...statuses: AttendanceStatus[]) {
+function count(
+  rows: readonly AttendanceRecord[],
+  ...statuses: AttendanceStatus[]
+) {
   return rows.filter((row) => statuses.includes(row.status)).length;
 }
 
@@ -53,19 +61,30 @@ export function AttendanceSummary({
   ];
 
   return (
-    <section aria-label="Attendance summary" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+    <section
+      aria-label="Attendance summary"
+      className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
+    >
       {items.map((item) => {
         const Icon = item.icon;
         return (
-          <Card key={item.label} className="flex-row items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4">
+          <Card
+            key={item.label}
+            className="flex-row items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4"
+          >
             <span
               aria-hidden
-              className={cn("grid size-9 shrink-0 place-items-center rounded-xl sm:size-11", item.tone)}
+              className={cn(
+                "grid size-9 shrink-0 place-items-center rounded-xl sm:size-11",
+                item.tone,
+              )}
             >
               <Icon className="size-5" />
             </span>
             <div className="flex min-w-0 flex-col gap-0.5">
-              <p className="truncate text-sm text-muted-foreground">{item.label}</p>
+              <p className="truncate text-sm text-muted-foreground">
+                {item.label}
+              </p>
               <p className="flex items-baseline gap-1.5">
                 <span className="text-2xl font-semibold tracking-tight tabular-nums">
                   {ready ? item.count : "–"}

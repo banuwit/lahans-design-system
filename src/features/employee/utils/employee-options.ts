@@ -103,7 +103,7 @@ export const statusLabels: Record<(typeof EMPLOYEE_STATUSES)[number], string> = 
 
 export const statusTones: Record<(typeof EMPLOYEE_STATUSES)[number], BadgeTone> = {
   active: "emerald",
-  inactive: "slate",
+  inactive: "rose",
 };
 
 const toOptions = <V extends string>(values: readonly V[], labels: Record<V, string>) =>

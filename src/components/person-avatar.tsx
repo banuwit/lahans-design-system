@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { UserIcon } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,8 @@ type PersonAvatarProps = Omit<
   src?: string | null;
   /** `lg` is 36px (the height of a name line plus a small line under it), not the 40px of `Avatar`. */
   size?: "default" | "sm" | "lg";
+  /** What shows without a photo: initials (default) or a neutral gray user icon. */
+  fallback?: "initials" | "icon";
   className?: string;
 };
 
@@ -35,6 +38,7 @@ export function PersonAvatar({
   name,
   src,
   size = "default",
+  fallback = "initials",
   className,
   ...props
 }: PersonAvatarProps) {
@@ -46,9 +50,15 @@ export function PersonAvatar({
       {...props}
     >
       {src && <AvatarImage src={src} alt="" />}
-      <AvatarFallback className={cn("font-medium", genderTone.female)}>
-        {initials(name)}
-      </AvatarFallback>
+      {fallback === "icon" ? (
+        <AvatarFallback className="bg-muted text-muted-foreground">
+          <UserIcon className="size-1/2" />
+        </AvatarFallback>
+      ) : (
+        <AvatarFallback className={cn("font-medium", genderTone.female)}>
+          {initials(name)}
+        </AvatarFallback>
+      )}
     </Avatar>
   );
 }

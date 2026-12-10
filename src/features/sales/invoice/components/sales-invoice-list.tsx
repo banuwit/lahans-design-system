@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type {
   ColumnOrderState,
   ColumnPinningState,
@@ -8,6 +8,11 @@ import type {
 } from "@tanstack/react-table";
 
 import { DataGridClient } from "@/components/data-grid/data-grid-client";
+import {
+  DateRangeFilter,
+  type DateRangeValue,
+} from "@/components/filter/date-range-filter";
+import { dateRangePresets } from "@/components/filter/date-range-presets";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Card, CardContent } from "@/components/ui/card";
 import type { SalesInvoice } from "../types/sales-invoice";
@@ -30,7 +35,7 @@ const statusOptions = Object.entries(statusLabels).map(([value, label]) => ({
 const NO_PINNING: ColumnPinningState = { start: [], end: [] };
 
 /** Tabel sales invoice; dirender di tab "Sales Invoice" halaman Sales. */
-export function SalesInvoiceList() {
+export function SalesInvoiceList({ header }: { header: ReactNode }) {
   const [viewing, setViewing] = useState<SalesInvoice | null>(null);
   const columns = useMemo(
     () => createSalesInvoiceColumns({ onView: setViewing }),
@@ -43,6 +48,12 @@ export function SalesInvoiceList() {
     status: false,
   });
   const [order, setOrder] = useState<ColumnOrderState>([]);
+  const [dateRange, setDateRange] = useState<DateRangeValue>(null);
+  const rows = dateRange
+    ? salesInvoices.filter(
+        (row) => row.transDate >= dateRange.from && row.transDate <= dateRange.to,
+      )
+    : salesInvoices;
   // Desktop: No dan Number tetap terlihat saat tabel di-scroll horizontal.
   // HP: tanpa pin, karena kolom pin memakan hampir seluruh lebar layar.
   const isMobile = useIsMobile();
@@ -52,11 +63,13 @@ export function SalesInvoiceList() {
   });
   return (
     <section aria-label="Daftar sales invoice" className="min-w-0">
-      <Card>
-        <CardContent className="min-w-0">
+      {/* Bar tab di tepi atas card (garis bawah), seperti tab di halaman kursus. */}
+      <Card className="gap-0 py-0">
+        <div className="overflow-x-auto border-b px-4 pt-2 sm:px-6">{header}</div>
+        <CardContent className="min-w-0 py-(--card-spacing)">
           <DataGridClient
             columns={columns}
-            data={salesInvoices}
+            data={rows}
             getRowId={(row) => row.id}
             defaultSorting={[{ id: "totalAmount", desc: true }]}
             columnState={{
@@ -81,12 +94,20 @@ export function SalesInvoiceList() {
                 { key: "branch", title: "Branch", options: branchOptions },
               ],
             }}
+            filterSlot={
+              <DateRangeFilter
+                value={dateRange}
+                onValueChange={setDateRange}
+                placeholder="Trans date"
+                presets={dateRangePresets(new Date())}
+              />
+            }
             pagination="advance"
             defaultPageSize={10}
             pageSizeOptions={[10, 25, 50, 100]}
             showVisibilityToggle={false}
             showHeaderVisibilityToggle={false}
-            emptyTitle="Belum ada sales invoice"
+            emptyTitle={dateRange ? "Sales invoice tidak ditemukan" : "Belum ada sales invoice"}
             emptyFilteredTitle="Sales invoice tidak ditemukan"
             emptyFilteredDescription="Coba nomor invoice lain atau ubah filter."
           />

@@ -98,6 +98,11 @@ interface DataGridClientBaseProps<TData extends RowData> {
   defaultSorting?: SortingState
   /** Extra buttons rendered to the right of the visibility toggle. */
   actions?: React.ReactNode
+  /**
+   * Replace the table with another layout (e.g. a card gallery) for the current
+   * page of rows. Toolbar, filters, search, and pagination are shared with the table.
+   */
+  renderBody?: (rows: TData[]) => React.ReactNode
   /** Extra filter controls (e.g. `DateRangeFilter`), rendered after the toolbar filters. */
   filterSlot?: React.ReactNode
   /**
@@ -202,6 +207,7 @@ export function DataGridClient<TData extends RowData>({
   renderToolbar,
   defaultSorting = [],
   actions,
+  renderBody,
   filterSlot,
   moreFilterSlot,
   moreFilterSlotActive = 0,
@@ -281,6 +287,13 @@ export function DataGridClient<TData extends RowData>({
       pageSize: defaultPageSize,
     },
   )
+
+  // Ganti ukuran halaman bawaan (mis. tabel -> gallery) tanpa mengubah search/filter.
+  const [appliedPageSize, setAppliedPageSize] = React.useState(defaultPageSize)
+  if (appliedPageSize !== defaultPageSize) {
+    setAppliedPageSize(defaultPageSize)
+    setPaginationState({ pageIndex: 0, pageSize: defaultPageSize })
+  }
 
   const table = useTable({
     features,
@@ -490,6 +503,24 @@ export function DataGridClient<TData extends RowData>({
         </div>
       )}
 
+      {renderBody ? (
+        bodyState === "rows" ? (
+          renderBody(rows.map((row) => row.original))
+        ) : (
+          <div className={cn("overflow-hidden", bordered && "rounded-md border")}>
+            {bodyState === "error" ? (
+              <DataGridError message={error || "Could not load data."} onRetry={onRetry} />
+            ) : bodyState === "loading" ? (
+              <DataGridLoading />
+            ) : (
+              <DataGridEmpty
+                title={data.length === 0 ? emptyTitle : emptyFilteredTitle}
+                description={data.length === 0 ? emptyDescription : emptyFilteredDescription}
+              />
+            )}
+          </div>
+        )
+      ) : (
       <div className={cn("overflow-hidden", bordered && "rounded-md border")}>
         <Table {...tableProps} className={cn(columnLines && "[&_th:not(:last-child)]:border-r [&_td:not(:last-child)]:border-r", tableProps?.className)} aria-rowcount={useVirtualRows ? virtualScroll!.totalCount + 1 : tableProps?.["aria-rowcount"]}
           renderContainer={useVirtualRows || useStickyHeader ? (children) => (
@@ -601,6 +632,7 @@ export function DataGridClient<TData extends RowData>({
           </TableBody>
         </Table>
       </div>
+      )}
 
       {bodyState !== "error" &&
         bodyState !== "loading" &&

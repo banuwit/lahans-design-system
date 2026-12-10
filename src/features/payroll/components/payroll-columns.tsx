@@ -34,7 +34,7 @@ export const PayrollRowActionContext = createContext<
 
 export function PayrollStatusBadge({ active }: { active: boolean }) {
   return (
-    <StatusBadge tone={active ? "emerald" : "amber"}>
+    <StatusBadge tone={active ? "emerald" : "rose"}>
       {active ? "Active" : "Inactive"}
     </StatusBadge>
   );

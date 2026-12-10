@@ -9,8 +9,8 @@ export type AttendanceCheckIn = {
   position: LngLat;
   /** Akurasi GPS dalam meter. */
   accuracy: number;
-  /** Foto selfie saat check-in; dipakai sebagai pin di peta. */
-  photoUrl: string;
+  /** Foto selfie saat check-in; dipakai sebagai pin di peta. Kosong bila tidak ada foto. */
+  photoUrl: string | null;
   /** `office` bila dalam radius kantor cabang, `field` bila di luar. */
   location: "office" | "field";
   /** Label lokasi, mis. "Cirebon Branch" atau "Field visit · 2.4 km from Garut Branch". */

@@ -37,7 +37,7 @@ type ImportOutcome =
   | { ok: true; created: number; updated: number }
   | { ok: false; errors: string[] };
 
-/** Dropdown Actions di header Employee: Download template, Import, Export (CSV). */
+/** Dropdown Actions di header Employee: Template, Import, Export (CSV). */
 export function EmployeeDataActions({
   data,
   rows,
@@ -79,7 +79,7 @@ export function EmployeeDataActions({
             onClick={() => downloadCsv("employee-template.csv", employeeTemplateCsv())}
           >
             <FileDownIcon />
-            Download template
+            Template
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => fileInput.current?.click()}>
             <UploadIcon />

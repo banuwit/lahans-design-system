@@ -105,6 +105,8 @@ export function generateAttendance(
       const firstName = employee.name.split(" ")[0] ?? "";
       const gender = femaleFirstNames.has(firstName) ? "women" : "men";
       const checkOutMinutes = shiftEnd - 10 + Math.floor(next() * 90);
+      // Sebagian kecil check-in tanpa foto selfie (contoh avatar default).
+      const hasSelfie = next() >= 0.2;
 
       return {
         ...base,
@@ -113,7 +115,7 @@ export function generateAttendance(
           time: toTime(minutes),
           position,
           accuracy: Math.round(4 + next() * (field ? 26 : 12)),
-          photoUrl: selfiePhotoUrl(gender, hash(employee.id)),
+          photoUrl: hasSelfie ? selfiePhotoUrl(gender, hash(employee.id)) : null,
           location: field ? ("field" as const) : ("office" as const),
           address: field
             ? `Field visit · ${(distance / 1000).toFixed(1)} km from ${site.name}`
