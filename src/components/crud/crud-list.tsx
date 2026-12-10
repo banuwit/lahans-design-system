@@ -177,6 +177,10 @@ export function CrudList<T extends { id: string }>({
   moreFilters,
   moreFiltersActive = 0,
   searchPlaceholder,
+  pinFirstColumn = false,
+  actionsInFirstColumn = false,
+  defaultPageSize,
+  pageSizeOptions,
 }: {
   title: string;
   rows: T[];
@@ -203,6 +207,14 @@ export function CrudList<T extends { id: string }>({
   moreFiltersActive?: number;
   /** Placeholder pencarian; default `Search <label kolom pertama>...`. */
   searchPlaceholder?: string;
+  /** Pin kolom No dan kolom pertama di kiri agar tetap terlihat saat scroll horizontal. */
+  pinFirstColumn?: boolean;
+  /** Tombol aksi di sisi kanan kolom pertama, menggantikan kolom Actions. */
+  actionsInFirstColumn?: boolean;
+  /** Jumlah baris awal per halaman; default `PAGE_SIZE` grid (20). */
+  defaultPageSize?: number;
+  /** Pilihan jumlah baris di pagination advance; default `PAGE_SIZE_OPTIONS` grid. */
+  pageSizeOptions?: number[];
 }) {
   const gridColumns = useMemo<ColumnDef<DataGridFeatures, T>[]>(
     () => [
@@ -223,33 +235,49 @@ export function CrudList<T extends { id: string }>({
           );
         },
       },
-      ...columns.map((config): ColumnDef<DataGridFeatures, T> => ({
+      ...columns.map((config, index): ColumnDef<DataGridFeatures, T> => ({
         id: config.key,
         accessorFn: (row) => config.value(row),
         header: ({ column }) => (
           <DataGridHeaderSort column={column} title={config.label} />
         ),
-        cell: ({ row }) => (
-          <div
-            className="max-w-72 truncate"
-            style={config.width ? { minWidth: config.width } : undefined}
-            title={String(config.value(row.original))}
-          >
-            {config.render
-              ? config.render(row.original)
-              : String(config.value(row.original))}
-          </div>
-        ),
+        cell: ({ row }) => {
+          const content = (
+            <div
+              className="max-w-72 truncate"
+              style={config.width ? { minWidth: config.width } : undefined}
+              title={String(config.value(row.original))}
+            >
+              {config.render
+                ? config.render(row.original)
+                : String(config.value(row.original))}
+            </div>
+          );
+          if (!(actionsInFirstColumn && index === 0)) return content;
+          return (
+            <div className="flex items-center justify-between gap-2">
+              {content}
+              {/* -me-2 membatalkan padding sel agar tombol menempel ke border kanan. */}
+              <div className="-me-2 shrink-0">
+                <CrudRowActions row={row.original} />
+              </div>
+            </div>
+          );
+        },
       })),
-      {
-        id: "actions",
-        header: () => <DataGridHeader title="Actions" />,
-        enableSorting: false,
-        enableHiding: false,
-        cell: ({ row }) => <CrudRowActions row={row.original} />,
-      },
+      ...(actionsInFirstColumn
+        ? []
+        : [
+            {
+              id: "actions",
+              header: () => <DataGridHeader title="Actions" />,
+              enableSorting: false,
+              enableHiding: false,
+              cell: ({ row }) => <CrudRowActions row={row.original} />,
+            } satisfies ColumnDef<DataGridFeatures, T>,
+          ]),
     ],
-    [columns],
+    [columns, actionsInFirstColumn],
   );
   const searchColumn = columns[0];
   const actions = {
@@ -289,11 +317,14 @@ export function CrudList<T extends { id: string }>({
               moreFilterSlotActive={moreFiltersActive}
               loading={loading}
               pagination={pagination}
+              defaultPageSize={defaultPageSize}
+              pageSizeOptions={pageSizeOptions}
               showVisibilityToggle={false}
               showHeaderVisibilityToggle={false}
               defaultColumnPinning={{
-                start: [],
-                end: pinActions ? ["actions"] : [],
+                start:
+                  pinFirstColumn && searchColumn ? ["no", searchColumn.key] : [],
+                end: pinActions && !actionsInFirstColumn ? ["actions"] : [],
               }}
               emptyTitle={
                 filtersActive

@@ -45,7 +45,7 @@ export type NavigationSection = {
 /**
  * Menu sidebar per section. Setiap section punya route group sendiri di
  * `src/app/(backoffice)/(<section>)`. Urutan menu alfabetis per section; di
- * Dashboard, Main selalu pertama (lihat .agents/rules/structure-folder.md).
+ * Human Resource, Employee sebelum Attendance; di Dashboard, Main selalu pertama (lihat .agents/rules/structure-folder.md).
  *
  * Menu boleh didaftarkan sebelum halamannya dibuat: URL tanpa page.tsx ditangkap
  * `(backoffice)/[...slug]` dan menampilkan halaman 404 di dalam shell.
@@ -64,8 +64,8 @@ const mainNavigation: NavigationSection[] = [
     title: "Human Resource",
     icon: <UsersRoundIcon />,
     items: [
-      { title: "Attendance", url: "/attendance", icon: <ClockIcon /> },
       { title: "Employee", url: "/employee", icon: <UsersRoundIcon /> },
+      { title: "Attendance", url: "/attendance", icon: <ClockIcon /> },
       { title: "Leave", url: "/leave", icon: <CalendarOffIcon /> },
       { title: "Payroll", url: "/payroll", icon: <WalletIcon /> },
       { title: "Pengumuman", url: "/pengumuman", icon: <MegaphoneIcon /> },

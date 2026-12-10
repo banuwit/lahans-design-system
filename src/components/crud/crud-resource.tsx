@@ -42,6 +42,10 @@ export function CrudResource<T extends CrudRecord>({
   moreFilters,
   moreFiltersActive,
   searchPlaceholder,
+  pinFirstColumn,
+  actionsInFirstColumn,
+  defaultPageSize,
+  pageSizeOptions,
 }: {
   title: string;
   heading?: string;
@@ -68,6 +72,14 @@ export function CrudResource<T extends CrudRecord>({
   moreFiltersActive?: number;
   /** Placeholder pencarian daftar; lihat `CrudList`. */
   searchPlaceholder?: string;
+  /** Pin kolom No dan kolom pertama; lihat `CrudList`. */
+  pinFirstColumn?: boolean;
+  /** Tombol aksi di kolom pertama; lihat `CrudList`. */
+  actionsInFirstColumn?: boolean;
+  /** Jumlah baris awal per halaman; lihat `CrudList`. */
+  defaultPageSize?: number;
+  /** Pilihan jumlah baris; lihat `CrudList`. */
+  pageSizeOptions?: number[];
 }) {
   const [panel, setPanel] = useState<Panel<T> | null>(null);
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
@@ -249,6 +261,10 @@ export function CrudResource<T extends CrudRecord>({
         moreFilters={moreFilters}
         moreFiltersActive={moreFiltersActive}
         searchPlaceholder={searchPlaceholder}
+        pinFirstColumn={pinFirstColumn}
+        actionsInFirstColumn={actionsInFirstColumn}
+        defaultPageSize={defaultPageSize}
+        pageSizeOptions={pageSizeOptions}
         onView={(row) => open({ mode: "view", record: row })}
         onEdit={(row) => open({ mode: "edit", record: row })}
         onDelete={(row) => {

@@ -105,7 +105,7 @@ src/features/<fitur>/
 - Satu URL hanya boleh dimiliki satu group.
 - Menu boleh didaftarkan di `app-navigation.tsx` sebelum halamannya ada; URL-nya ditangkap `(backoffice)/[...slug]` dan menampilkan 404 di dalam shell sampai `page.tsx` dibuat di group section-nya.
 - Jangan menambah `layout.tsx` di group ini hanya untuk pengelompokan; shell tetap di `(backoffice)/layout.tsx`.
-- Urutan menu level atas di `app-navigation.tsx` alfabetis per section (tanpa memperhatikan huruf besar-kecil); urutan section mengikuti `app-navigation.tsx`. Di section Dashboard (dan submenu Dashboard bila ada), Main selalu pertama dan sisanya alfabetis; submenu lain mempertahankan urutan yang ada. Menu baru disisipkan sesuai abjad.
+- Urutan menu level atas di `app-navigation.tsx` alfabetis per section (tanpa memperhatikan huruf besar-kecil); urutan section mengikuti `app-navigation.tsx`. Di section Dashboard (dan submenu Dashboard bila ada), Main selalu pertama dan sisanya alfabetis. Di section Human Resource, Employee berada sebelum Attendance (pengecualian); submenu lain mempertahankan urutan yang ada. Menu baru disisipkan sesuai abjad.
 - Hanya `src/app/` yang dikelompokkan per section; `src/features/` tidak.
 
 ### Hubungan route dan fitur
@@ -249,7 +249,7 @@ export function InvoicePage() {
 - [ ] Tidak ada folder di luar standar (`constants/`, `stores/`, `styles/`, `validations/`, `server/`, `features/*/api/`, `features/*/patterns/`).
 - [ ] Tidak ada impor `components/* → features/*` atau `components/* → mocks/*`, dan tidak ada barrel `index.ts` baru.
 - [ ] Nama menu, segmen route, folder fitur, file, dan mock memakai nama yang sama.
-- [ ] Menu di `app-navigation.tsx` urut alfabetis per section (Dashboard/Main sebagai pengecualian).
+- [ ] Menu di `app-navigation.tsx` urut alfabetis per section (pengecualian: Dashboard/Main pertama, Employee sebelum Attendance).
 - [ ] `tsc`, `pnpm lint`, dan `pnpm build` lolos.
 
 ## Status project saat ini

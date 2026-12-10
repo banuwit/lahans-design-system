@@ -28,6 +28,10 @@ export function EmployeePage() {
       pattern="page"
       pagination="advance"
       searchPlaceholder="Search name..."
+      pinFirstColumn
+      actionsInFirstColumn
+      defaultPageSize={10}
+      pageSizeOptions={[10, 25, 50, 100]}
       summary={<EmployeeSummary rows={data} ready={ready} />}
       filterSlot={
         <EmployeeStatusToggle
