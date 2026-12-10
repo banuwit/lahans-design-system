@@ -1,0 +1,59 @@
+/* Scroll-linked timeline rail: the red line grows and each marker fills as the
+   reader moves down the page. Without scroll-driven animation support, or with
+   reduced motion, the rail stays a plain line with solid markers. */
+
+.history-timeline-rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.history-timeline-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--primary);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.history-timeline-dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--card);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .history-timeline-rail::after {
+      animation: history-timeline-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 45% exit 15%;
+    }
+
+    .history-timeline-dot {
+      animation: history-timeline-mark linear both;
+      animation-timeline: view();
+      animation-range: entry 25% entry 100%;
+    }
+  }
+}
+
+@keyframes history-timeline-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes history-timeline-mark {
+  from {
+    background: var(--card);
+    box-shadow:
+      0 0 0 4px var(--card),
+      inset 0 0 0 2px var(--border);
+    transform: scale(0.8);
+  }
+}

@@ -22,7 +22,21 @@ export interface FormSelectOption {
   description?: string;
   /** Shows the label as a `StatusBadge` of this tone, in the list and the trigger. */
   tone?: BadgeTone;
+  /** Colored dot before the label (a `bg-*` class), in the list and the trigger. */
+  dotClassName?: string;
   disabled?: boolean;
+}
+
+function OptionLabel({ option }: { option: FormSelectOption }) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <span
+        aria-hidden
+        className={cn("size-2 shrink-0 rounded-full", option.dotClassName)}
+      />
+      <span className="truncate">{option.label}</span>
+    </span>
+  );
 }
 
 export interface FormSelectProps {
@@ -115,16 +129,20 @@ export function FormSelect({
         <SelectValue placeholder={placeholder}>
           {picked?.tone
             ? () => <StatusBadge tone={picked.tone}>{picked.label}</StatusBadge>
-            : stacked
-              ? () => (
-                  <span className="flex min-w-0 flex-col items-start gap-0.5 text-left">
-                    <span className="max-w-full truncate">{picked.label}</span>
-                    <span className="max-w-full truncate text-xs text-muted-foreground">
-                      {picked.description}
+            : picked?.dotClassName
+              ? () => <OptionLabel option={picked} />
+              : stacked
+                ? () => (
+                    <span className="flex min-w-0 flex-col items-start gap-0.5 text-left">
+                      <span className="max-w-full truncate">
+                        {picked.label}
+                      </span>
+                      <span className="max-w-full truncate text-xs text-muted-foreground">
+                        {picked.description}
+                      </span>
                     </span>
-                  </span>
-                )
-              : undefined}
+                  )
+                : undefined}
         </SelectValue>
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false} align="start">
@@ -146,6 +164,8 @@ export function FormSelect({
               </span>
             ) : option.tone ? (
               <StatusBadge tone={option.tone}>{option.label}</StatusBadge>
+            ) : option.dotClassName ? (
+              <OptionLabel option={option} />
             ) : (
               option.label
             )}

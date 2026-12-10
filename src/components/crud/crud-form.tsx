@@ -41,6 +41,8 @@ export type CrudField<T> = {
     label: string;
     /** Second line under the label in the list. */
     description?: string;
+    /** Colored dot before the label (a `bg-*` class). */
+    dotClassName?: string;
     parent?: string;
   }[];
   /** Optional `select` only: label of the empty choice. Default: "No parent". */

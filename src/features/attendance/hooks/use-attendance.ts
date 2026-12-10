@@ -1,21 +1,11 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 
 import { useEmployees } from "@/features/employee/hooks/use-employees";
+import { useToday } from "@/hooks/use-today";
 import type { AttendanceRecord } from "../types/attendance";
-import { todayIso } from "../utils/attendance-format";
 import { generateAttendance } from "../utils/attendance-generator";
-
-const noopSubscribe = () => () => {};
-
-/**
- * Tanggal hari ini di browser pengguna. Saat prerender bernilai `""`, karena
- * "hari ini" baru diketahui di klien.
- */
-export function useToday() {
-  return useSyncExternalStore(noopSubscribe, () => todayIso(), () => "");
-}
 
 /** Absensi semua pegawai aktif pada `date` (`yyyy-MM-dd`). */
 export function useAttendance(date: string) {

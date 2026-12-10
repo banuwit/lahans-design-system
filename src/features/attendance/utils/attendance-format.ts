@@ -44,13 +44,6 @@ export function formatAttendanceDate(date: string) {
   return dateFormatter.format(new Date(`${date}T00:00:00`));
 }
 
-/** Tanggal lokal hari ini sebagai `yyyy-MM-dd`. */
-export function todayIso(now = new Date()) {
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 /** `[lng, lat]` → "-6.91750, 107.61910". */
 export function formatCoordinates([lng, lat]: [number, number]) {
   return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;

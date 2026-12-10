@@ -28,6 +28,24 @@ Detailed conventions live in `.agents/rules/` (written in Indonesian). Read the 
 
 Some examples in these files reference features that were removed. Trust the actual code where they disagree.
 
+## Skills
+
+Project skills live in `.agents/skills/<name>/SKILL.md`. **At the start of every session and before each task, read the SKILL.md of every skill relevant to the work** (and the reference files it points to as needed). Project rules in `.agents/rules/` and this file take precedence over a skill where they conflict.
+
+| Skill | Read when |
+|---|---|
+| `next-best-practices` | Any Next.js work: routes, RSC/client boundaries, data fetching, metadata, route handlers, caching |
+| `vercel-react-best-practices` | Writing, reviewing, or refactoring React/Next.js code (performance, rendering, bundle size) |
+| `vercel-composition-patterns` | Designing component APIs: compound components, context providers, avoiding boolean-prop sprawl |
+| `shadcn` | Adding, composing, styling, or fixing shadcn/ui components (Base UI, `render` prop) or registries |
+| `tailwind-design-system` | Theme tokens, `globals.css`, Tailwind v4 patterns, shared UI components |
+| `ui-ux-pro-max` | Designing or building pages/components: layout, typography, color, accessibility, charts |
+| `frontend-design` | New UI or visual redesigns that need a deliberate aesthetic direction |
+| `web-design-guidelines` | Reviewing/auditing UI for accessibility and UX guideline compliance |
+| `ponytail` | Any coding task — keep changes minimal, avoid over-engineering |
+| `grill-me` | Stress-testing a plan or design before implementing |
+| `caveman` | Only when the user asks for terse/caveman mode |
+
 ## Stack specifics
 
 - **Next.js 16.5.1** with `cacheComponents`, `partialPrefetching`, and `reactCompiler` enabled (`next.config.ts`). Under Cache Components:
