@@ -35,6 +35,7 @@ export function CrudResource<T extends CrudRecord>({
   form,
   onSave,
   onDelete,
+  pagination,
 }: {
   title: string;
   heading?: string;
@@ -49,6 +50,8 @@ export function CrudResource<T extends CrudRecord>({
   form: (props: CrudFormProps<T>) => ReactNode;
   onSave: (record: T, isNew: boolean, expectedUpdatedAt?: string) => boolean;
   onDelete: (record: T) => boolean;
+  /** Gaya pagination daftar; default "simple". */
+  pagination?: "simple" | "advance";
 }) {
   const [panel, setPanel] = useState<Panel<T> | null>(null);
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
@@ -223,6 +226,7 @@ export function CrudResource<T extends CrudRecord>({
         basePath={basePath}
         pinActions={pattern === "inline"}
         actionsMenu={pattern === "page" || pattern === "dialog"}
+        pagination={pagination}
         onView={(row) => open({ mode: "view", record: row })}
         onEdit={(row) => open({ mode: "edit", record: row })}
         onDelete={(row) => {

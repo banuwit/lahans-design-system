@@ -12,11 +12,7 @@ import { ChangePasswordForm } from "./change-password-form";
 export function ChangePasswordPage() {
   return (
     <AppBody>
-      <PageHeading
-        title="Change Password"
-        currentPage="Change Password"
-        description="Use a strong password you do not use anywhere else."
-      />
+      <PageHeading title="Change Password" currentPage="Change Password" />
       <Card className="w-full max-w-xl">
         <CardHeader>
           <CardTitle>Update your password</CardTitle>

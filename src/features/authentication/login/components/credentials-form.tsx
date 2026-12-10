@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   InputGroup,
@@ -13,11 +13,8 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 
-export function CredentialsForm({
-  placeholder = "Email or username",
-}: {
-  placeholder?: string;
-}) {
+// Input ukuran besar (h-10). Label visual dihilangkan; aria-label menjaga aksesibilitas.
+export function CredentialsForm() {
   const id = useId();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -31,26 +28,29 @@ export function CredentialsForm({
         router.push("/dashboard");
       }}
     >
-      <FieldGroup className="gap-4">
-        <Field className="gap-1.5">
-          <FieldLabel htmlFor={`${id}-username`}>Email or username</FieldLabel>
+      <FieldGroup className="gap-3">
+        <Field>
           <Input
-            id={`${id}-username`}
-            name="username"
+            id={`${id}-email`}
+            name="email"
+            type="email"
             autoComplete="username"
-            placeholder={placeholder}
+            placeholder="Email"
+            aria-label="Email"
+            className="h-10 px-3"
             required
           />
         </Field>
-        <Field className="gap-1.5">
-          <FieldLabel htmlFor={`${id}-password`}>Password</FieldLabel>
-          <InputGroup>
+        <Field>
+          <InputGroup className="h-10">
             <InputGroupInput
               id={`${id}-password`}
               name="password"
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
-              placeholder="Enter your password"
+              placeholder="Password"
+              aria-label="Password"
+              className="px-3"
               required
             />
             <InputGroupAddon align="inline-end">
@@ -67,7 +67,7 @@ export function CredentialsForm({
           </InputGroup>
         </Field>
       </FieldGroup>
-      <Button type="submit" className="w-full">
+      <Button type="submit" size="lg" className="h-10 w-full">
         Sign in
       </Button>
     </form>

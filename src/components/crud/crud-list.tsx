@@ -171,6 +171,7 @@ export function CrudList<T extends { id: string }>({
   basePath,
   pinActions = false,
   actionsMenu = false,
+  pagination = "simple",
 }: {
   title: string;
   rows: T[];
@@ -185,6 +186,8 @@ export function CrudList<T extends { id: string }>({
   pinActions?: boolean;
   /** Aksi baris dalam dropdown ikon ellipsis, bukan deretan tombol. */
   actionsMenu?: boolean;
+  /** "advance": info halaman, pilihan jumlah baris, tombol first/prev/next/last. */
+  pagination?: "simple" | "advance";
 }) {
   const gridColumns = useMemo<ColumnDef<DataGridFeatures, T>[]>(
     () => [
@@ -265,7 +268,7 @@ export function CrudList<T extends { id: string }>({
                   : undefined
               }
               loading={loading}
-              pagination="simple"
+              pagination={pagination}
               showVisibilityToggle={false}
               showHeaderVisibilityToggle={false}
               defaultColumnPinning={{

@@ -3,12 +3,23 @@
 import * as React from "react"
 import { cn } from "cn"
 
-function Table({ className, containerProps, renderContainer, ...props }: React.ComponentProps<"table"> & {
+// containerProps/renderContainer dipakai Data Grid (virtual scroll & sticky header);
+// jangan dihapus saat komponen ini di-update dari shadcn.
+function Table({
+  className,
+  containerProps,
+  renderContainer,
+  ...props
+}: React.ComponentProps<"table"> & {
   containerProps?: React.ComponentProps<"div">
   renderContainer?: (table: React.ReactNode) => React.ReactNode
 }) {
   const table = (
-    <table data-slot="table" className={cn("w-full caption-bottom text-sm", className)} {...props} />
+    <table
+      data-slot="table"
+      className={cn("w-full caption-bottom text-sm", className)}
+      {...props}
+    />
   )
   if (renderContainer) return renderContainer(table)
   return (

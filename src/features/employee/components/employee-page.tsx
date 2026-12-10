@@ -13,6 +13,7 @@ export function EmployeePage() {
     <CrudResource<Employee>
       title="Employee"
       pattern="page"
+      pagination="advance"
       basePath={EMPLOYEE_BASE_PATH}
       rows={data}
       ready={ready}

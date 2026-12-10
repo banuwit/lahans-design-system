@@ -21,7 +21,7 @@ export function KpiStrip({
     <section
       aria-label={label}
       className={cn(
-        "grid gap-px overflow-hidden rounded-xl bg-border ring-1 ring-foreground/10 sm:grid-cols-2",
+        "grid gap-px overflow-hidden rounded-xl bg-border sm:grid-cols-2",
         items.length === 3 ? "lg:grid-cols-3" : "xl:grid-cols-4",
         className,
       )}

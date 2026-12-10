@@ -58,90 +58,94 @@
   --app-font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: var(--app-primary-light, oklch(54.6% 0.245 262.881));
-  --primary-foreground: var(--app-primary-foreground, #fff);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  /* Primary per aplikasi: --app-primary-* di-set oleh AppSwitcher; fallback = warna preset. */
+  --primary: var(--app-primary-light, oklch(0.505 0.213 27.518));
+  --primary-foreground: var(--app-primary-foreground, oklch(0.971 0.013 17.38));
   --primary-text: var(--app-primary-text-light, oklch(48.8% 0.243 264.376));
   /* Default hover tombol primary (dulu di-set inline oleh Preferences). */
   --app-primary-hover: color-mix(in oklch, var(--primary) 90%, black);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.52 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
   --ring: var(--primary);
-  --chart-1: oklch(0.704 0.14 182.503); /* teal-500 */
-  --chart-2: oklch(0.623 0.214 259.815); /* blue-500 */
-  --chart-3: oklch(0.769 0.188 70.08); /* amber-500 */
-  --chart-4: oklch(0.606 0.25 292.717); /* violet-500 */
-  --chart-5: oklch(0.645 0.246 16.439); /* rose-500 */
+  --chart-1: oklch(0.845 0.143 164.978); /* teal-500 */
+  --chart-2: oklch(0.696 0.17 162.48); /* blue-500 */
+  --chart-3: oklch(0.596 0.145 163.225); /* amber-500 */
+  --chart-4: oklch(0.508 0.118 165.612); /* violet-500 */
+  --chart-5: oklch(0.432 0.095 166.913); /* rose-500 */
   --chart-6: oklch(0.715 0.143 215.221); /* cyan-500 */
   --chart-7: oklch(0.705 0.213 47.604); /* orange-500 */
   --chart-8: oklch(0.667 0.295 322.15); /* fuchsia-500 */
   --chart-9: oklch(0.768 0.233 130.85); /* lime-500 */
   --chart-10: oklch(0.554 0.046 257.417); /* slate-500 */
-  --radius: 0.625rem;
+  --radius: 0.875rem;
   --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.705 0.015 286.067);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--app-primary-dark, oklch(54.6% 0.245 262.881));
-  --primary-foreground: var(--app-primary-foreground, #fff);
+  --primary: var(--app-primary-dark, oklch(0.444 0.177 26.899));
+  --primary-foreground: var(--app-primary-foreground, oklch(0.971 0.013 17.38));
   --primary-text: var(--app-primary-text-dark, oklch(80.9% 0.105 251.813));
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: var(--primary);
-  --chart-1: oklch(0.6 0.118 184.704); /* teal-600 */
-  --chart-2: oklch(0.546 0.245 262.881); /* blue-600 */
-  --chart-3: oklch(0.666 0.179 58.318); /* amber-600 */
-  --chart-4: oklch(0.541 0.281 293.009); /* violet-600 */
-  --chart-5: oklch(0.586 0.253 17.585); /* rose-600 */
+  --chart-1: oklch(0.845 0.143 164.978); /* teal-600 */
+  --chart-2: oklch(0.696 0.17 162.48); /* blue-600 */
+  --chart-3: oklch(0.596 0.145 163.225); /* amber-600 */
+  --chart-4: oklch(0.508 0.118 165.612); /* violet-600 */
+  --chart-5: oklch(0.432 0.095 166.913); /* rose-600 */
   --chart-6: oklch(0.609 0.126 221.723); /* cyan-600 */
   --chart-7: oklch(0.646 0.222 41.116); /* orange-600 */
   --chart-8: oklch(0.591 0.293 322.896); /* fuchsia-600 */
   --chart-9: oklch(0.648 0.2 131.684); /* lime-600 */
   --chart-10: oklch(0.446 0.043 257.281); /* slate-600 */
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
 :root {
-  --sidebar: var(--app-sidebar-light, #262626);
+  /* Warna sidebar per aplikasi (AppSwitcher); fallback = Lahans Lens.
+     --sidebar = warna gelap aplikasi: dipakai solid di tema gelap, sebagai ujung
+     gradasi di tema terang, dan sebagai dasar warna hover/border sidebar. */
+  --sidebar: var(--app-sidebar-dark, #8e222b);
   --sidebar-foreground: #fff;
   --sidebar-primary: var(--sidebar-foreground);
   --sidebar-primary-foreground: var(--sidebar);
@@ -159,8 +163,53 @@
   --sidebar-ring: var(--sidebar-foreground);
 }
 
-.dark:root {
-  --sidebar: var(--app-sidebar-dark, #0a0a0a);
+/* Tema terang: gradasi diagonal dari warna terang aplikasi (kiri atas) ke warna
+   gelapnya (kanan bawah). Tema gelap tidak memakai gradasi: --sidebar solid. */
+:root:not(.dark) [data-slot="sidebar-inner"],
+:root:not(.dark) [data-slot="sidebar"][data-mobile="true"] {
+  background-image: linear-gradient(
+    160deg,
+    var(--app-sidebar-light, #e92229) 0%,
+    var(--sidebar) 100%
+  );
+}
+
+/* Sidebar floating tanpa ring/border; bayangan tetap. */
+[data-slot="sidebar-inner"] {
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Garis vertikal submenu yang terbuka: putih. */
+[data-slot="sidebar"] [data-sidebar="menu-sub"] {
+  border-color: #fff;
+}
+
+/* Teks menu navigasi sidebar (bukan team switcher) diredam (putih 70%); putih penuh saat hover, fokus, atau aktif.
+   Ikon ikut warna teks (currentColor). */
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-button"],
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"] {
+  color: rgb(255 255 255 / 0.7);
+  font-weight: 500;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-button"]:is(:hover, :focus-visible, [data-active], [data-open]),
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"]:is(:hover, :focus-visible, [data-active]) {
+  color: #fff;
+}
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"] > svg {
+  color: inherit;
+}
+
+/* Hover/klik menu navigasi tanpa background; cukup teks jadi putih. */
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-button"]:is(:hover, :active):not([data-active]),
+[data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"]:is(:hover, :active):not([data-active]) {
+  background-color: transparent;
+}
+
+/* Menu aktif di sidebar: putih 20% di atas warna aplikasi (terang & gelap). */
+[data-slot="sidebar"] [data-sidebar="menu-button"][data-active],
+[data-slot="sidebar"] [data-sidebar="menu-sub-button"][data-active] {
+  background-color: rgb(255 255 255 / 0.2);
 }
 
 [data-slot="sidebar-group-label"] {
@@ -177,12 +226,13 @@
 }
 
 .dark [data-slot="app-header"] {
-  --header-surface: var(--app-header-dark, #0a0a0a);
+  /* Lebih terang dari body (#0a0a0a) agar header floating tetap terlihat. */
+  --header-surface: var(--app-header-dark, var(--card));
 }
 
 [data-slot="sidebar-wrapper"],
 [data-slot="sidebar-inset"] {
-  background-color: var(--app-body-light, #fafafa);
+  background-color: var(--app-body-light, oklch(96.7% 0.001 286.375));
 }
 
 .dark [data-slot="sidebar-wrapper"],
@@ -192,6 +242,11 @@
 
 /* Logo WIT.: hitam di permukaan terang, putih di permukaan gelap. Sidebar
    berteks putih kecuali White pada mode terang; header berteks putih kecuali White. */
+/* Card terluar di area konten tanpa border ring; card bersarang tetap ber-ring. */
+[data-slot="app-body"] [data-slot="card"]:not([data-slot="card"] [data-slot="card"]) {
+  --tw-ring-shadow: 0 0 #0000;
+}
+
 [data-slot="app-body"] {
   background-color: transparent;
 }

@@ -1,24 +1,17 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "lucide-react";
+import { MoonIcon, PanelLeftIcon, PanelRightIcon, SunIcon } from "lucide-react";
 
+import { AppSwitcher } from "@/components/layout/app-switcher";
 import { MenuSearch } from "@/components/layout/menu-search";
 import { NavUser, type NavUserData } from "@/components/layout/nav-user";
 import { Button } from "@/components/ui/button";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar";
 
-export function AppHeaderActions({
-  user,
-  showSearch = false,
-  searchIconOnly = false,
-}: {
-  user: NavUserData;
-  showSearch?: boolean;
-  searchIconOnly?: boolean;
-}) {
+export function AppHeaderActions({ user }: { user: NavUserData }) {
   return (
-    <div className="ml-auto flex items-center gap-1 sm:gap-2">
-      {showSearch && <MenuSearch iconOnly={searchIconOnly} />}
+    <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+      <AppSwitcher />
       {/* TODO: theme belum dipersist; akan diatur oleh fitur preferences baru. */}
       <Button
         variant="ghost"
@@ -35,17 +28,44 @@ export function AppHeaderActions({
   );
 }
 
+// Tombol buka/tutup sidebar: ikon panel-left saat sidebar terbuka,
+// panel-right saat tertutup (desktop: expanded/collapsed, mobile: sheet).
+function AppSidebarTrigger({ className }: { className?: string }) {
+  const { state, isMobile, openMobile, toggleSidebar } = useSidebar();
+  const open = isMobile ? openMobile : state === "expanded";
+  const label = open ? "Collapse sidebar" : "Expand sidebar";
+
+  return (
+    <Button
+      data-sidebar="trigger"
+      data-slot="sidebar-trigger"
+      variant="ghost"
+      size="icon-sm"
+      aria-label={label}
+      aria-expanded={open}
+      title={label}
+      className={className}
+      onClick={toggleSidebar}
+    >
+      {open ? <PanelLeftIcon /> : <PanelRightIcon />}
+    </Button>
+  );
+}
+
 export function AppSidebarHeader({ user }: { user: NavUserData }) {
   return (
+    // Header floating seperti sidebar. Celah ke sidebar 16px (8px padding sidebar + px-2),
+    // celah ke konten 16px (py-4 AppBody); tepi luar 8px seperti sidebar.
+    // Shell mewarisi warna body supaya konten yang di-scroll tidak terlihat di celah atas.
     <div
       data-slot="app-sidebar-header-shell"
-      className="sticky top-0 z-20 shrink-0"
+      className="sticky top-0 z-20 shrink-0 bg-inherit px-2 pt-2"
     >
       <header
         data-slot="app-header"
-        className="border-b flex h-12 shrink-0 items-center gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+        className="flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
       >
-        <SidebarTrigger className="-ml-1" />
+        <AppSidebarTrigger className="-ml-1" />
         <MenuSearch />
         <AppHeaderActions user={user} />
       </header>

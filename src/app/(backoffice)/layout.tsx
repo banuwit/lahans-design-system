@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppSidebarHeader } from "@/components/layout/app-sidebar-header";
-import { TeamSwitcherProvider } from "@/components/layout/team-switcher";
+import { appThemeScript } from "@/components/layout/app-switcher-config";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 // Placeholder sampai session auth tersedia.
@@ -12,7 +12,9 @@ export default function BackofficeLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <TeamSwitcherProvider>
+    <>
+      {/* Terapkan primary color aplikasi tersimpan sebelum paint (lihat AppSwitcher). */}
+      <script dangerouslySetInnerHTML={{ __html: appThemeScript() }} />
       <SidebarProvider>
         {/* Sidebar & header membaca usePathname(): wajib di dalam Suspense (cacheComponents). */}
         <Suspense
@@ -27,6 +29,6 @@ export default function BackofficeLayout({
           {children}
         </SidebarInset>
       </SidebarProvider>
-    </TeamSwitcherProvider>
+    </>
   );
 }

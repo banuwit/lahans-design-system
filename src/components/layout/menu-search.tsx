@@ -71,7 +71,7 @@ export function MenuSearch({ iconOnly = false }: { iconOnly?: boolean }) {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "j") {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setOpen((current) => !current);
       }
@@ -93,12 +93,12 @@ export function MenuSearch({ iconOnly = false }: { iconOnly?: boolean }) {
       >
         <SearchIcon data-icon="inline-start" />
         {!iconOnly && (
-          <>
+          <span className="hidden items-center gap-2 sm:inline-flex">
             Search menu...
             <Kbd className="border px-1.5 text-[10px]">
-              <span className="text-xs">⌘</span>J
+              <span className="text-xs">⌘</span>K
             </Kbd>
-          </>
+          </span>
         )}
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
