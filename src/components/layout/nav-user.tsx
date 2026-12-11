@@ -9,11 +9,21 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { setLayoutMode, useLayoutMode } from "@/components/layout/layout-mode";
+import type { LayoutMode } from "@/components/layout/layout-mode-config";
 import Link from "next/link";
-import { KeyRound, LogOutIcon, UserRoundIcon } from "lucide-react";
+import {
+  KeyRound,
+  LogOutIcon,
+  PanelLeftIcon,
+  PanelTopIcon,
+  UserRoundIcon,
+} from "lucide-react";
 
 export type NavUserData = {
   name: string;
@@ -39,6 +49,7 @@ export function NavUser({
 }) {
   const inRail = placement === "rail";
   const initials = userInitials(user.name);
+  const layoutMode = useLayoutMode();
 
   return (
     <DropdownMenu>
@@ -92,6 +103,24 @@ export function NavUser({
             <KeyRound />
             Change Password
           </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        {/* Mode app shell: navigasi di sidebar, atau di menubar bawah bar atas. */}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Layout</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={layoutMode}
+            onValueChange={(value) => setLayoutMode(value as LayoutMode)}
+          >
+            <DropdownMenuRadioItem value="sidebar">
+              <PanelLeftIcon />
+              Sidebar
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="header">
+              <PanelTopIcon />
+              Header
+            </DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem

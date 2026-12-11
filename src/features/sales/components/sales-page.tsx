@@ -27,7 +27,7 @@ export function SalesPage() {
   return (
     <AppBody>
       <PageHeading title="Sales" currentPage="Sales" />
-      <Tabs value={tab} onValueChange={(next) => setTab(String(next))} className="min-w-0">
+      <Tabs value={tab} onValueChange={(next) => setTab(String(next))} className="min-w-0 flex-1">
         {tab === "invoice" && <SalesInvoiceList header={header} />}
         {tab === "return" && <SalesReturnList header={header} />}
       </Tabs>

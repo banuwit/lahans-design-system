@@ -292,16 +292,19 @@
   text-transform: uppercase;
 }
 
-[data-slot="app-header"] {
+[data-slot="app-header"],
+[data-slot="app-header-toggle"] {
   --header-surface: var(--app-header-light, #fff);
   background-color: var(--header-surface);
 }
 
-[data-slot="app-header"] {
+[data-slot="app-header"],
+[data-slot="app-header-toggle"] {
   border-color: color-mix(in oklab, var(--card-foreground) 10%, var(--card));
 }
 
-.dark [data-slot="app-header"] {
+.dark [data-slot="app-header"],
+.dark [data-slot="app-header-toggle"] {
   /* Lebih terang dari body (#0a0a0a) agar header floating tetap terlihat. */
   --header-surface: var(--app-header-dark, var(--card));
 }
@@ -309,7 +312,8 @@
 /* Header saat halaman di-scroll: semi-transparan + blur agar konten di belakangnya
    terlihat samar. Tanpa dukungan backdrop-filter, header tetap solid. */
 @supports (backdrop-filter: blur(1px)) {
-  [data-slot="app-sidebar-header-shell"][data-scrolled] [data-slot="app-header"] {
+  [data-header-shell][data-scrolled] [data-slot="app-header"],
+  [data-header-shell][data-scrolled] [data-slot="app-header-toggle"] {
     background-color: color-mix(in oklab, var(--header-surface) 72%, transparent);
     backdrop-filter: blur(16px) saturate(1.6);
     box-shadow: var(--surface-shadow);
@@ -320,8 +324,54 @@
    (ring-1 ring-foreground/10), juga saat halaman di-scroll (menggantikan bayangan). */
 @media (width < 48rem) {
   [data-slot="app-header"],
-  [data-slot="app-sidebar-header-shell"][data-scrolled] [data-slot="app-header"] {
+  [data-header-shell][data-scrolled] [data-slot="app-header"] {
     box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+}
+
+/* Tinggi shell header yang sticky: dipakai panel samping CRUD untuk menempel tepat di
+   bawahnya. Mode sidebar: celah atas 16px + header 48px. Mode layout header (menempel
+   ke tepi layar): bar atas 48px + menubar 40px + garis bawah. */
+:root {
+  --app-shell-height: 4rem;
+}
+
+/* Mode layout header (<html data-layout="header">, dipasang skrip inline sebelum paint).
+   Sampai React mengganti shell (AppHeader), sidebar hasil prerender disembunyikan dan
+   header lama menjadi placeholder setinggi shell baru, jadi konten tidak bergeser. */
+@media (width >= 48rem) {
+  html[data-layout="header"] {
+    /* + garis bawah header 1px. */
+    --app-shell-height: calc(5.5rem + 1px);
+  }
+
+  html[data-layout="header"] [data-slot="sidebar"] {
+    display: none;
+  }
+
+  html[data-layout="header"] [data-slot="app-sidebar-header-shell"] {
+    visibility: hidden;
+    height: var(--app-shell-height);
+  }
+}
+
+/* Bar atas mode layout header (md+): permukaan sewarna sidebar. Token warna netral
+   di dalamnya diarahkan ke warna teks sidebar, jadi tombol ghost, ikon, dan avatar
+   yang dipakai juga di header terang tetap terbaca tanpa varian khusus. */
+@media (width >= 48rem) {
+  [data-slot="app-header-top"] {
+    --foreground: var(--sidebar-foreground);
+    --muted: color-mix(in srgb, var(--sidebar-foreground) 15%, transparent);
+    --muted-foreground: color-mix(in srgb, var(--sidebar-foreground) 80%, transparent);
+    --accent: var(--muted);
+    --accent-foreground: var(--sidebar-foreground);
+    --ring: var(--sidebar-ring);
+    color: var(--sidebar-foreground);
+  }
+
+  /* Swatch aplikasi sewarna dengan bar: beri garis luar putih agar tetap terlihat. */
+  [data-slot="app-header-top"] [data-slot="app-swatch"] {
+    outline: 1.5px solid color-mix(in srgb, var(--sidebar-foreground) 80%, transparent);
   }
 }
 
@@ -330,7 +380,7 @@
   background-color: var(--app-body-light, var(--color-zinc-100));
 }
 
-/* Celah 8px di atas header floating: ditutup warna body agar konten yang
+/* Celah 16px di atas header floating: ditutup warna body agar konten yang
    di-scroll tidak mengintip di atas header. Mobile tidak punya celah (header
    menempel ke tepi layar), jadi strip ini hanya mulai md. */
 [data-slot="app-sidebar-header-shell"]::before {
@@ -347,7 +397,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 0.5rem;
+  height: 1rem;
   background-color: var(--app-body-light, var(--color-zinc-100));
 }
 

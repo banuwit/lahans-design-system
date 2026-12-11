@@ -19,6 +19,11 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 const changedEvent = "active-app-changed";
@@ -56,6 +61,7 @@ function Swatch({ color, className }: { color: string; className?: string }) {
   return (
     <span
       aria-hidden="true"
+      data-slot="app-swatch"
       className={cn("size-3 shrink-0 rounded-full ring-1 ring-black/10 ring-inset", className)}
       style={{ backgroundColor: color }}
     />
@@ -66,7 +72,12 @@ function Swatch({ color, className }: { color: string; className?: string }) {
  * Dropdown pemilih aplikasi. Aplikasi aktif menentukan primary color seluruh UI
  * (lihat app-switcher-config.ts); pilihan disimpan di localStorage.
  */
-export function AppSwitcher() {
+export function AppSwitcher({
+  placement = "header",
+}: {
+  /** `sidebar`: tombol penuh di footer sidebar (menciut jadi swatch saat sidebar diciutkan). */
+  placement?: "header" | "sidebar";
+}) {
   const activeId = useSyncExternalStore(subscribe, snapshot, () => DEFAULT_APP_ID);
   const active = findApp(activeId);
 
@@ -77,22 +88,51 @@ export function AppSwitcher() {
     }
   }, [active]);
 
-  return (
+  const inSidebar = placement === "sidebar";
+  const menu = (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            className="min-w-0 gap-2 px-2 font-medium"
-            aria-label={`Switch application: ${active.name}`}
+      {inSidebar ? (
+        <DropdownMenuTrigger
+          render={
+            <SidebarMenuButton
+              size="lg"
+              // Always on the hover surface, so the switcher reads as a control.
+              className="bg-sidebar-accent text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center"
+              tooltip={active.name}
+              aria-label={`Switch application: ${active.name}`}
+            />
+          }
+        >
+          <Swatch
+            color={active.sidebar.light}
+            className="size-6 ring-white/70 transition-[width,height] group-data-[collapsible=icon]:size-4"
           />
-        }
+          <span className="min-w-0 flex-1 truncate font-medium group-data-[collapsible=icon]:hidden">
+            {active.name}
+          </span>
+          <ChevronsUpDownIcon className="ml-auto group-data-[collapsible=icon]:hidden" />
+        </DropdownMenuTrigger>
+      ) : (
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              className="min-w-0 gap-2 px-2 font-medium"
+              aria-label={`Switch application: ${active.name}`}
+            />
+          }
+        >
+          <Swatch color={active.sidebar.light} />
+          <span className="truncate">{active.name}</span>
+          <ChevronsUpDownIcon className="text-muted-foreground" />
+        </DropdownMenuTrigger>
+      )}
+      <DropdownMenuContent
+        side={inSidebar ? "right" : "bottom"}
+        align={inSidebar ? "end" : "end"}
+        sideOffset={inSidebar ? 12 : 4}
+        className="min-w-56"
       >
-        <Swatch color={active.sidebar.light} />
-        <span className="truncate">{active.name}</span>
-        <ChevronsUpDownIcon className="text-muted-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={4} className="min-w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Applications</DropdownMenuLabel>
           {APPS.map((app) => (
@@ -109,5 +149,13 @@ export function AppSwitcher() {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+
+  return inSidebar ? (
+    <SidebarMenu>
+      <SidebarMenuItem>{menu}</SidebarMenuItem>
+    </SidebarMenu>
+  ) : (
+    menu
   );
 }

@@ -45,12 +45,13 @@ export function SalesReturnList({ header }: { header: ReactNode }) {
     end: [],
   });
   return (
-    <section aria-label="Daftar sales return" className="min-w-0">
+    <section aria-label="Daftar sales return" className="flex min-w-0 flex-1 flex-col">
       {/* Bar tab di tepi atas card (garis bawah), seperti tab di halaman kursus. */}
-      <Card className="gap-0 py-0">
-        <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)] sm:px-6">{header}</div>
-        <CardContent className="min-w-0 py-(--card-spacing)">
+      <Card className="flex-1 gap-0 py-0">
+        <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)]">{header}</div>
+        <CardContent className="min-w-0 flex-1 py-(--card-spacing)">
           <DataGridClient
+            fillHeight
             columns={columns}
             data={rows}
             getRowId={(row) => row.id}

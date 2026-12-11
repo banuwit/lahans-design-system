@@ -25,7 +25,7 @@ export function CustomerPage() {
   return (
     <AppBody>
       <PageHeading title="Customer" currentPage="Customer" />
-      <Tabs defaultValue="customer" className="min-w-0 gap-4">
+      <Tabs defaultValue="customer" className="min-w-0 flex-1 gap-4">
         <TabsList variant="line" aria-label="Customer master data">
           <TabsTrigger value="type" className="flex-none px-3">
             Type
@@ -37,13 +37,13 @@ export function CustomerPage() {
             Customer
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="type" className="min-w-0">
+        <TabsContent value="type" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
           <CustomerTypeTab customerCount={typeCount} />
         </TabsContent>
-        <TabsContent value="category" className="min-w-0">
+        <TabsContent value="category" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
           <CustomerCategoryTab customerCount={categoryCount} />
         </TabsContent>
-        <TabsContent value="customer" className="min-w-0">
+        <TabsContent value="customer" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
           <CustomerTab />
         </TabsContent>
       </Tabs>

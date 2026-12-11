@@ -201,12 +201,12 @@ export function LeavePage() {
 
       <LeaveSummary rows={rows} ready={ready} today={today} />
 
-      <Card className="min-w-0">
-        <CardContent className="min-w-0">
+      <Card className="min-w-0 flex-1">
+        <CardContent className="min-w-0 flex-1">
           <Tabs
             value={view}
             onValueChange={(value) => setView(value as LeaveView)}
-            className="min-w-0 gap-4"
+            className="min-w-0 flex-1 gap-4"
           >
             <LeaveToolbar
               rows={rows}
@@ -226,9 +226,10 @@ export function LeavePage() {
             />
 
             {/* Tabel tetap terpasang agar halaman dan urutan kolomnya tidak hilang. */}
-            <TabsContent value="table" keepMounted className="min-w-0">
+            <TabsContent value="table" keepMounted className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
               <LeaveRowActionContext value={onAction}>
                 <DataGridClient
+                  fillHeight
                   columns={leaveColumns}
                   data={ready ? visible : []}
                   getRowId={(row) => row.id}

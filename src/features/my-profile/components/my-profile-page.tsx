@@ -124,7 +124,7 @@ export function MyProfilePage() {
         <Tabs defaultValue="personal" className="min-w-0 lg:col-span-2">
           <Card className="gap-0 py-0">
             {/* Dua tab pendek selalu muat, jadi tanpa overflow-x-auto (yang memunculkan scrollbar vertikal 1px). */}
-            <div className="border-b px-4 pt-2 sm:px-6">
+            <div className="border-b px-4 pt-2">
               <TabsList variant="line" aria-label="Profile details" className="h-11">
                 <TabsTrigger value="personal" className="data-active:font-semibold">
                   Personal information

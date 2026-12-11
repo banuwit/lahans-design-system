@@ -52,7 +52,8 @@ export function NavMain({
       <SidebarGroupLabel className="h-6 group-data-[collapsible=icon]:hidden">
         {section.title}
       </SidebarGroupLabel>
-      <SidebarMenu className="gap-0">
+      {/* Item menjorok 8px ke dalam dari label group; mode ikon tidak digeser. */}
+      <SidebarMenu className="gap-0 pl-2 group-data-[collapsible=icon]:pl-0">
         {section.items.map((item) =>
           item.items?.length ? (
             state === "collapsed" && !isMobile ? (

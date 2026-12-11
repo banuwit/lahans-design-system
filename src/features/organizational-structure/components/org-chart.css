@@ -6,7 +6,8 @@
   --xy-attribution-background-color: color-mix(in oklab, var(--background) 80%, transparent);
 }
 
-/* View only: handles are anchor points for the lines, not drag targets. */
+/* Handles are anchor points for the lines, not drag targets: reporting lines
+   change by dropping a card on its new manager, not by drawing an edge. */
 .org-chart .react-flow__handle {
   opacity: 0;
   pointer-events: none;

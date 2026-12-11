@@ -122,12 +122,12 @@ export function AttendancePage() {
 
       <AttendanceSummary rows={records} ready={ready} />
 
-      <Card className="min-w-0">
-        <CardContent className="min-w-0">
+      <Card className="min-w-0 flex-1">
+        <CardContent className="min-w-0 flex-1">
           <Tabs
             value={view}
             onValueChange={(value) => setView(value as AttendanceView)}
-            className="min-w-0 gap-4"
+            className="min-w-0 flex-1 gap-4"
           >
             <AttendanceToolbar
               value={filters}
@@ -207,8 +207,9 @@ export function AttendancePage() {
             </TabsContent>
 
             {/* Tabel tetap terpasang agar urutan kolom dan halamannya tidak hilang. */}
-            <TabsContent value="table" keepMounted className="min-w-0">
+            <TabsContent value="table" keepMounted className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
               <DataGridClient
+                fillHeight
                 columns={columns}
                 data={rows}
                 getRowId={(row) => row.id}

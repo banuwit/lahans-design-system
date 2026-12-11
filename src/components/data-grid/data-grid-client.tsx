@@ -137,6 +137,11 @@ interface DataGridClientBaseProps<TData extends RowData> {
    */
   enableColumnPinning?: boolean
   /**
+   * Isi tinggi wadah induk (flex column): grid meregang dan pagination menempel ke dasar.
+   * Default: false.
+   */
+  fillHeight?: boolean
+  /**
    * Add "Move to left" / "Move to right" to the header dropdown.
    * Default: false.
    */
@@ -220,6 +225,7 @@ export function DataGridClient<TData extends RowData>({
   scrollHeight,
   showHeaderVisibilityToggle = true,
   enableColumnPinning = false,
+  fillHeight = false,
   enableColumnOrdering = false,
   defaultColumnPinning,
   defaultColumnOrder,
@@ -433,7 +439,7 @@ export function DataGridClient<TData extends RowData>({
   }
 
   const content = (
-    <div className="flex flex-col gap-3">
+    <div className={cn("flex flex-col gap-3", fillHeight && "flex-1")}>
       {renderToolbar ? renderToolbar(table) : (toolbar || showVisibilityToggle || actions || filterSlot || moreFilterSlot) && (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-2">
@@ -638,20 +644,24 @@ export function DataGridClient<TData extends RowData>({
         bodyState !== "loading" &&
         paginate &&
         pagination === "advance" && (
-          <DataGridPaginationAdvance
-            table={table}
-            pagination={paginationState}
-            pageSizeOptions={pageSizeOptions}
-          />
+          <div className={fillHeight ? "mt-auto" : undefined}>
+            <DataGridPaginationAdvance
+              table={table}
+              pagination={paginationState}
+              pageSizeOptions={pageSizeOptions}
+            />
+          </div>
         )}
       {bodyState !== "error" &&
         bodyState !== "loading" &&
         paginate &&
         pagination === "simple" && (
-          <DataGridPaginationSimple
-            table={table}
-            pagination={paginationState}
-          />
+          <div className={fillHeight ? "mt-auto" : undefined}>
+            <DataGridPaginationSimple
+              table={table}
+              pagination={paginationState}
+            />
+          </div>
         )}
     </div>
   )

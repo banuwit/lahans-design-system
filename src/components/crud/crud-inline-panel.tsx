@@ -15,7 +15,10 @@ export function CrudInlinePanelHeader({
   return (
     <div
       data-slot="crud-inline-panel-header"
-      className="flex shrink-0 items-center justify-between gap-3 border-b p-4"
+      // md: tinggi 52px = baris judul halaman (36px) + celah (16px), jadi garis bawahnya
+      // sejajar dengan tepi atas card di sebelah kiri panel.
+      // Mode layout header: page heading memuat breadcrumb (+20px), jadi 72px.
+      className="flex shrink-0 items-center justify-between gap-3 border-b p-4 md:h-13 md:py-0 md:in-data-[layout=header]:h-18"
     >
       <h2
         ref={heading}
@@ -45,8 +48,8 @@ export function CrudInlinePanel({
       aria-label={title}
       data-slot="crud-inline-panel"
       // From md the panel floats like the header and sidebar: a card surface
-      // inset 0.5rem from the viewport, below the 3.5rem header shell.
-      className="flex h-[calc(100dvh-3rem)] w-full min-w-0 flex-col bg-background md:h-[calc(100dvh-4.5rem)] md:overflow-hidden md:rounded-xl md:bg-card md:text-card-foreground md:shadow-surface"
+      // inset 1rem from the viewport and from the 4rem header shell.
+      className="flex h-[calc(100dvh-3rem)] w-full min-w-0 flex-col bg-background md:h-[calc(100dvh-var(--app-shell-height)-2rem)] md:overflow-hidden md:rounded-xl md:bg-card md:text-card-foreground md:shadow-surface"
     >
       {actions && <CrudInlinePanelHeader title={title} actions={actions} />}
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">

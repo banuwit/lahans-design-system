@@ -329,7 +329,7 @@ export function PayrollDetailPage({ id }: { id: string }) {
             </CardContent>
           </Card>
 
-          <Card className="min-w-0">
+          <Card className="min-w-0 flex-1">
             <CardHeader>
               <CardTitle>Employee payslips</CardTitle>
               <p className="text-sm text-muted-foreground">
@@ -338,7 +338,7 @@ export function PayrollDetailPage({ id }: { id: string }) {
                   : "Click an employee name to view and adjust their payslip details."}
               </p>
             </CardHeader>
-            <CardContent className="flex min-w-0 flex-col gap-4">
+            <CardContent className="flex min-w-0 flex-1 flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <SearchFilter
                   defaultValue={query}
@@ -353,6 +353,7 @@ export function PayrollDetailPage({ id }: { id: string }) {
               </div>
               <PayrollSlipActionContext value={{ locked, onAction: onSlipAction }}>
                 <DataGridClient
+                  fillHeight
                   columns={payrollSlipColumns}
                   data={visible}
                   getRowId={(row) => row.employeeId}

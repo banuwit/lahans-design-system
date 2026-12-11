@@ -218,8 +218,8 @@ function PayrollForm({
   }));
 
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-6">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <form noValidate onSubmit={submit} className="flex flex-col gap-4">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card>
           <CardContent>
             <FieldGroup>

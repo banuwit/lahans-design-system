@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
@@ -5,6 +7,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
+import { useOrgStructure } from "../hooks/use-org-structure";
 import type { OrgStructure } from "../types/organizational-structure";
 import {
   ORGANIZATIONAL_STRUCTURE_BASE_PATH,
@@ -25,7 +28,9 @@ export function StructureCompanyCard({
   company: Company;
   structure: OrgStructure;
 }) {
-  const stats = structureStats(structure.root);
+  // Counts follow the edits made on the chart (saved in this browser).
+  const { root } = useOrgStructure(structure.slug, structure.root);
+  const stats = structureStats(root);
 
   return (
     <Link

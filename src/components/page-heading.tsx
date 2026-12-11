@@ -2,6 +2,7 @@ import type { MouseEvent, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeftIcon } from "lucide-react";
 
+import { AppHeaderBreadcrumb } from "@/components/layout/app-header-title";
 import { NavigationBreadcrumb } from "@/components/navigation-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -26,11 +27,20 @@ export function PageHeading({
   children,
 }: PageHeadingProps) {
   return (
+    // Desktop (md+): breadcrumb pindah ke header (AppHeaderBreadcrumb); di sini tinggal
+    // Back + judul + aksi. Mobile: breadcrumb induk di atas judul.
     <div className="flex flex-col gap-1">
-      <NavigationBreadcrumb currentPage={currentPage} />
+      <AppHeaderBreadcrumb>
+        <NavigationBreadcrumb currentPage={currentPage} className="text-sm" />
+      </AppHeaderBreadcrumb>
+      {/* Mobile dan mode layout header (tanpa slot breadcrumb di header): di sini. */}
+      <div className="md:hidden md:in-data-[layout=header]:block">
+        <NavigationBreadcrumb currentPage={currentPage} />
+      </div>
       <div
         data-slot="page-heading-content"
-        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2"
+        // min-h-9 = tinggi tombol aksi: baris judul sama tingginya dengan atau tanpa aksi.
+        className="flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-2"
       >
         <div className="flex min-w-0 items-center gap-2.5">
           {backHref && (
@@ -55,7 +65,9 @@ export function PageHeading({
             {title}
           </h1>
         </div>
-        {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+        {children && (
+          <div className="flex flex-wrap items-center gap-2">{children}</div>
+        )}
       </div>
     </div>
   );

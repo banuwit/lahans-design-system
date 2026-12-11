@@ -5,7 +5,7 @@ import { organizationalStructures } from "@/mocks/organizational-structure.mock"
 
 import { OrgChart } from "./org-chart";
 
-/** Organisation chart of one group company, view only. */
+/** Organisation chart of one group company; the chart itself is editable. */
 export function OrganizationalStructureDetailPage({ slug }: { slug: string }) {
   const structure = organizationalStructures.find((s) => s.slug === slug);
   const company = companyProfiles.find((c) => c.slug === slug);
@@ -18,6 +18,7 @@ export function OrganizationalStructureDetailPage({ slug }: { slug: string }) {
         legalName: company.legalName,
         logo: company.logo,
       }}
+      slug={structure.slug}
       root={structure.root}
     />
   );

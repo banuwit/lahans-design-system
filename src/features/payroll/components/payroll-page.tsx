@@ -134,11 +134,12 @@ export function PayrollPage() {
         ]}
       />
 
-      <Card className="min-w-0">
-        <CardContent className="flex min-w-0 flex-col gap-4">
+      <Card className="min-w-0 flex-1">
+        <CardContent className="flex min-w-0 flex-1 flex-col gap-4">
           <PayrollToolbar rows={rows} value={filters} onValueChange={setFilters} />
           <PayrollRowActionContext value={onAction}>
             <DataGridClient
+              fillHeight
               columns={payrollColumns}
               data={ready ? visible : []}
               getRowId={(row) => row.id}

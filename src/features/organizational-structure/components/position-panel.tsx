@@ -1,6 +1,12 @@
 "use client";
 
-import { ChevronRightIcon, MapPinIcon } from "lucide-react";
+import {
+  ChevronRightIcon,
+  MapPinIcon,
+  PencilIcon,
+  PlusIcon,
+  Trash2Icon,
+} from "lucide-react";
 
 import { CrudInlinePanel } from "@/components/crud/crud-inline-panel";
 import { PersonAvatar } from "@/components/person-avatar";
@@ -40,20 +46,31 @@ function PositionLink({
 }
 
 /**
- * Read-only detail of the selected position beside the chart (the CRUD
- * inline panel pattern): holders, manager, and direct reports.
+ * Detail of the selected position beside the chart (the CRUD inline panel
+ * pattern): holders, manager, and direct reports, with the actions to edit
+ * it, add a position below it, or delete it.
  */
 export function PositionPanel({
   item,
   manager,
   reports,
+  editable,
   onSelect,
+  onEdit,
+  onAdd,
+  onDelete,
   onClose,
 }: {
   item: FlatPosition;
   manager?: FlatPosition;
   reports: FlatPosition[];
+  /** False until the saved structure is loaded. */
+  editable: boolean;
   onSelect: (id: string) => void;
+  onEdit: () => void;
+  onAdd: (staff: boolean) => void;
+  /** Omitted for the top position, which cannot be deleted. */
+  onDelete?: () => void;
   onClose: () => void;
 }) {
   const { position } = item;
@@ -61,12 +78,50 @@ export function PositionPanel({
     <CrudInlinePanel
       title={position.title}
       actions={
-        <Button variant="outline" onClick={onClose}>
-          Close
-        </Button>
+        <>
+          <Button variant="outline" onClick={onClose}>
+            Close
+          </Button>
+          <Button disabled={!editable} onClick={onEdit}>
+            <PencilIcon data-icon="inline-start" />
+            Edit
+          </Button>
+        </>
       }
     >
-      <div className="flex flex-col gap-6 p-4 md:p-6">
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={!editable}
+            onClick={() => onAdd(false)}
+          >
+            <PlusIcon data-icon="inline-start" />
+            Add report
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={!editable}
+            onClick={() => onAdd(true)}
+          >
+            <PlusIcon data-icon="inline-start" />
+            Add staff
+          </Button>
+          {onDelete && (
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!editable}
+              className="ml-auto text-destructive hover:bg-destructive/10 hover:text-destructive"
+              onClick={onDelete}
+            >
+              <Trash2Icon data-icon="inline-start" />
+              Delete
+            </Button>
+          )}
+        </div>
         {position.staff && (
           <p className="text-sm text-muted-foreground">Staff position</p>
         )}

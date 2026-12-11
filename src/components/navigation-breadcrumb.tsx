@@ -8,6 +8,7 @@ import {
   type NavigationSection,
   useAppNavigation,
 } from "@/components/layout/app-navigation";
+import { cn } from "@/lib/utils";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -37,7 +38,13 @@ function findNavigationTrail(
   }
 }
 
-export function NavigationBreadcrumb({ currentPage }: { currentPage: string }) {
+export function NavigationBreadcrumb({
+  currentPage,
+  className,
+}: {
+  currentPage: string;
+  className?: string;
+}) {
   const pathname = usePathname();
   const navigation = useAppNavigation();
   // /dashboard me-re-export /dashboard/main.
@@ -65,7 +72,7 @@ export function NavigationBreadcrumb({ currentPage }: { currentPage: string }) {
 
   return (
     <Breadcrumb>
-      <BreadcrumbList className="text-xs">
+      <BreadcrumbList className={cn("gap-1 text-xs sm:gap-1", className)}>
         {parents.map((item, index) => (
           <Fragment key={`${item.title}:${item.url}`}>
             {/* Mobile: hanya induk terdekat; judul halaman sudah ada di H1. */}

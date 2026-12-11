@@ -141,12 +141,12 @@ export function AnnouncementPage() {
         {notice}
       </p>
 
-      <Card className="min-w-0">
-        <CardContent className="min-w-0">
+      <Card className="min-w-0 flex-1">
+        <CardContent className="min-w-0 flex-1">
           <Tabs
             value={view}
             onValueChange={(value) => setView(value as AnnouncementView)}
-            className="min-w-0 gap-4"
+            className="min-w-0 flex-1 gap-4"
           >
             <AnnouncementToolbar
               rows={rows}
@@ -167,8 +167,9 @@ export function AnnouncementPage() {
 
             <AnnouncementRowActionContext value={onAction}>
               {/* Tabel tetap terpasang agar halaman dan urutan kolomnya tidak hilang. */}
-              <TabsContent value="table" keepMounted className="min-w-0">
+              <TabsContent value="table" keepMounted className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
                 <DataGridClient
+                  fillHeight
                   columns={announcementColumns}
                   data={ready ? visible : []}
                   getRowId={(row) => row.id}

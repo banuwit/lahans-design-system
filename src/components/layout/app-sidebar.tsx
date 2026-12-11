@@ -7,9 +7,12 @@ import { MenuSearch } from "@/components/layout/menu-search";
 import { filterNavigation } from "@/components/layout/menu-search-tree";
 import { NavMain } from "@/components/layout/nav-main";
 import { AppLogo } from "@/components/app-logo";
+import { AppSwitcher } from "@/components/layout/app-switcher";
+import { useLayoutMode } from "@/components/layout/layout-mode";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   useSidebar,
 } from "@/components/ui/sidebar";
@@ -17,6 +20,7 @@ import {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const navigation = useAppNavigation();
   const { state, isMobile } = useSidebar();
+  const layoutMode = useLayoutMode();
   const [query, setQuery] = React.useState("");
   // Sidebar diciutkan: pencarian lewat dialog, jadi menu tidak difilter.
   const filtering = query.trim() !== "" && (state === "expanded" || isMobile);
@@ -26,6 +30,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         return item.items?.length ? item.items.flatMap(leaves) : [item.url];
       })[0]
     : undefined;
+
+  // Mode layout header: navigasi pindah ke AppHeaderMenubar.
+  if (layoutMode === "header") return null;
 
   return (
     <Sidebar variant="floating" collapsible="icon" {...props}>
@@ -55,6 +62,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <NavMain items={items} expandAll={filtering} />
         )}
       </SidebarContent>
+      <SidebarFooter>
+        <AppSwitcher placement="sidebar" />
+      </SidebarFooter>
     </Sidebar>
   );
 }

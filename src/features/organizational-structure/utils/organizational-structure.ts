@@ -38,22 +38,32 @@ export function holderSummary(position: OrgPosition) {
   return rest.length ? `${first.name} +${rest.length}` : first.name;
 }
 
-/** A position with a stable id (its path in the tree, e.g. "0.2.1"). */
+/**
+ * A position with its id (`position.id`, or its path in the tree such as
+ * "0.2.1" for seed data without ids) and its depth below the root.
+ */
 export type FlatPosition = {
   id: string;
   parentId?: string;
+  depth: number;
   position: OrgPosition;
 };
 
 export function flattenPositions(root: OrgPosition): FlatPosition[] {
   const list: FlatPosition[] = [];
-  const walk = (position: OrgPosition, id: string, parentId?: string) => {
-    list.push({ id, parentId, position });
+  const walk = (
+    position: OrgPosition,
+    path: string,
+    depth: number,
+    parentId?: string,
+  ) => {
+    const id = position.id ?? path;
+    list.push({ id, parentId, depth, position });
     position.reports?.forEach((report, index) =>
-      walk(report, `${id}.${index}`, id),
+      walk(report, `${path}.${index}`, depth + 1, id),
     );
   };
-  walk(root, "0");
+  walk(root, "0", 0);
   return list;
 }
 
@@ -88,7 +98,7 @@ export function layoutPositions(items: FlatPosition[]): PlacedPosition[] {
     items.filter((item) => item.parentId === id && item.position.staff);
   const reportsOf = (id: string) =>
     items.filter((item) => item.parentId === id && !item.position.staff);
-  const depthOf = (item: FlatPosition) => item.id.split(".").length - 1;
+  const depthOf = (item: FlatPosition) => item.depth;
   const line = items.filter((item) => !item.position.staff);
 
   // Row tops: each row is as tall as its tallest card plus any staff band.

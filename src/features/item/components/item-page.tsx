@@ -42,7 +42,7 @@ export function ItemPage() {
   return (
     <AppBody>
       <PageHeading title="Item" currentPage="Item" />
-      <Tabs value={tab} onValueChange={(next) => setTab(String(next))} className="min-w-0">
+      <Tabs value={tab} onValueChange={(next) => setTab(String(next))} className="min-w-0 flex-1">
         {tab === "brand" && <BrandTab itemCount={brandCount} header={header} />}
         {tab === "category" && <CategoryTab itemCount={categoryCount} header={header} />}
         {tab === "item" && <ItemTab header={header} />}

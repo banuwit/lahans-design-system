@@ -1,9 +1,10 @@
 "use client";
 
-import { memo } from "react";
+import { createContext, memo, use } from "react";
 import {
   BaseEdge,
   Handle,
+  NodeToolbar,
   Position,
   getSmoothStepPath,
   type Edge,
@@ -11,10 +12,17 @@ import {
   type Node,
   type NodeProps,
 } from "@xyflow/react";
-import { UserRoundIcon, UsersRoundIcon } from "lucide-react";
+import {
+  PencilIcon,
+  PlusIcon,
+  Trash2Icon,
+  UserRoundIcon,
+  UsersRoundIcon,
+} from "lucide-react";
 
 import { PersonAvatar } from "@/components/person-avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import {
@@ -37,18 +45,41 @@ export function VacantSeat({ className }: { className?: string }) {
 }
 
 export type PositionNode = Node<
-  { item: PlacedPosition; isRoot: boolean },
+  {
+    item: PlacedPosition;
+    isRoot: boolean;
+    /** The dragged card is over this one: dropping makes it the manager. */
+    dropTarget?: boolean;
+    /** The dragged sibling would be placed on this side of the card. */
+    insert?: "before" | "after";
+    /** Part of the subtree being dragged. */
+    moving?: boolean;
+  },
   "position"
 >;
+
+/** Actions of the toolbar on the selected card; absent while not editable. */
+export type PositionActions = {
+  onAdd: (id: string) => void;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
+};
+
+export const PositionActionsContext = createContext<PositionActions | null>(
+  null,
+);
 
 /**
  * One position: its title, then up to three holders with their area (or the
  * job grade). Larger groups end with a count; the sheet lists everyone.
  */
 export const PositionCard = memo(function PositionCard({
+  id,
   data,
   selected,
+  dragging,
 }: NodeProps<PositionNode>) {
+  const actions = use(PositionActionsContext);
   const { position, height } = data.item;
   const holders = position.holders;
   const shown = holders.slice(0, CARD_MAX_ROWS);
@@ -56,6 +87,52 @@ export const PositionCard = memo(function PositionCard({
 
   return (
     <>
+      {actions && (
+        <NodeToolbar
+          isVisible={selected && !dragging && !data.moving}
+          position={Position.Top}
+          offset={8}
+        >
+          <div
+            role="toolbar"
+            aria-label={`Actions for ${position.title}`}
+            // The toolbar is portalled but still a React child of the node:
+            // without this its clicks would also count as a click on the card.
+            onClick={(event) => event.stopPropagation()}
+            className="nodrag nopan flex items-center gap-0.5 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+          >
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => actions.onAdd(id)}
+            >
+              <PlusIcon data-icon="inline-start" />
+              Add report
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Edit position"
+              title="Edit position"
+              onClick={() => actions.onEdit(id)}
+            >
+              <PencilIcon />
+            </Button>
+            {!data.isRoot && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Delete position"
+                title="Delete position"
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                onClick={() => actions.onDelete(id)}
+              >
+                <Trash2Icon />
+              </Button>
+            )}
+          </div>
+        </NodeToolbar>
+      )}
       <Handle type="target" position={Position.Top} isConnectable={false} />
       {position.staff && (
         <Handle
@@ -65,6 +142,15 @@ export const PositionCard = memo(function PositionCard({
           isConnectable={false}
         />
       )}
+      {data.insert && (
+        <span
+          aria-hidden
+          className={cn(
+            "absolute inset-y-0 w-1 rounded-full bg-primary",
+            data.insert === "before" ? "-left-3.5" : "-right-3.5",
+          )}
+        />
+      )}
       <div
         style={{ width: CARD_WIDTH, height }}
         className={cn(
@@ -72,6 +158,9 @@ export const PositionCard = memo(function PositionCard({
           data.isRoot && "border-primary/40",
           position.staff && "border-dashed",
           selected && "ring-2 ring-primary",
+          data.moving && "cursor-grabbing opacity-90 shadow-lg",
+          data.dropTarget &&
+            "bg-secondary ring-2 ring-primary ring-offset-2 ring-offset-background",
         )}
       >
         <div

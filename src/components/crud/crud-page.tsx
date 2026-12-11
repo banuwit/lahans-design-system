@@ -53,8 +53,8 @@ export function CrudPage({
       <div
         data-slot="crud-page-body"
         className={cn(
-          "min-w-0 flex-1",
-          sidePanel && "hidden md:block",
+          "flex min-w-0 flex-1 flex-col",
+          sidePanel && "hidden md:flex",
         )}
       >
         <AppBody>
@@ -74,7 +74,7 @@ export function CrudPage({
           data-slot="crud-side-panel"
           inert={!open}
           className={cn(
-            "order-first w-full min-w-0 shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out motion-reduce:transition-none md:sticky md:top-14 md:order-last",
+            "order-first w-full min-w-0 shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out motion-reduce:transition-none md:sticky md:top-(--app-shell-height) md:order-last",
             open && visible ? "md:w-[min(28rem,45cqw)]" : "md:w-0",
             open
               ? "max-md:animate-in max-md:fade-in max-md:duration-200"
@@ -82,7 +82,7 @@ export function CrudPage({
           )}
         >
           {/* The gap keeps the floating panel off the viewport edge (header/sidebar inset). */}
-          <div className="md:ml-auto md:w-[min(28rem,45cqw)] md:pt-2 md:pr-2 md:pb-2">
+          <div className="md:ml-auto md:w-[min(28rem,45cqw)] md:pt-4 md:pr-4 md:pb-4">
             {lastPanel}
           </div>
         </div>

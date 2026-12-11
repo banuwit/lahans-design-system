@@ -100,7 +100,7 @@ export function EmployeeForm(props: CrudFormProps<Employee>) {
       schema={employeeSchema}
       fields={fields}
       submitLabel="Save employee"
-      fieldsClassName="grid gap-6 sm:grid-cols-2"
+      fieldsClassName="grid gap-4 sm:grid-cols-2"
       defaults={{
         employeeId: "",
         name: "",

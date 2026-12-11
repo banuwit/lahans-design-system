@@ -30,7 +30,7 @@ import { RichText } from "./rich-text";
 
 const sectionTitleClassName =
   "font-heading text-lg font-semibold tracking-tight";
-const panelClassName = "min-w-0 p-4 sm:p-6";
+const panelClassName = "min-w-0 p-4";
 const tabTriggerClassName = "data-active:font-semibold";
 
 /** Hero colors: light text on a darkened cover, or dark text on the light app surface. */
@@ -254,7 +254,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         </Card>
         <Card className="min-w-0 gap-0 py-0">
           <Tabs defaultValue="about" className="min-w-0 gap-0">
-            <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)] sm:px-6">
+            <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)]">
               <TabsList variant="line" className="h-11">
                 <TabsTrigger value="about" className={tabTriggerClassName}>
                   Tentang Kursus
@@ -277,7 +277,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             </div>
 
             <TabsContent value="about" className={panelClassName}>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
                 <section className="flex flex-col gap-3">
                   <div className="flex flex-col gap-0.5">
                     <h3 className={sectionTitleClassName}>Hasil Belajar</h3>

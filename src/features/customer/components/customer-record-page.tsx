@@ -46,7 +46,7 @@ function CustomerDetail({ record, refs }: { record: Customer; refs: CustomerRefs
     { label: "Updated", value: formatCustomerDate(record.updatedAt) },
   ];
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <dl className="grid gap-5 sm:grid-cols-2">
         {createCustomerColumns(refs).map((column) => (
           <div key={column.key}>

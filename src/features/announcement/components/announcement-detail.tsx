@@ -309,14 +309,14 @@ export function AnnouncementDetail({
   ];
 
   return (
-    <div className="flex min-w-0 flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-4">
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
 
-      <Tabs value={view} onValueChange={setView} className="min-w-0 gap-6">
+      <Tabs value={view} onValueChange={setView} className="min-w-0 gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList variant="line">
             <TabsTrigger value="information">Information</TabsTrigger>
@@ -334,7 +334,7 @@ export function AnnouncementDetail({
           )}
         </div>
 
-        <TabsContent value="information" className="flex min-w-0 flex-col gap-6">
+        <TabsContent value="information" className="flex min-w-0 flex-col gap-4">
         <Card className="min-w-0">
           <CardHeader className="gap-3">
             <div className="flex flex-wrap items-center gap-2">

@@ -133,7 +133,7 @@ export function CrudForm<T extends CrudRecord>({
           ? "h-full min-h-0"
           : layout === "sheet" || layout === "dialog"
             ? "min-h-0 flex-1"
-            : "gap-6 max-sm:pb-16",
+            : "gap-4 max-sm:pb-16",
       )}
       onChange={onDirty}
       onSubmit={async (event) => {
@@ -212,7 +212,7 @@ export function CrudForm<T extends CrudRecord>({
           (layout === "sheet" || layout === "dialog") &&
             "min-h-0 flex-1 overflow-y-auto overscroll-contain p-6",
           layout === "panel" &&
-            "relative min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] scroll-py-4 md:p-6 [&>[data-slot=field]]:shrink-0 [&_[data-slot=input]]:min-h-11 [&_[data-slot=input]]:text-base [&_select]:min-h-11 [&_select]:text-base [&_textarea]:text-base [&_label]:min-h-6 [&_[role=switch]]:after:-inset-y-3.5 md:[&_[data-slot=input]]:min-h-8 md:[&_[data-slot=input]]:text-sm md:[&_select]:min-h-8 md:[&_select]:text-sm md:[&_textarea]:text-sm",
+            "relative min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] scroll-py-4 [&>[data-slot=field]]:shrink-0 [&_[data-slot=input]]:min-h-11 [&_[data-slot=input]]:text-base [&_select]:min-h-11 [&_select]:text-base [&_textarea]:text-base [&_label]:min-h-6 [&_[role=switch]]:after:-inset-y-3.5 md:[&_[data-slot=input]]:min-h-8 md:[&_[data-slot=input]]:text-sm md:[&_select]:min-h-8 md:[&_select]:text-sm md:[&_textarea]:text-sm",
         )}
       >
         {fields.map((field) => {
@@ -383,7 +383,7 @@ export function CrudForm<T extends CrudRecord>({
             (layout === "sheet" || layout === "dialog") &&
               "border-t bg-muted/30 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6",
             layout === "panel" &&
-              "border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-6",
+              "border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
           )}
         >
           {(error || submitError) && (

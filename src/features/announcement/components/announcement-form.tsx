@@ -213,14 +213,14 @@ export function AnnouncementForm({
   return (
     <form
       noValidate
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault();
         void submit(false);
       }}
     >
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-6">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-4">
         <Card>
           <CardContent>
             <FieldGroup>
@@ -398,7 +398,7 @@ export function AnnouncementForm({
           </Card>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-4">
           <Card>
             <CardContent>
               <FieldGroup>

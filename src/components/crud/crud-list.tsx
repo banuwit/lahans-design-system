@@ -13,12 +13,12 @@ import {
 } from "lucide-react";
 
 import { DataGridClient } from "@/components/data-grid/data-grid-client";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
-import { DataGridHeaderSort } from "@/components/data-grid/data-grid-header-sort";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   DropdownMenu,
@@ -275,7 +275,7 @@ export function CrudList<T extends { id: string }>({
         id: config.key,
         accessorFn: (row) => config.value(row),
         header: ({ column }) => (
-          <DataGridHeaderSort column={column} title={config.label} />
+          <DataGridHeaderDropdown column={column} title={config.label} />
         ),
         cell: ({ row }) => {
           const content = (
@@ -316,9 +316,7 @@ export function CrudList<T extends { id: string }>({
     [columns, actionsInFirstColumn],
   );
   const searchColumn = columns[0];
-  // Di layar mobile kolom pin memakan hampir seluruh lebar, jadi pin hanya di desktop.
-  const isMobile = useIsMobile();
-  const pinStart = pinFirstColumn && !isMobile && searchColumn;
+  const pinStart = pinFirstColumn && searchColumn;
   const actions = {
     basePath,
     actionsMenu,
@@ -330,12 +328,12 @@ export function CrudList<T extends { id: string }>({
   } as CrudListActions;
 
   return (
-    <section aria-label={`${title} list`} className="min-w-0">
+    <section aria-label={`${title} list`} className="flex min-w-0 flex-1 flex-col">
       {/* Dengan `header`: bar di tepi atas card (garis bawah), seperti tab di halaman kursus. */}
       {/* Hairline = inset shadow, bukan border-b: garis aktif tab menjorok 1px dan dengan border-b memicu scrollbar vertikal. */}
-      <Card className={header ? "gap-0 py-0" : undefined}>
-        {header && <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)] sm:px-6">{header}</div>}
-        <CardContent className={header ? "min-w-0 py-(--card-spacing)" : "min-w-0"}>
+      <Card className={cn("flex-1", header && "gap-0 py-0")}>
+        {header && <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)]">{header}</div>}
+        <CardContent className={cn("min-w-0 flex-1", header && "py-(--card-spacing)")}>
           <CrudListActionsContext value={actions}>
             <DataGridClient
               // Pinning hanya dibaca saat mount: remount saat breakpoint berganti.
@@ -403,7 +401,9 @@ export function CrudList<T extends { id: string }>({
                   : undefined
               }
               showVisibilityToggle={false}
-              showHeaderVisibilityToggle={false}
+              enableColumnOrdering
+              enableColumnPinning
+              fillHeight
               defaultColumnPinning={{
                 start: pinStart ? ["no", searchColumn.key] : [],
                 end: pinActions && !actionsInFirstColumn ? ["actions"] : [],

@@ -38,7 +38,7 @@ export function ItemForm({
       schema={itemSchema}
       fields={createFields(categoryOptions, brandOptions)}
       submitLabel="Save item"
-      fieldsClassName="grid gap-6 sm:grid-cols-2"
+      fieldsClassName="grid gap-4 sm:grid-cols-2"
       defaults={{
         code: "",
         name: "",

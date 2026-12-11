@@ -32,7 +32,7 @@ export function DashboardHero({
     >
       <div aria-hidden className="absolute inset-0 -z-10 bg-sidebar-surface-reverse" />
       <DashboardHeroArt />
-      <div className="grid gap-5 p-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+      <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
         <div className="@container/hero flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-sm text-white/75">

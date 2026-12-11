@@ -285,7 +285,7 @@ function SlipEditor({
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span className="font-mono">{slip.employee.code}</span>·<span>{slip.employee.position}</span>·
@@ -385,7 +385,7 @@ function SlipEditor({
         </CardContent>
       </Card>
 
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="grid items-start gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-wrap items-center justify-between gap-2">
             <CardTitle>Earnings</CardTitle>

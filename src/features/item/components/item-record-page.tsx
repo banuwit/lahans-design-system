@@ -45,7 +45,7 @@ function ItemDetail({ record, refs }: { record: Item; refs: ItemRefs }) {
     { label: "Updated", value: formatItemDate(record.updatedAt) },
   ];
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <dl className="grid gap-5 sm:grid-cols-2">
         {createItemColumns(refs).map((column) => (
           <div key={column.key}>

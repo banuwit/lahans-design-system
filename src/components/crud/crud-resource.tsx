@@ -43,6 +43,7 @@ export function CrudResource<T extends CrudRecord>({
   moreFiltersActive,
   searchPlaceholder,
   pinFirstColumn,
+  pinActions = true,
   actionsInFirstColumn,
   defaultPageSize,
   pageSizeOptions,
@@ -80,6 +81,8 @@ export function CrudResource<T extends CrudRecord>({
   searchPlaceholder?: string;
   /** Pin kolom No dan kolom pertama; lihat `CrudList`. */
   pinFirstColumn?: boolean;
+  /** Pin kolom Actions di kanan (default true); lihat `CrudList`. */
+  pinActions?: boolean;
   /** Tombol aksi di kolom pertama; lihat `CrudList`. */
   actionsInFirstColumn?: boolean;
   /** Jumlah baris awal per halaman; lihat `CrudList`. */
@@ -143,7 +146,7 @@ export function CrudResource<T extends CrudRecord>({
       : "Fill in the details below. Fields marked * are required.";
   const content =
     panel?.mode === "view" ? (
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <dl className="grid gap-4">
           {columns.map((column) => (
             <div key={column.key} className="flex flex-col gap-1">
@@ -259,7 +262,7 @@ export function CrudResource<T extends CrudRecord>({
         loading={!ready && !error}
         label={label}
         basePath={basePath}
-        pinActions
+        pinActions={pinActions}
         actionsMenu={
           rowActions
             ? rowActions === "menu"
@@ -401,7 +404,7 @@ export function CrudResource<T extends CrudRecord>({
       </AlertDialog>
     </>
   );
-  if (embedded) return <div className="flex min-w-0 flex-col gap-4">{body}</div>;
+  if (embedded) return <div className="flex min-w-0 flex-1 flex-col gap-4">{body}</div>;
   return (
     <CrudPage
       title={heading ?? title}
@@ -419,7 +422,7 @@ export function CrudResource<T extends CrudRecord>({
           >
             <div
               className={
-                panel.mode === "view" ? "p-4 md:p-6" : "h-full min-h-0"
+                panel.mode === "view" ? "p-4" : "h-full min-h-0"
               }
               key={panel.mode + ("record" in panel ? panel.record.id : "new")}
             >
