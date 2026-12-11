@@ -30,7 +30,7 @@ export const initialAnnouncements = [
     banner: {
       name: "libur-akhir-tahun.png",
       size: 3372875,
-      url: "/media/libur-akhir-tahun.png",
+      url: "/assets/announcement/libur-akhir-tahun.png",
     },
     readBy: readers(52, 1),
   },
@@ -85,7 +85,7 @@ export const initialAnnouncements = [
     banner: {
       name: "kerja-hybrid.png",
       size: 3007186,
-      url: "/media/kerja-hybrid.png",
+      url: "/assets/announcement/kerja-hybrid.png",
     },
     readBy: readers(24, 3),
   },
@@ -129,7 +129,7 @@ export const initialAnnouncements = [
     banner: {
       name: "twonhall.png",
       size: 2863386,
-      url: "/media/twonhall.png",
+      url: "/assets/announcement/twonhall.png",
     },
     readBy: [],
   },
@@ -184,7 +184,7 @@ export const initialAnnouncements = [
     banner: {
       name: "sehat-bersama.png",
       size: 2875719,
-      url: "/media/sehat-bersama.png",
+      url: "/assets/announcement/sehat-bersama.png",
     },
     readBy: readers(58, 1, 3),
   },

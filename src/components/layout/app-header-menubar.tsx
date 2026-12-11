@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDownIcon, SearchIcon } from "lucide-react";
 
@@ -11,6 +10,7 @@ import {
 } from "@/components/layout/app-navigation";
 import { MenuSearchDialog } from "@/components/layout/menu-search-dialog";
 import { isNavigationItemActive } from "@/components/layout/navigation-active";
+import { NavigationLink } from "@/components/layout/navigation-link";
 import { Kbd } from "@/components/ui/kbd";
 import {
   Menubar,
@@ -63,7 +63,11 @@ function NavigationMenuItem({
       data-active={active}
       className={activeItem}
       render={
-        <Link href={item.url} aria-current={active ? "page" : undefined} />
+        <NavigationLink
+          href={item.url}
+          menuTitle={item.title}
+          aria-current={active ? "page" : undefined}
+        />
       }
     >
       {item.icon}
@@ -128,13 +132,13 @@ export function AppHeaderMenubar() {
       </Menubar>
       <button
         type="button"
-        aria-label="Search page"
-        title="Search page (⌘K)"
+        aria-label="Search menu"
+        title="Search menu (⌘K)"
         className="flex h-8 shrink-0 items-center gap-2 rounded-lg border border-input px-2.5 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
         onClick={() => setSearchOpen(true)}
       >
         <SearchIcon aria-hidden />
-        <span className="max-lg:hidden">Search page...</span>
+        <span className="max-lg:hidden">Search menu...</span>
         <Kbd className="pointer-events-none px-1.5 text-[10px] max-lg:hidden">
           <span className="text-xs">⌘</span>K
         </Kbd>

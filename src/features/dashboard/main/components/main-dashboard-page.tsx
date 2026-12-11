@@ -105,7 +105,7 @@ export function MainDashboardPage() {
       <PageHeading title="Overview" currentPage="Main" />
       <DashboardHero
         asOf={dashboardAsOf}
-        userName="User"
+        userName="Administrator"
         kpis={kpis}
         attendance={attendanceToday}
       />

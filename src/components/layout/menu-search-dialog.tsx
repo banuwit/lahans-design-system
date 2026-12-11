@@ -17,13 +17,14 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { openWindow, useWindowModeActive } from "@/components/window/window-store";
 
 function MenuTree({
   items,
   onSelect,
 }: {
   items: NavigationItem[];
-  onSelect: (url: string) => void;
+  onSelect: (item: NavigationItem) => void;
 }) {
   return items.map((item) =>
     item.items?.length ? (
@@ -40,7 +41,7 @@ function MenuTree({
       <CommandItem
         key={item.url}
         value={item.url}
-        onSelect={() => onSelect(item.url)}
+        onSelect={() => onSelect(item)}
       >
         {item.icon}
         <span>{item.title}</span>
@@ -89,6 +90,7 @@ export function MenuSearchDialog({
 }) {
   const navigation = useAppNavigation();
   const router = useRouter();
+  const windowMode = useWindowModeActive();
   const [search, setSearch] = useState("");
   const menuGroups = filterNavigation(navigation, search);
   useVisualViewportVars(open);
@@ -104,7 +106,7 @@ export function MenuSearchDialog({
     >
       <Command shouldFilter={false}>
         <CommandInput
-          placeholder="Search pages..."
+          placeholder="Search menu..."
           value={search}
           onValueChange={setSearch}
         />
@@ -114,9 +116,11 @@ export function MenuSearchDialog({
             <CommandGroup key={group.title} heading={group.title}>
               <MenuTree
                 items={group.items}
-                onSelect={(url) => {
+                onSelect={(item) => {
                   onOpenChange(false);
-                  router.push(url);
+                  // Mode floating window: buka di window, sama seperti klik menu.
+                  if (windowMode) openWindow({ url: item.url, title: item.title });
+                  else router.push(item.url);
                 }}
               />
             </CommandGroup>

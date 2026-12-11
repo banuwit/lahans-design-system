@@ -147,7 +147,7 @@ export function PayrollDetailPage({ id }: { id: string }) {
 
   const [visibility, setVisibility] = useState<ColumnVisibilityState>({});
   const [order, setOrder] = useState<ColumnOrderState>([]);
-  const [pinning, setPinning] = useState<ColumnPinningState>({ start: [], end: [] });
+  const [pinning, setPinning] = useState<ColumnPinningState>({ start: [], end: ["actions"] });
 
   function ask(action: PayrollBatchAction) {
     if (!batch) return;
@@ -375,6 +375,10 @@ export function PayrollDetailPage({ id }: { id: string }) {
                   pagination="advance"
                   defaultPageSize={25}
                   pageSizeOptions={[10, 25, 50, 100]}
+                  // Kolom aksi selebar isinya, rapat ke tepi kanan di layar lebar.
+                  getHeaderProps={(columnId) =>
+                    columnId === "actions" ? { className: "w-px" } : {}
+                  }
                   showVisibilityToggle={false}
                   showHeaderVisibilityToggle={false}
                   emptyTitle={text ? "No employees found" : "No payslips yet"}

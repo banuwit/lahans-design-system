@@ -16,7 +16,7 @@ const countBy = (values: string[]) => {
   return (id: string) => counts.get(id) ?? 0;
 };
 
-/** Halaman Customer: tab Type, Category, dan Customer; tiap tab punya daftar dan tombolnya sendiri. */
+/** Halaman Customer: tab Customer, Type, dan Category; tiap tab punya daftar dan tombolnya sendiri. */
 export function CustomerPage() {
   const { data } = useCustomers();
   // Jumlah customer per type/category: kolom "Customers" dan penjaga hapus.
@@ -27,24 +27,24 @@ export function CustomerPage() {
       <PageHeading title="Customer" currentPage="Customer" />
       <Tabs defaultValue="customer" className="min-w-0 flex-1 gap-4">
         <TabsList variant="line" aria-label="Customer master data">
+          <TabsTrigger value="customer" className="flex-none px-3">
+            Customer
+          </TabsTrigger>
           <TabsTrigger value="type" className="flex-none px-3">
             Type
           </TabsTrigger>
           <TabsTrigger value="category" className="flex-none px-3">
             Category
           </TabsTrigger>
-          <TabsTrigger value="customer" className="flex-none px-3">
-            Customer
-          </TabsTrigger>
         </TabsList>
+        <TabsContent value="customer" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
+          <CustomerTab />
+        </TabsContent>
         <TabsContent value="type" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
           <CustomerTypeTab customerCount={typeCount} />
         </TabsContent>
         <TabsContent value="category" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
           <CustomerCategoryTab customerCount={categoryCount} />
-        </TabsContent>
-        <TabsContent value="customer" className="min-w-0 not-[[hidden]]:flex not-[[hidden]]:flex-col">
-          <CustomerTab />
         </TabsContent>
       </Tabs>
     </AppBody>

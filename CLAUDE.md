@@ -74,4 +74,11 @@ Project skills live in `.agents/skills/<name>/SKILL.md`. **At the start of every
   - Sidebar items are defined in `components/layout/app-navigation.tsx`.
   - Active-state and breadcrumb aliases (e.g. `/dashboard` → `/dashboard/main`) are in `navigation-active.ts` and `navigation-breadcrumb.tsx`.
   - When you add a backoffice page, register it there.
+  - Menu links render through `components/layout/navigation-link.tsx` (`NavigationLink`), not `next/link` directly, so window mode can intercept the click.
+- **Shell preferences (client-only):** stored in localStorage and applied before paint by the inline script in `(backoffice)/layout.tsx`, then read with `useSyncExternalStore` (server snapshot = default) so they never cause hydration mismatches.
+  - **Layout mode** (`components/layout/layout-mode.ts`, key `lahans-layout-mode`): `sidebar` (default) or `header` (`app-header.tsx` + `app-header-menubar.tsx`), switched from the user menu. It sets `<html data-layout="header">`; style against it with `in-data-[layout=header]:`. `--app-shell-height` in `globals.css` is the sticky offset for both modes — use it instead of hardcoding the header height.
+  - **Window mode** (`components/window/`, key `lahans-windows-v1`): the header toggle makes menu clicks open pages in floating windows (move, resize, snap left/right, maximize, minimize, taskbar; max 6; md and up only).
+    - Each window is a same-origin iframe of the route. The embedded page marks itself `<html data-embed="window">`, hides the shell with CSS, and talks to the parent through `window-bridge.tsx` (`postMessage`).
+    - Windows share data with the page behind them only through localStorage `storage` events, so feature hooks must keep listening to `storage` (as `use-employees.ts` does).
+    - Full-height page elements must subtract `--window-taskbar-height` as well as `--app-shell-height` (see `crud-inline-panel.tsx`).
 - **Branding:** `components/app-logo.tsx` renders `public/assets/logo-lahans-color.png`.

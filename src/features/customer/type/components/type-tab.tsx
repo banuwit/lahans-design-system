@@ -6,6 +6,7 @@ import { CrudResource } from "@/components/crud/crud-resource";
 import { useCustomerTypes } from "../hooks/use-customer-types";
 import type { CustomerType } from "../types/type";
 import { MasterStatusToggle } from "@/components/master-status-toggle";
+import { MasterSummary } from "@/components/master-summary";
 import { statusOptions } from "../utils/type-options";
 import { createCustomerTypeColumns } from "./type-columns";
 import { CustomerTypeDataActions } from "./type-data-actions";
@@ -20,6 +21,7 @@ export function CustomerTypeTab({ customerCount }: { customerCount: (id: string)
   return (
     <CrudResource<CustomerType>
       embedded
+      pinActions={false}
       title="Type"
       pattern="dialog"
       pagination="advance"
@@ -29,6 +31,16 @@ export function CustomerTypeTab({ customerCount }: { customerCount: (id: string)
       pageSizeOptions={[10, 25, 50, 100]}
       headerActions={
         <CustomerTypeDataActions data={data} rows={rows} ready={ready} commit={commit} />
+      }
+      summary={
+        <MasterSummary
+          label="Type summary"
+          plural="types"
+          usedByNoun="customers"
+          rows={data}
+          usageOf={customerCount}
+          ready={ready}
+        />
       }
       filterSlot={
         <MasterStatusToggle

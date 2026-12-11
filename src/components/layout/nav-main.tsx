@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavigationSection } from "@/components/layout/app-navigation";
 import { isNavigationItemActive } from "@/components/layout/navigation-active";
+import { NavigationLink } from "@/components/layout/navigation-link";
 
 import {
   Collapsible,
@@ -53,7 +53,7 @@ export function NavMain({
         {section.title}
       </SidebarGroupLabel>
       {/* Item menjorok 8px ke dalam dari label group; mode ikon tidak digeser. */}
-      <SidebarMenu className="gap-0 pl-2 group-data-[collapsible=icon]:pl-0">
+      <SidebarMenu className="gap-0 px-2 group-data-[collapsible=icon]:px-0">
         {section.items.map((item) =>
           item.items?.length ? (
             state === "collapsed" && !isMobile ? (
@@ -96,8 +96,9 @@ export function NavMain({
                                     activePath,
                                   )}
                                   render={
-                                    <Link
+                                    <NavigationLink
                                       href={grandchild.url}
+                                      menuTitle={grandchild.title}
                                       aria-current={
                                         isNavigationItemActive(
                                           grandchild,
@@ -123,8 +124,9 @@ export function NavMain({
                               activePath,
                             )}
                             render={
-                              <Link
+                              <NavigationLink
                                 href={child.url}
+                                menuTitle={child.title}
                                 aria-current={
                                   isNavigationItemActive(child, activePath)
                                     ? "page"
@@ -199,8 +201,9 @@ export function NavMain({
                                       activePath,
                                     )}
                                     render={
-                                      <Link
+                                      <NavigationLink
                                         href={grandchild.url}
+                                        menuTitle={grandchild.title}
                                         aria-current={
                                           isNavigationItemActive(
                                             grandchild,
@@ -225,8 +228,9 @@ export function NavMain({
                             className="w-[calc(100%+1.5rem)]"
                             isActive={isNavigationItemActive(child, activePath)}
                             render={
-                              <Link
+                              <NavigationLink
                                 href={child.url}
+                                menuTitle={child.title}
                                 aria-current={
                                   isNavigationItemActive(child, activePath)
                                     ? "page"
@@ -250,8 +254,9 @@ export function NavMain({
                 isActive={isNavigationItemActive(item, activePath)}
                 tooltip={item.title}
                 render={
-                  <Link
+                  <NavigationLink
                     href={item.url}
+                    menuTitle={item.title}
                     aria-label={item.title}
                     aria-current={
                       isNavigationItemActive(item, activePath)

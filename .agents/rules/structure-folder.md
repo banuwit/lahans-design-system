@@ -121,6 +121,7 @@ src/features/<fitur>/
 - Kode yang dipakai lintas kelompok fitur dipindahkan ke `src/components/`, `src/hooks/`, `src/types/`, atau `src/utils/`; jangan mengimpor modul internal kelompok lain hanya untuk berbagi helper.
 - Sumber data mock yang sama boleh dipakai beberapa subfitur.
 - Varian shell/layout baru dibuat di file baru di `src/components/layout/`, bukan dengan menambah percabangan pada komponen shell yang sudah ada.
+- Link menu di shell (sidebar, menubar) memakai `NavigationLink` (`components/layout/navigation-link.tsx`), bukan `next/link` langsung, supaya mode floating window bisa membuka halamannya di window.
 
 ### Yang tidak dibuat
 
@@ -268,7 +269,7 @@ Dicatat agar tidak "diperbaiki" kembali mengikuti `nextjs-monorepo-starter`:
 
 - **Bukan monorepo**: kode berada di `src/` pada root repo (bukan `apps/frontend/src/`); perintah memakai `pnpm <script>` tanpa `--filter`.
 - **Tanpa `(playground)` dan `(documentation)`**: route, fitur, dan mock yang hanya dipakai kedua section itu tidak disalin (termasuk fitur `crud/*`, `table/*`, `filter/*`, `chart/*`, dan `user.mock.ts`). Contoh di [crud-pattern.md](./crud-pattern.md), [data-grid.md](./data-grid.md), dan [filter.md](./filter.md) yang menunjuk ke fitur tersebut adalah rujukan repo acuan.
-- **Tanpa Preferences**: tidak ada `components/layout/preferences.tsx`, `lib/preferences-config.ts`, `providers/preferences-provider.tsx`, maupun varian layout yang hanya bisa dipilih lewat Preferences (`app-multi-sidebar*`, `app-header`, `app-header-menubar`). Shell memakai gaya sidebar default. Variabel CSS `--app-*` di `globals.css` dipertahankan (dengan fallback) sebagai titik kait fitur preferences yang akan dibuat khusus. Toggle dark mode di header belum dipersist.
+- **Tanpa Preferences**: tidak ada `components/layout/preferences.tsx`, `lib/preferences-config.ts`, `providers/preferences-provider.tsx`, maupun varian `app-multi-sidebar*`. Shell memakai gaya sidebar default; mode layout header (`app-header`, `app-header-menubar`) dipilih lewat menu akun (`layout-mode.ts`), dan mode floating window (`components/window/`) lewat tombol di header. Keduanya preferensi client-only di localStorage; lihat CLAUDE.md. Variabel CSS `--app-*` di `globals.css` dipertahankan (dengan fallback) sebagai titik kait fitur preferences yang akan dibuat khusus. Toggle dark mode di header belum dipersist.
 - **Tanpa `app/fonts/`**: font dimuat dengan `next/font/google`.
 - **Tanpa `components/reui/`**: kode vendor ReUI tidak dipakai, sehingga `components/filter/advanced/` dan `components/filter/group/` juga tidak ada. Bagian [filter.md](./filter.md) tentang filter lanjutan/grup belum berlaku.
 - **Cache Components aktif** (tidak di repo acuan): lihat bagian [Cache Components](#cache-components-wajib-di-project-ini).

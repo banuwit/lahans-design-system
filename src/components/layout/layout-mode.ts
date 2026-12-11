@@ -21,6 +21,8 @@ function subscribe(notify: () => void) {
   // Tab lain mengganti mode: ikuti.
   const onStorage = (event: StorageEvent) => {
     if (event.key !== LAYOUT_MODE_STORAGE_KEY) return;
+    // Halaman di dalam floating window selalu tanpa shell (lihat embedScript).
+    if (document.documentElement.dataset.embed) return;
     apply(event.newValue === "header" ? "header" : "sidebar");
     notify();
   };

@@ -10,7 +10,8 @@ import {
 } from "@/components/layout/app-sidebar-header";
 import { AppSwitcher } from "@/components/layout/app-switcher";
 import { useLayoutMode } from "@/components/layout/layout-mode";
-import type { NavUserData } from "@/components/layout/nav-user";
+import { NavUser, type NavUserData } from "@/components/layout/nav-user";
+import { useEmbedded } from "@/components/window/window-store";
 
 /**
  * App shell mode layout header (pengganti AppSidebar + AppSidebarHeader). Tidak floating:
@@ -29,7 +30,9 @@ export function AppHeader({
 }) {
   const mode = useLayoutMode();
   const scrolled = useScrolled();
-  if (mode !== "header") return null;
+  // Di dalam floating window mode layout dipaksa "header", tetapi shell tidak dirender.
+  const embedded = useEmbedded();
+  if (mode !== "header" || embedded) return null;
 
   return (
     <div
@@ -49,10 +52,16 @@ export function AppHeader({
         >
           <AppLogo preload className="w-20 shrink-0 md:hidden" />
           <AppLogo tone="white" className="w-24 shrink-0 max-md:hidden" />
-          <div className="min-w-0">
+          {/* Mobile: pemilih app di kanan, tepat sebelum notifikasi (sama dengan mode sidebar). */}
+          <div className="flex min-w-0 max-md:ml-auto">
             <AppSwitcher />
           </div>
-          <AppHeaderActions user={user} notifications={notifications} />
+          <AppHeaderActions notifications={notifications} className="max-md:ml-0">
+            {/* Mobile: menu akun ada di tab Account (MobileNavigationMenu). */}
+            <div className="hidden md:contents">
+              <NavUser user={user} />
+            </div>
+          </AppHeaderActions>
         </header>
         <AppHeaderMenubar />
       </div>

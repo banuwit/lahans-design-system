@@ -49,7 +49,7 @@ export function CrudInlinePanel({
       data-slot="crud-inline-panel"
       // From md the panel floats like the header and sidebar: a card surface
       // inset 1rem from the viewport and from the 4rem header shell.
-      className="flex h-[calc(100dvh-3rem)] w-full min-w-0 flex-col bg-background md:h-[calc(100dvh-var(--app-shell-height)-2rem)] md:overflow-hidden md:rounded-xl md:bg-card md:text-card-foreground md:shadow-surface"
+      className="flex h-[calc(100dvh-3rem)] w-full min-w-0 flex-col bg-background md:h-[calc(100dvh-var(--app-shell-height)-var(--window-taskbar-height,0px)-2rem)] md:overflow-hidden md:rounded-xl md:bg-card md:text-card-foreground md:shadow-surface"
     >
       {actions && <CrudInlinePanelHeader title={title} actions={actions} />}
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">

@@ -162,6 +162,10 @@ export function PayrollPage() {
               pagination="advance"
               defaultPageSize={10}
               pageSizeOptions={[10, 25, 50]}
+              // Kolom aksi selebar isinya, rapat ke tepi kanan di layar lebar.
+              getHeaderProps={(columnId) =>
+                columnId === "actions" ? { className: "w-px" } : {}
+              }
               showVisibilityToggle={false}
               showHeaderVisibilityToggle={false}
               emptyTitle={

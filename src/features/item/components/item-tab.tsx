@@ -30,6 +30,7 @@ export function ItemTab({ header }: { header: ReactNode }) {
   return (
     <CrudResource<Item>
       embedded
+      pinActions={false}
       cardHeader={header}
       title="Item"
       pattern="page"

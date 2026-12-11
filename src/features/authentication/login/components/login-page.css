@@ -1,0 +1,157 @@
+/* Palet halaman login (dari mockup): panel kaca di atas gambar latar aplikasi. Token
+   shadcn di-override hanya di dalam .login-theme, jadi globals.css tidak berubah. */
+.login-theme {
+  /* Palet per aplikasi; nilai di sini milik Lahans Lens (default). */
+  --login-ink: #21191a;
+  --login-soft: #5a4b4d;
+  --login-tone: #b43e48;
+  --login-deep: #52232b;
+  --login-tint: #f4cac0;
+  --login-accent: #bf253e;
+  --login-product-top: #8e222b;
+  --login-product-bottom: #e72229;
+  --login-shine-color: #ffc9b4;
+  --login-scene-x: 64%;
+
+  --login-paper: #fffbf7;
+  /* Tepi kaca panel form dan panel produk: kilatan di sekeliling panel seperti mockup. */
+  --login-rim: #ffffff80;
+  --login-shine: inset 0 1px 0 #ffffffb0, inset 0 -1px 0 #ffffff26;
+  --login-reflection: var(--login-shine);
+  --login-pane-shadow: var(--login-reflection), 0 18px 48px #160b1b32;
+  --login-product-shadow: var(--login-shine), 0 18px 48px #160b1b32;
+  --login-card-shadow: var(--login-shine), 0 10px 24px #08091330;
+  --login-submit-shadow: var(--login-reflection), 0 5px 12px #160b1b28;
+  /* Kaca panel form: gradasi krem ke tint aplikasi, sesuai mockup. */
+  --login-glass: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--login-paper) 87%, transparent),
+    color-mix(in srgb, var(--login-tint) 73%, transparent)
+  );
+  --login-glass-inset: linear-gradient(140deg, #ffffff80, #ffffff24);
+  --login-sheen: linear-gradient(155deg, #ffffff12, #ffffff03);
+  --login-product-glass: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--login-product-top) 62%, transparent) 44%,
+    color-mix(in srgb, var(--login-product-bottom) 62%, transparent)
+  );
+  --login-card: linear-gradient(148deg, var(--login-accent), var(--login-deep) 94%);
+  --login-card-rim: color-mix(in srgb, var(--login-shine-color) 46%, transparent);
+  --login-card-scrim: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--login-deep) 44%, transparent),
+    transparent 74%
+  );
+
+  /* --primary tidak di-override: tombol Sign in memakai primary aplikasi aktif dari
+     app switcher (globals.css membacanya dari --app-primary-*). */
+  --foreground: var(--login-ink);
+  --muted-foreground: var(--login-soft);
+  --muted: color-mix(in srgb, var(--login-tone) 10%, transparent);
+  --input: rgb(46 28 30 / 0.21);
+  --ring: var(--login-tone);
+}
+
+/* Aplikasi aktif = <html data-app>, dipasang sebelum paint oleh appIdScript (root
+   layout) dan diperbarui AppSwitcher. Blok ini hanya mengisi palet. */
+html[data-app="impact"] .login-theme {
+  --login-ink: #2a2114;
+  --login-soft: #5e5138;
+  --login-tone: #7d5b13;
+  --login-deep: #4b3413;
+  --login-tint: #f0dba8;
+  --login-accent: #94640a;
+  --login-product-top: #a08005;
+  --login-product-bottom: #f6c012;
+  --login-shine-color: #ffe7ae;
+  --login-scene-x: 67%;
+}
+
+html[data-app="builder"] .login-theme {
+  --login-ink: #1a2437;
+  --login-soft: #4a556b;
+  --login-tone: #32588f;
+  --login-deep: #112440;
+  --login-tint: #cbdcf3;
+  --login-accent: #2856cc;
+  --login-product-top: #021335;
+  --login-product-bottom: #1f3367;
+  --login-shine-color: #d6e8ff;
+  --login-scene-x: 72%;
+}
+
+html[data-app="connect"] .login-theme {
+  --login-ink: #162820;
+  --login-soft: #40594d;
+  --login-tone: #196748;
+  --login-deep: #123229;
+  --login-tint: #c8ddce;
+  --login-accent: #0c8252;
+  --login-product-top: #003c1c;
+  --login-product-bottom: #00693a;
+  --login-shine-color: #d1e9cf;
+  --login-scene-x: 27%;
+}
+
+html[data-app="gate"] .login-theme {
+  --login-ink: #251329;
+  --login-soft: #583c5c;
+  --login-tone: #851996;
+  --login-deep: #321132;
+  --login-tint: #ebcbed;
+  --login-accent: #7812ac;
+  --login-product-top: #541049;
+  --login-product-bottom: #ad23c8;
+  --login-shine-color: #f1ccfa;
+  --login-scene-x: 66%;
+}
+
+/* Tema gelap tidak ada di mockup: kaca menjadi warna gelap aplikasi, teks dan tombol
+   terang. Diturunkan dari palet, jadi berlaku untuk semua aplikasi. */
+.dark .login-theme {
+  --login-rim: #ffffff33;
+  --login-reflection: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #ffffff12;
+  --login-glass: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--login-ink) 84%, transparent),
+    color-mix(in srgb, var(--login-deep) 80%, transparent)
+  );
+  --login-glass-inset: linear-gradient(140deg, #ffffff1f, #ffffff0a);
+
+  --foreground: var(--login-paper);
+  --muted-foreground: color-mix(in srgb, var(--login-tint) 75%, white);
+  --muted: #ffffff1a;
+  --input: #ffffff3d;
+  --ring: var(--login-shine-color);
+}
+
+/* Bagian yang berbeda per aplikasi (latar, logo, teks produk, kartu fitur) dirender
+   untuk semua aplikasi; yang bukan aplikasi aktif disembunyikan, sehingga HTML dari
+   server sama untuk semua pilihan. Tanpa data-app (skrip tidak jalan): Lens. */
+html:not([data-app]) .login-theme [data-login-app]:not([data-login-app="lens"]),
+html[data-app="lens"] .login-theme [data-login-app]:not([data-login-app="lens"]),
+html[data-app="impact"] .login-theme [data-login-app]:not([data-login-app="impact"]),
+html[data-app="builder"] .login-theme [data-login-app]:not([data-login-app="builder"]),
+html[data-app="connect"] .login-theme [data-login-app]:not([data-login-app="connect"]),
+html[data-app="gate"] .login-theme [data-login-app]:not([data-login-app="gate"]) {
+  display: none;
+}
+
+/* Autofill browser mengecat input dengan latar biru/kuning solid berbentuk kotak, yang
+   menutup kaca dan keluar dari sudut pil. Latar itu tidak bisa di-override langsung,
+   jadi transisinya dibuat sangat lambat (Chrome/Safari) dan filternya dimatikan (Firefox). */
+.login-theme input:autofill {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  filter: none;
+  transition: background-color 600000s;
+}
+
+/* Kaca panel produk sesuai mockup: blur 12px tanpa saturasi, ditambah refraksi SVG
+   (#login-product-optics di product-pane.tsx). Browser yang tidak mendukung url() di
+   backdrop-filter membuang deklarasi kedua dan memakai blur saja. */
+.login-product-glass {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px) url("#login-product-optics");
+}

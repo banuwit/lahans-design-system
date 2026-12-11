@@ -17,7 +17,7 @@ const countBy = (values: string[]) => {
 };
 
 /**
- * Halaman Item: tab Brand, Category, dan Item. `TabsList` dirender di dalam card
+ * Halaman Item: tab Item, Brand, dan Category. `TabsList` dirender di dalam card
  * tab aktif (di atas toolbar), jadi hanya tab aktif yang di-mount.
  */
 export function ItemPage() {
@@ -28,14 +28,14 @@ export function ItemPage() {
   const categoryCount = useMemo(() => countBy(data.map((row) => row.category)), [data]);
   const header = (
     <TabsList variant="line" aria-label="Item master data" className="h-11">
+      <TabsTrigger value="item" className="data-active:font-semibold">
+        Item
+      </TabsTrigger>
       <TabsTrigger value="brand" className="data-active:font-semibold">
         Brand
       </TabsTrigger>
       <TabsTrigger value="category" className="data-active:font-semibold">
         Category
-      </TabsTrigger>
-      <TabsTrigger value="item" className="data-active:font-semibold">
-        Item
       </TabsTrigger>
     </TabsList>
   );
@@ -43,9 +43,9 @@ export function ItemPage() {
     <AppBody>
       <PageHeading title="Item" currentPage="Item" />
       <Tabs value={tab} onValueChange={(next) => setTab(String(next))} className="min-w-0 flex-1">
+        {tab === "item" && <ItemTab header={header} />}
         {tab === "brand" && <BrandTab itemCount={brandCount} header={header} />}
         {tab === "category" && <CategoryTab itemCount={categoryCount} header={header} />}
-        {tab === "item" && <ItemTab header={header} />}
       </Tabs>
     </AppBody>
   );

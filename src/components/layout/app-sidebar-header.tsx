@@ -7,21 +7,34 @@ import { AppLogo } from "@/components/app-logo";
 import { AppHeaderTitleSlot } from "@/components/layout/app-header-title";
 import { AppSwitcher } from "@/components/layout/app-switcher";
 import { useLayoutMode } from "@/components/layout/layout-mode";
-import { NavUser, type NavUserData } from "@/components/layout/nav-user";
 import { Button } from "@/components/ui/button";
+import { Kbd } from "@/components/ui/kbd";
 import { useSidebar } from "@/components/ui/sidebar";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { WindowModeToggle } from "@/components/window/window-mode-toggle";
 import { cn } from "@/lib/utils";
 
 type AppHeaderProps = {
-  user: NavUserData;
   /** Slot tombol notifikasi (diisi dari layout agar layout shared tidak import feature). */
   notifications?: ReactNode;
 };
 
-export function AppHeaderActions({ user, notifications }: AppHeaderProps) {
+export function AppHeaderActions({
+  notifications,
+  className,
+  children,
+}: AppHeaderProps & {
+  className?: string;
+  /** Aksi paling kanan, mis. menu akun di mode layout header. */
+  children?: ReactNode;
+}) {
   return (
-    <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
-      {notifications}
+    <div className={cn("ml-auto flex min-w-0 items-center gap-1 sm:gap-2", className)}>
+      <WindowModeToggle />
       {/* Pilihan disimpan di localStorage dan dipasang lagi oleh script di root layout. */}
       <Button
         variant="ghost"
@@ -36,10 +49,8 @@ export function AppHeaderActions({ user, notifications }: AppHeaderProps) {
         <MoonIcon className="dark:hidden" />
         <SunIcon className="hidden dark:block" />
       </Button>
-      {/* Mobile: menu akun ada di tab Account (MobileNavigationMenu). */}
-      <div className="hidden md:contents">
-        <NavUser user={user} />
-      </div>
+      {notifications}
+      {children}
     </div>
   );
 }
@@ -52,23 +63,36 @@ function AppSidebarTrigger({ className }: { className?: string }) {
   const label = open ? "Collapse sidebar" : "Expand sidebar";
 
   return (
-    <Button
-      data-sidebar="trigger"
-      data-slot="sidebar-trigger"
-      variant="ghost"
-      size="icon"
-      aria-label={label}
-      aria-expanded={open}
-      title={label}
-      // aria-expanded marks the sidebar state for screen readers; no "active" fill for it.
-      className={cn(
-        "size-full rounded-full aria-expanded:bg-transparent aria-expanded:hover:bg-muted",
-        className,
-      )}
-      onClick={toggleSidebar}
-    >
-      {open ? <PanelLeftIcon /> : <PanelRightIcon />}
-    </Button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            data-sidebar="trigger"
+            data-slot="sidebar-trigger"
+            variant="ghost"
+            size="icon"
+            aria-label={label}
+            aria-expanded={open}
+            // Shortcut-nya dipasang SidebarProvider (components/ui/sidebar.tsx).
+            aria-keyshortcuts="Meta+B Control+B"
+            // aria-expanded marks the sidebar state for screen readers; no "active" fill for it.
+            className={cn(
+              "size-full rounded-full aria-expanded:bg-transparent aria-expanded:hover:bg-muted",
+              className,
+            )}
+            onClick={toggleSidebar}
+          />
+        }
+      >
+        {open ? <PanelLeftIcon /> : <PanelRightIcon />}
+      </TooltipTrigger>
+      <TooltipContent side="bottom">
+        {label}
+        <Kbd>
+          <span className="text-xs">⌘</span>B
+        </Kbd>
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -86,7 +110,7 @@ export function useScrolled() {
   );
 }
 
-export function AppSidebarHeader({ user, notifications }: AppHeaderProps) {
+export function AppSidebarHeader({ notifications }: AppHeaderProps) {
   const scrolled = useScrolled();
   // Mode layout header: shell ini diganti AppHeader.
   if (useLayoutMode() === "header") return null;
@@ -114,17 +138,22 @@ export function AppSidebarHeader({ user, notifications }: AppHeaderProps) {
       </div>
       <header
         data-slot="app-header"
-        className="flex h-12 min-w-0 shrink-0 items-center gap-2 rounded-xl px-4 md:flex-1 max-md:box-content max-md:rounded-none max-md:pt-[env(safe-area-inset-top)] transition-[width,height,background-color,box-shadow] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+        className="@container/header flex h-12 min-w-0 shrink-0 items-center gap-2 rounded-xl px-4 md:flex-1 max-md:box-content max-md:rounded-none max-md:pt-[env(safe-area-inset-top)] transition-[width,height,background-color,box-shadow] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
       >
         {/* Mobile: sidebar diganti MobileNavigationMenu, jadi header memuat logo. */}
         <AppLogo preload className="w-20 md:hidden" />
-        {/* Desktop: breadcrumb halaman (diisi PageHeading). Pemilih app ada di footer sidebar. */}
+        {/* Desktop: breadcrumb halaman (diisi PageHeading). */}
         <AppHeaderTitleSlot />
-        {/* Mobile: tidak ada sidebar, jadi pemilih app tetap di header. */}
-        <div className="min-w-0 md:hidden">
+        {/* Pemilih app di kanan, tepat sebelum aksi header (desktop: tombol mode floating
+            window; mobile: notifikasi). Saat header desktop sempit namanya disembunyikan
+            (lihat AppSwitcher). Menu akun ada di footer sidebar (mobile: tab Account). */}
+        <div className="ml-auto flex min-w-0 md:shrink-0">
           <AppSwitcher />
         </div>
-        <AppHeaderActions user={user} notifications={notifications} />
+        <AppHeaderActions
+          notifications={notifications}
+          className="ml-0 md:shrink-0"
+        />
       </header>
     </div>
   );

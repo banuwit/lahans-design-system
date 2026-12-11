@@ -27,6 +27,7 @@ export function CategoryTab({
   return (
     <CrudResource<Category>
       embedded
+      pinActions={false}
       cardHeader={header}
       title="Category"
       pattern="dialog"

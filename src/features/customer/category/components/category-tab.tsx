@@ -6,6 +6,7 @@ import { CrudResource } from "@/components/crud/crud-resource";
 import { useCustomerCategories } from "../hooks/use-customer-categories";
 import type { CustomerCategory } from "../types/category";
 import { MasterStatusToggle } from "@/components/master-status-toggle";
+import { MasterSummary } from "@/components/master-summary";
 import { statusOptions } from "../utils/category-options";
 import { createCustomerCategoryColumns } from "./category-columns";
 import { CustomerCategoryDataActions } from "./category-data-actions";
@@ -20,6 +21,7 @@ export function CustomerCategoryTab({ customerCount }: { customerCount: (id: str
   return (
     <CrudResource<CustomerCategory>
       embedded
+      pinActions={false}
       title="Category"
       pattern="dialog"
       pagination="advance"
@@ -29,6 +31,16 @@ export function CustomerCategoryTab({ customerCount }: { customerCount: (id: str
       pageSizeOptions={[10, 25, 50, 100]}
       headerActions={
         <CustomerCategoryDataActions data={data} rows={rows} ready={ready} commit={commit} />
+      }
+      summary={
+        <MasterSummary
+          label="Category summary"
+          plural="categories"
+          usedByNoun="customers"
+          rows={data}
+          usageOf={customerCount}
+          ready={ready}
+        />
       }
       filterSlot={
         <MasterStatusToggle

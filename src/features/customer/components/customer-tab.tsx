@@ -32,6 +32,7 @@ export function CustomerTab() {
   return (
     <CrudResource<Customer>
       embedded
+      pinActions={false}
       title="Customer"
       pattern="page"
       pagination="advance"

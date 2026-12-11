@@ -9,9 +9,16 @@ import { appThemeScript } from "@/components/layout/app-switcher-config";
 import { layoutModeScript } from "@/components/layout/layout-mode-config";
 import { NotificationCenter } from "@/features/notification/components/notification-center";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { WindowBridge } from "@/components/window/window-bridge";
+import { embedScript } from "@/components/window/window-config";
+import { WindowLayer } from "@/components/window/window-layer";
 
 // Placeholder sampai session auth tersedia.
-const user = { name: "User", email: "user@example.com" };
+const user = {
+  name: "Administrator",
+  email: "administrator@lahans.com",
+  role: "Superadmin",
+};
 
 export default function BackofficeLayout({
   children,
@@ -19,10 +26,11 @@ export default function BackofficeLayout({
   return (
     <>
       {/* Terapkan primary color aplikasi dan mode layout tersimpan sebelum paint
-          (lihat AppSwitcher dan layout-mode-config). */}
+          (lihat AppSwitcher dan layout-mode-config). embedScript terakhir: halaman di
+          dalam floating window menimpa mode layout. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: appThemeScript() + layoutModeScript(),
+          __html: appThemeScript() + layoutModeScript() + embedScript(),
         }}
       />
       {/* --mobile-nav-height: tinggi bar navigasi bawah, dipakai konten dan bar aksi sticky. */}
@@ -34,19 +42,25 @@ export default function BackofficeLayout({
             <div className="hidden w-(--sidebar-width) shrink-0 md:block md:in-data-[layout=header]:hidden" />
           }
         >
-          <AppSidebar />
+          <AppSidebar user={user} />
         </Suspense>
         <SidebarInset className="min-w-0 max-md:pb-(--mobile-nav-height)">
           <Suspense fallback={<div className="h-12 shrink-0 border-b" />}>
-            <AppSidebarHeader user={user} notifications={<NotificationCenter />} />
+            <AppSidebarHeader notifications={<NotificationCenter />} />
           </Suspense>
           {/* Mode layout header (pilihan di menu akun): pengganti sidebar + header di atas.
               Hanya salah satu shell yang merender (lihat useLayoutMode). */}
           <Suspense fallback={null}>
             <AppHeader user={user} notifications={<NotificationCenter />} />
           </Suspense>
+          {/* Mode floating window (tombol di header): window mengambang di atas konten. */}
+          <WindowLayer />
           {children}
         </SidebarInset>
+        {/* Hanya bekerja di halaman yang dimuat di dalam floating window. */}
+        <Suspense fallback={null}>
+          <WindowBridge />
+        </Suspense>
         <Suspense fallback={null}>
           <MobileNavigationMenu />
         </Suspense>

@@ -53,6 +53,13 @@ export const APPS: AppTheme[] = [
     darkLift: 25,
     sidebar: { light: "#006A3B", dark: "#003C1C" },
   },
+  {
+    id: "gate",
+    name: "Lahans Gate",
+    primary: "#AD23C8",
+    darkLift: 20,
+    sidebar: { light: "#AD23C8", dark: "#541049" },
+  },
 ];
 
 export const DEFAULT_APP_ID = APPS[0].id;
@@ -80,9 +87,12 @@ export function appThemeVariables(app: AppTheme): Record<string, string> {
 
 /**
  * Skrip inline yang menerapkan warna aplikasi tersimpan sebelum halaman tampil,
- * supaya tidak ada kedipan warna default saat halaman dimuat.
+ * supaya tidak ada kedipan warna default saat halaman dimuat. Juga memasang
+ * <html data-app="<id>">: halaman login memilih tampilannya dari atribut itu lewat CSS
+ * (AppSwitcher memperbaruinya saat aplikasi diganti). Dipanggil juga dari root layout
+ * agar berlaku di halaman tanpa shell.
  */
 export function appThemeScript() {
   const themes = Object.fromEntries(APPS.map((app) => [app.id, appThemeVariables(app)]));
-  return `(function(){try{var t=${JSON.stringify(themes)};var id=localStorage.getItem(${JSON.stringify(APP_STORAGE_KEY)});var v=t[id]||t[${JSON.stringify(DEFAULT_APP_ID)}];var s=document.documentElement.style;for(var k in v)s.setProperty(k,v[k]);}catch(e){}})();`;
+  return `(function(){try{var t=${JSON.stringify(themes)};var id=localStorage.getItem(${JSON.stringify(APP_STORAGE_KEY)});if(!t[id])id=${JSON.stringify(DEFAULT_APP_ID)};var v=t[id];document.documentElement.dataset.app=id;var s=document.documentElement.style;for(var k in v)s.setProperty(k,v[k]);}catch(e){}})();`;
 }

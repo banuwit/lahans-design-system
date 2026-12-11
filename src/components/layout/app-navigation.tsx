@@ -17,7 +17,6 @@ import {
   MegaphoneIcon,
   NetworkIcon,
   PackageIcon,
-  PresentationIcon,
   ReceiptTextIcon,
   TargetIcon,
   UsersRoundIcon,
@@ -108,11 +107,6 @@ const mainNavigation: NavigationSection[] = [
       { title: "Customer", url: "/customer", icon: <HandshakeIcon /> },
       { title: "Item", url: "/item", icon: <PackageIcon /> },
       { title: "Sales", url: "/sales", icon: <ReceiptTextIcon /> },
-      {
-        title: "Strategic Management",
-        url: "/strategic-management",
-        icon: <PresentationIcon />,
-      },
     ],
   },
 ];

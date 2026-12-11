@@ -61,6 +61,7 @@ export function CrudRowActions({ row }: { row: { id: string } }) {
     actions;
   if (actionsMenu) {
     return (
+      <div className="flex justify-end">
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -116,6 +117,7 @@ export function CrudRowActions({ row }: { row: { id: string } }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      </div>
     );
   }
   return (
@@ -399,6 +401,11 @@ export function CrudList<T extends { id: string }>({
                       </ul>
                     )
                   : undefined
+              }
+              // Kolom Actions selebar isinya: sisa lebar tabel dibagi ke kolom lain, jadi
+              // tombol aksi tetap rapat ke tepi kanan di layar lebar.
+              getHeaderProps={(columnId) =>
+                columnId === "actions" ? { className: "w-px" } : {}
               }
               showVisibilityToggle={false}
               enableColumnOrdering

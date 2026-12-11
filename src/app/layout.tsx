@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { appThemeScript } from "@/components/layout/app-switcher-config";
 import { cn } from "@/lib/utils";
 
 // Heading dan angka besar: Plus Jakarta Sans. Body dan tabel: Geist.
@@ -37,11 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body>
-        {/* Pasang tema tersimpan sebelum paint agar tidak berkedip terang. */}
+        {/* Pasang tema dan aplikasi tersimpan sebelum paint agar tidak berkedip. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("lahans-theme")==="dark")document.documentElement.classList.add("dark")}catch{}',
+              'try{if(localStorage.getItem("lahans-theme")==="dark")document.documentElement.classList.add("dark")}catch{}' +
+              appThemeScript(),
           }}
         />
         {children}

@@ -6,8 +6,8 @@ import { useAppNavigation } from "@/components/layout/app-navigation";
 import { MenuSearch } from "@/components/layout/menu-search";
 import { filterNavigation } from "@/components/layout/menu-search-tree";
 import { NavMain } from "@/components/layout/nav-main";
+import { NavUser, type NavUserData } from "@/components/layout/nav-user";
 import { AppLogo } from "@/components/app-logo";
-import { AppSwitcher } from "@/components/layout/app-switcher";
 import { useLayoutMode } from "@/components/layout/layout-mode";
 import {
   Sidebar,
@@ -17,7 +17,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  user,
+  ...props
+}: React.ComponentProps<typeof Sidebar> & { user: NavUserData }) {
   const navigation = useAppNavigation();
   const { state, isMobile } = useSidebar();
   const layoutMode = useLayoutMode();
@@ -63,7 +66,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         )}
       </SidebarContent>
       <SidebarFooter>
-        <AppSwitcher placement="sidebar" />
+        {/* Menu akun di footer; pemilih app ada di header (AppSidebarHeader). */}
+        <NavUser user={user} placement="sidebar" />
       </SidebarFooter>
     </Sidebar>
   );

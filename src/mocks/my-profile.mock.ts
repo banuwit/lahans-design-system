@@ -3,8 +3,8 @@ import type { MyProfile } from "@/features/my-profile/types/my-profile";
 // Data contoh sampai session auth tersedia. `name` dan `email` sama dengan
 // placeholder user di `src/app/(backoffice)/layout.tsx`.
 export const myProfile = {
-  name: "User",
-  email: "user@example.com",
+  name: "Administrator",
+  email: "administrator@lahans.com",
   phone: "081234560001",
   birthDate: "1990-05-17",
   address: "Jl. Soekarno-Hatta No. 112, Bandung, Jawa Barat 40222",

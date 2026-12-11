@@ -355,6 +355,34 @@
   }
 }
 
+/* Taskbar mode floating window (WindowLayer memasang data-taskbar selama taskbar
+   tampil): halaman di belakangnya diberi ruang bawah setinggi taskbar, dan panel
+   setinggi layar (CrudInlinePanel) ikut dikurangi. */
+@media (width >= 48rem) {
+  [data-slot="sidebar-inset"]:has([data-taskbar]) {
+    --window-taskbar-height: 2.75rem;
+    padding-bottom: var(--window-taskbar-height);
+  }
+}
+
+/* Halaman di dalam floating window (<html data-embed="window">, lihat embedScript):
+   tanpa shell di semua lebar. Shell hasil prerender disembunyikan sampai React
+   melepasnya; tinggi shell dan bar navigasi bawah menjadi 0. */
+html[data-embed] {
+  --app-shell-height: 0px;
+}
+
+html[data-embed] [data-slot="sidebar-wrapper"] {
+  --mobile-nav-height: 0px;
+}
+
+html[data-embed] [data-slot="sidebar"],
+html[data-embed] [data-slot="app-sidebar-header-shell"],
+html[data-embed] [data-slot="app-header-shell"],
+html[data-embed] [data-slot="mobile-navigation-menu"] {
+  display: none;
+}
+
 /* Bar atas mode layout header (md+): permukaan sewarna sidebar. Token warna netral
    di dalamnya diarahkan ke warna teks sidebar, jadi tombol ghost, ikon, dan avatar
    yang dipakai juga di header terang tetap terbaca tanpa varian khusus. */

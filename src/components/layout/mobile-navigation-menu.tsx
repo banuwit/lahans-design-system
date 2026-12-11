@@ -249,7 +249,13 @@ export function MobileNavigationMenu() {
             ))}
           </div>
           <DrawerFooter className="border-t pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <Button variant="destructive" size="lg" className="h-11">
+            <Button
+              variant="destructive"
+              size="lg"
+              className="h-11"
+              nativeButton={false}
+              render={<Link href="/login" replace />}
+            >
               <LogOutIcon data-icon="inline-start" />
               Log out
             </Button>

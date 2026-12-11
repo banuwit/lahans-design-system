@@ -27,6 +27,7 @@ export function BrandTab({
   return (
     <CrudResource<Brand>
       embedded
+      pinActions={false}
       cardHeader={header}
       title="Brand"
       pattern="dialog"

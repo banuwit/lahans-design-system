@@ -158,7 +158,7 @@ export function NotificationCenter() {
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[0.625rem] leading-none font-semibold text-white tabular-nums ring-2 ring-(--header-surface)"
+            className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-[3px] text-[0.5625rem] leading-none font-semibold text-white tabular-nums ring-[1.5px] ring-(--header-surface)"
           >
             {badge}
           </span>
