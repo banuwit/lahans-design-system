@@ -3,7 +3,7 @@ import { EllipsisVerticalIcon, EyeIcon, PrinterIcon } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
-import { DataGridHeaderSort } from "@/components/data-grid/data-grid-header-sort";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -93,7 +93,7 @@ export function createSalesInvoiceColumns({
     {
       accessorKey: "number",
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Number" />
+        <DataGridHeaderDropdown column={column} title="Number" />
       ),
       cell: ({ row }) => (
         <div className="flex items-center justify-between gap-2">
@@ -110,14 +110,14 @@ export function createSalesInvoiceColumns({
     },
     {
       accessorKey: "branch",
-      header: () => <DataGridHeader title="Branch" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Branch" />,
       enableHiding: false,
     },
     {
       id: "employee",
       accessorFn: (row) => row.employee.name,
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Employee" />
+        <DataGridHeaderDropdown column={column} title="Employee" />
       ),
       cell: ({ row }) => (
         <div className="min-w-36">
@@ -132,7 +132,7 @@ export function createSalesInvoiceColumns({
       id: "customer",
       accessorFn: (row) => row.customer.name,
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Customer" />
+        <DataGridHeaderDropdown column={column} title="Customer" />
       ),
       cell: ({ row }) => (
         <div className="min-w-56">
@@ -146,7 +146,7 @@ export function createSalesInvoiceColumns({
     {
       accessorKey: "transDate",
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Date" />
+        <DataGridHeaderDropdown column={column} title="Date" />
       ),
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-sm">
@@ -160,7 +160,7 @@ export function createSalesInvoiceColumns({
     {
       accessorKey: "totalAmount",
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Total Amount" />
+        <DataGridHeaderDropdown column={column} title="Total Amount" />
       ),
       cell: ({ row }) => {
         const status = statusOf(row.original);
@@ -179,13 +179,13 @@ export function createSalesInvoiceColumns({
     {
       id: "status",
       accessorFn: (row) => statusOf(row),
-      header: () => <DataGridHeader title="Status" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
       enableHiding: false,
     },
     {
       accessorKey: "totalReceipt",
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Total Receipt" />
+        <DataGridHeaderDropdown column={column} title="Total Receipt" />
       ),
       cell: ({ row }) =>
         row.original.totalReceipt > 0 ? (
@@ -197,7 +197,7 @@ export function createSalesInvoiceColumns({
     {
       accessorKey: "aging",
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Aging" />
+        <DataGridHeaderDropdown column={column} title="Aging" />
       ),
       cell: ({ row }) => (
         <span className="block text-center tabular-nums">
@@ -209,14 +209,14 @@ export function createSalesInvoiceColumns({
       id: "outstanding",
       accessorFn: (row) => outstandingOf(row),
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Outstanding" />
+        <DataGridHeaderDropdown column={column} title="Outstanding" />
       ),
       cell: ({ row }) => amountCell(outstandingOf(row.original)),
     },
     {
       accessorKey: "limitAmount",
       header: ({ column }) => (
-        <DataGridHeaderSort column={column} title="Limit Amount" />
+        <DataGridHeaderDropdown column={column} title="Limit Amount" />
       ),
       cell: ({ row }) => {
         const { limitAmount } = row.original;

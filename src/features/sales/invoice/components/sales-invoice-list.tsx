@@ -107,6 +107,8 @@ export function SalesInvoiceList({ header }: { header: ReactNode }) {
             defaultPageSize={10}
             pageSizeOptions={[10, 25, 50, 100]}
             showVisibilityToggle={false}
+            enableColumnOrdering
+            enableColumnPinning
             showHeaderVisibilityToggle={false}
             emptyTitle={dateRange ? "Sales invoice tidak ditemukan" : "Belum ada sales invoice"}
             emptyFilteredTitle="Sales invoice tidak ditemukan"

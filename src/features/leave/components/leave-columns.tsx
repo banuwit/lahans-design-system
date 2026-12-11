@@ -13,6 +13,7 @@ import {
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { PersonAvatar } from "@/components/person-avatar";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -108,7 +109,7 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   {
     id: "employee",
     accessorFn: (row) => row.employee.name,
-    header: () => <DataGridHeader title="Employee" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Employee" />,
     enableSorting: false,
     cell: ({ row }) => (
       <div className="flex min-w-52 items-center gap-3">
@@ -124,7 +125,7 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   },
   {
     accessorKey: "type",
-    header: () => <DataGridHeader title="Type" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Type" />,
     enableSorting: false,
     cell: ({ row }) => (
       <span className="flex items-center gap-2 whitespace-nowrap">
@@ -142,7 +143,7 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   {
     id: "period",
     accessorFn: (row) => row.startDate,
-    header: () => <DataGridHeader title="Period" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Period" />,
     enableSorting: false,
     cell: ({ row }) => (
       <div className="min-w-40">
@@ -157,7 +158,7 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   },
   {
     accessorKey: "reason",
-    header: () => <DataGridHeader title="Reason" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Reason" />,
     enableSorting: false,
     cell: ({ row }) => (
       <p
@@ -170,7 +171,7 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   },
   {
     accessorKey: "status",
-    header: () => <DataGridHeader title="Status" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
     enableSorting: false,
     cell: ({ row }) => (
       <StatusBadge tone={statusTones[row.original.status]}>
@@ -180,7 +181,7 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   },
   {
     accessorKey: "createdAt",
-    header: () => <DataGridHeader title="Submitted" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Submitted" />,
     enableSorting: false,
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-muted-foreground tabular-nums">

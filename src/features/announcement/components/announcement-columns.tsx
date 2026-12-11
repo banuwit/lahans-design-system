@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
-import { DataGridHeader } from "@/components/data-grid/data-grid-header";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -87,7 +87,7 @@ export const announcementColumns: ColumnDef<
 >[] = [
   {
     accessorKey: "title",
-    header: () => <DataGridHeader title="Title" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Title" />,
     enableSorting: false,
     enableHiding: false,
     cell: ({ row }) => (
@@ -109,7 +109,7 @@ export const announcementColumns: ColumnDef<
   },
   {
     accessorKey: "publishDate",
-    header: () => <DataGridHeader title="Published" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Published" />,
     enableSorting: false,
     cell: ({ row }) => (
       <span className="whitespace-nowrap tabular-nums">
@@ -119,7 +119,7 @@ export const announcementColumns: ColumnDef<
   },
   {
     accessorKey: "endDate",
-    header: () => <DataGridHeader title="Ends" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Ends" />,
     enableSorting: false,
     cell: ({ row }) =>
       row.original.endDate ? (
@@ -135,7 +135,7 @@ export const announcementColumns: ColumnDef<
   {
     id: "recipients",
     accessorFn: (row) => row.recipients.length,
-    header: () => <DataGridHeader title="Recipients" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Recipients" />,
     enableSorting: false,
     cell: ({ row }) => {
       const { targets, recipients } = row.original;
@@ -158,7 +158,7 @@ export const announcementColumns: ColumnDef<
   {
     id: "read",
     accessorFn: (row) => row.readRate,
-    header: () => <DataGridHeader title="Read" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Read" />,
     enableSorting: false,
     cell: ({ row }) =>
       row.original.status === "draft" || row.original.status === "scheduled" ? (

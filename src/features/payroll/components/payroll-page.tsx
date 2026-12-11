@@ -167,6 +167,8 @@ export function PayrollPage() {
                 columnId === "actions" ? { className: "w-px" } : {}
               }
               showVisibilityToggle={false}
+              enableColumnOrdering
+              enableColumnPinning
               showHeaderVisibilityToggle={false}
               emptyTitle={
                 !ready

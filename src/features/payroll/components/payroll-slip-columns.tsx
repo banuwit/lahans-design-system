@@ -6,7 +6,7 @@ import { EllipsisVerticalIcon, EyeIcon, UserMinusIcon } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
-import { DataGridHeaderSort } from "@/components/data-grid/data-grid-header-sort";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,7 +64,7 @@ const money = (key: "earnings" | "deductions" | "net", title: string) =>
     id: key,
     accessorFn: (row) => row.totals[key],
     header: ({ column }) => (
-      <DataGridHeaderSort column={column} title={title} />
+      <DataGridHeaderDropdown column={column} title={title} />
     ),
     cell: ({ row }) => (
       <span
@@ -86,13 +86,13 @@ export const payrollSlipColumns: ColumnDef<DataGridFeatures, PayrollSlipRow>[] =
   {
     id: "code",
     accessorFn: (row) => row.employee.code,
-    header: ({ column }) => <DataGridHeaderSort column={column} title="Employee ID" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Employee ID" />,
     cell: ({ row }) => <span className="font-mono text-sm">{row.original.employee.code}</span>,
   },
   {
     id: "name",
     accessorFn: (row) => row.employee.name,
-    header: ({ column }) => <DataGridHeaderSort column={column} title="Employee name & position" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Employee name & position" />,
     cell: ({ row }) => {
       const { employee, adjusted } = row.original;
       return (

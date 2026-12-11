@@ -258,6 +258,8 @@ export function LeavePage() {
                   defaultPageSize={10}
                   pageSizeOptions={[10, 25, 50, 100]}
                   showVisibilityToggle={false}
+                  enableColumnOrdering
+                  enableColumnPinning
                   showHeaderVisibilityToggle={false}
                   emptyTitle={
                     !ready

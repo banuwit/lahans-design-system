@@ -3,6 +3,7 @@ import { CameraIcon, MapPinIcon } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { PersonAvatar } from "@/components/person-avatar";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ export function createAttendanceColumns({
     {
       id: "name",
       accessorFn: (row) => `${row.employee.name} ${row.employee.employeeId}`,
-      header: () => <DataGridHeader title="Employee" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Employee" />,
       enableSorting: false,
       cell: ({ row }) => (
         <div className="flex min-w-56 items-center gap-3">
@@ -58,7 +59,7 @@ export function createAttendanceColumns({
     },
     {
       accessorKey: "status",
-      header: () => <DataGridHeader title="Status" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
       enableSorting: false,
       cell: ({ row }) => (
         <StatusBadge tone={statusTones[row.original.status]}>
@@ -69,7 +70,7 @@ export function createAttendanceColumns({
     {
       id: "branch",
       accessorFn: (row) => row.employee.branch,
-      header: () => <DataGridHeader title="Branch" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Branch" />,
       enableSorting: false,
       cell: ({ row }) => (
         <span className="whitespace-nowrap">
@@ -80,7 +81,7 @@ export function createAttendanceColumns({
     {
       id: "checkIn",
       accessorFn: (row) => row.checkIn?.time ?? "",
-      header: () => <DataGridHeader title="Check-in" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Check-in" />,
       enableSorting: false,
       cell: ({ row }) => (
         <span
@@ -96,7 +97,7 @@ export function createAttendanceColumns({
     },
     {
       accessorKey: "checkOut",
-      header: () => <DataGridHeader title="Check-out" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Check-out" />,
       enableSorting: false,
       cell: ({ row }) => (
         <span
@@ -113,7 +114,7 @@ export function createAttendanceColumns({
     {
       id: "location",
       accessorFn: (row) => row.checkIn?.address ?? "",
-      header: () => <DataGridHeader title="Location" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Location" />,
       enableSorting: false,
       cell: ({ row }) => (
         <p className="max-w-56 min-w-40 truncate text-muted-foreground">

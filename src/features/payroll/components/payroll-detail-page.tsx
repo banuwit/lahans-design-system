@@ -380,6 +380,8 @@ export function PayrollDetailPage({ id }: { id: string }) {
                     columnId === "actions" ? { className: "w-px" } : {}
                   }
                   showVisibilityToggle={false}
+                  enableColumnOrdering
+                  enableColumnPinning
                   showHeaderVisibilityToggle={false}
                   emptyTitle={text ? "No employees found" : "No payslips yet"}
                   emptyDescription={

@@ -3,6 +3,7 @@ import { EllipsisVerticalIcon, EyeIcon, PrinterIcon } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
 import { DataGridHeader } from "@/components/data-grid/data-grid-header";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -87,7 +88,7 @@ export function createSalesReturnColumns({
     },
     {
       accessorKey: "number",
-      header: () => <DataGridHeader title="Number" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Number" />,
       enableSorting: false,
       cell: ({ row }) => (
         <div className="flex items-center justify-between gap-2">
@@ -106,7 +107,7 @@ export function createSalesReturnColumns({
     },
     {
       accessorKey: "branch",
-      header: () => <DataGridHeader title="Branch" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Branch" />,
       enableSorting: false,
       cell: ({ row }) => (
         <div className="min-w-36">
@@ -118,7 +119,7 @@ export function createSalesReturnColumns({
     {
       id: "customer",
       accessorFn: (row) => row.customer.name,
-      header: () => <DataGridHeader title="Customer" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Customer" />,
       enableSorting: false,
       cell: ({ row }) => (
         <div className="min-w-56">
@@ -131,7 +132,7 @@ export function createSalesReturnColumns({
     },
     {
       accessorKey: "status",
-      header: () => <DataGridHeader title="Status" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
       enableSorting: false,
       cell: ({ row }) => (
         <StatusBadge tone={statusTones[row.original.status]}>
@@ -141,7 +142,7 @@ export function createSalesReturnColumns({
     },
     {
       accessorKey: "approval",
-      header: () => <DataGridHeader title="Approval" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Approval" />,
       enableSorting: false,
       cell: ({ row }) => (
         <StatusBadge tone={approvalTones[row.original.approval]}>
@@ -151,7 +152,7 @@ export function createSalesReturnColumns({
     },
     {
       accessorKey: "returnAmount",
-      header: () => <DataGridHeader title="Return Amount" />,
+      header: ({ column }) => <DataGridHeaderDropdown column={column} title="Return Amount" />,
       enableSorting: false,
       cell: ({ row }) => (
         <span className="whitespace-nowrap tabular-nums">

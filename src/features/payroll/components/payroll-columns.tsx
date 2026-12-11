@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 
 import type { DataGridFeatures } from "@/components/data-grid/data-grid-features";
-import { DataGridHeader } from "@/components/data-grid/data-grid-header";
-import { DataGridHeaderSort } from "@/components/data-grid/data-grid-header-sort";
+import { DataGridHeaderDropdown } from "@/components/data-grid/data-grid-header-dropdown";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -77,14 +76,14 @@ function PayrollRowActions({ row }: { row: PayrollRow }) {
 export const payrollColumns: ColumnDef<DataGridFeatures, PayrollRow>[] = [
   {
     accessorKey: "id",
-    header: ({ column }) => <DataGridHeaderSort column={column} title="Period" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Period" />,
     cell: ({ row }) => (
       <span className="font-mono text-sm">{row.original.id}</span>
     ),
   },
   {
     accessorKey: "title",
-    header: () => <DataGridHeader title="Title" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Title" />,
     enableSorting: false,
     cell: ({ row }) => (
       <div className="flex min-w-64 flex-col items-start gap-1">
@@ -101,13 +100,13 @@ export const payrollColumns: ColumnDef<DataGridFeatures, PayrollRow>[] = [
   {
     accessorKey: "employees",
     header: ({ column }) => (
-      <DataGridHeaderSort column={column} title="Employees" />
+      <DataGridHeaderDropdown column={column} title="Employees" />
     ),
     cell: ({ row }) => <span className="tabular-nums">{row.original.employees}</span>,
   },
   {
     accessorKey: "processDate",
-    header: ({ column }) => <DataGridHeaderSort column={column} title="Process date" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Process date" />,
     cell: ({ row }) => (
       <span className="whitespace-nowrap tabular-nums">
         {formatDate(row.original.processDate)}
@@ -116,7 +115,7 @@ export const payrollColumns: ColumnDef<DataGridFeatures, PayrollRow>[] = [
   },
   {
     accessorKey: "totalNet",
-    header: ({ column }) => <DataGridHeaderSort column={column} title="Total net pay" />,
+    header: ({ column }) => <DataGridHeaderDropdown column={column} title="Total net pay" />,
     cell: ({ row }) => (
       <span className="font-semibold whitespace-nowrap tabular-nums">
         {formatRupiah(row.original.totalNet)}
