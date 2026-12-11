@@ -4,9 +4,10 @@ Rules ini berlaku saat memakai atau mengubah komponen di [components/filter](../
 
 Contoh pemakaian di project ini:
 
-- [leads-page.tsx](../../src/features/leads/components/leads-page.tsx) — `SearchFilter` + dua `SelectFilter` di toolbar halaman sendiri.
-- [product-filters.tsx](../../src/features/product/components/product-filters.tsx) — `SelectFilter` untuk katalog.
-- [leads-list.tsx](../../src/features/leads/components/leads-list.tsx) dan tabel di `features/dashboard/*` — filter lewat prop `toolbar` Data Grid.
+- [employee-filters.tsx](../../src/features/employee/components/employee-filters.tsx) — baris filter tambahan daftar CRUD: `SelectFilter`, `ComboboxFilter` (input/popup, single/multiple), dan `DateRangeFilter` dengan preset.
+- [customer-filters.tsx](../../src/features/customer/components/customer-filters.tsx) dan [item-filters.tsx](../../src/features/item/components/item-filters.tsx) — pola yang sama untuk daftar lain.
+- [sales-invoice-list.tsx](../../src/features/sales/invoice/components/sales-invoice-list.tsx) — `searches` + `facets` lewat prop `toolbar` Data Grid, ditambah `DateRangeFilter` di `filterSlot`.
+- [course-catalog.tsx](../../src/features/e-learning/components/course-catalog.tsx) — filter dipakai lepas dari Data Grid (katalog card).
 
 ## Pilih komponen yang tepat
 
@@ -18,7 +19,9 @@ Contoh pemakaian di project ini:
 | Multi checkbox dengan tombol Apply/Reset (pilihan ditahan sampai Apply) | `FacetedFilter`                      |
 | Rentang tanggal dengan preset                                           | `DateRangeFilter`                    |
 
-Aturan praktis: halaman daftar memakai filter toolbar lewat `toolbar` Data Grid (mode server menyimpan filter di URL). Pakai komponen secara lepas hanya bila filter tidak terhubung ke Data Grid, misalnya kanban atau katalog.
+Aturan praktis: halaman daftar memakai filter toolbar lewat `toolbar` Data Grid (mode server menyimpan filter di URL). Daftar CRUD (`CrudResource`) menaruh filter status di `filterSlot` dan filter lainnya di `moreFilters`, lalu menyaring `rows` di fitur (lihat [Pola halaman CRUD](./crud-pattern.md)). Pakai komponen secara lepas hanya bila filter tidak terhubung ke Data Grid, misalnya katalog card.
+
+Tampilan trigger (kosong, aktif, tombol hapus, bubble jumlah) diatur konstanta di `trigger-styles.ts`; aturan visualnya ada di [Design system](./design.md#filter).
 
 Filter chip berbasis operator (`is not`, `between`, …) dan builder grup AND/OR **belum tersedia** di project ini: kode vendor ReUI (`components/reui/`) beserta helper `components/filter/advanced/` dan `components/filter/group/` sengaja tidak dipakai. Bila kebutuhannya muncul, diskusikan dulu dengan pengguna sebelum memasang ulang.
 
@@ -32,6 +35,8 @@ src/components/filter/
 ├── combobox-filter.tsx      # ComboboxFilter (input/popup × single/multiple)
 ├── faceted-filter.tsx       # FacetedFilter
 ├── date-range-filter.tsx    # DateRangeFilter (rentang tanggal + preset), dipasang lewat `filterSlot` Data Grid
+├── date-range-presets.ts    # dateRangePresets(now): This month, Last month, … untuk prop `presets`
+├── filter-clear-button.tsx  # FilterClearable: tombol × di atas trigger single-pick
 ├── combobox-remote.tsx      # helper opsi server untuk ComboboxFilter/FormCombobox (`ComboboxRemote`)
 └── trigger-styles.ts        # kelas trigger bersama (kosong/aktif, badge jumlah)
 
@@ -51,12 +56,17 @@ Komponen di `components/filter/` tidak boleh mengimpor `@/features/*`, `@/mocks/
 | `label`, `value`                    | ya              | ya               |
 | `icon`                              | ya              | tidak            |
 | `group`                             | ya (judul grup) | tidak            |
+| `badge`                             | ya (di kanan)   | tidak            |
 | `description`                       | tidak           | ya (baris kedua) |
 | `keywords`                          | tidak           | ya (ikut dicari) |
+| `tone`                              | tidak           | ya (`StatusBadge`) |
+| `color`                             | tidak           | ya (titik status) |
+| `avatar`                            | tidak           | ya (dengan `gender`) |
+| `chipClassName`                     | tidak           | ya (chip mode `multiple`) |
 | `disabled`                          | ya              | ya               |
-| `color`, `emoji`, `avatar`, `badge` | tidak           | tidak            |
+| `emoji`                             | tidak           | tidak            |
 
-`ComboboxFilter` juga merender `tone` (sebagai `StatusBadge`), `avatar` (dengan `gender`), dan `chipClassName`, serta menerima `onCreate`/`createLabel` (tombol buat opsi baru), `footer`, `defaultOpen`, `autoFocus`, `defaultQuery`, dan `remote: ComboboxRemote` (pencarian ke server + muat lebih banyak saat digulir).
+`ComboboxFilter` juga menerima `onCreate`/`createLabel` (tombol buat opsi baru), `footer`, `defaultOpen`, `onOpenChange`, `autoFocus`, dan `defaultQuery`. Opsi dari server (`ComboboxRemote` di `combobox-remote.tsx`: pencarian ke server + muat lebih banyak saat digulir) dipakai `FormCombobox`.
 
 Jika butuh tampilan yang belum dirender, perluas komponennya di `components/filter/`, bukan membuat salinan di fitur.
 
@@ -71,7 +81,6 @@ const toolbar: ToolbarConfig = {
     {
       key: "role",
       placeholder: "Role",
-      allLabel: "All roles",
       options: [{ label: "Admin", value: "admin" } /* … */],
     },
   ],
@@ -130,27 +139,25 @@ Semua komponen dasar adalah Client Component dan bisa dipakai di form, kartu, at
 
 ### `SelectFilter`
 
-Satu pilihan tanpa pencarian, di atas shadcn `Select`. Entri pertama ("All") menghapus filter.
+Satu pilihan tanpa pencarian, di atas shadcn `Select`. Daftar hanya berisi opsi (tanpa entri "All"). Setelah nilai dipilih, trigger menampilkan nilainya dengan tint primary dan chevron diganti tombol × (`FilterClearable`); × itulah satu-satunya cara mengosongkan filter.
 
 | Prop                    | Tipe                              | Bawaan        | Keterangan                                                      |
 | ----------------------- | --------------------------------- | ------------- | --------------------------------------------------------------- |
 | `options`               | `SelectOption[]`                  | —             | Opsi dengan `group` sama tampil di bawah judul grup             |
 | `value`                 | `string \| null`                  | —             | Controlled                                                      |
-| `onValueChange`         | `(value: string \| null) => void` | —             | `null` saat memilih "All"                                       |
-| `placeholder`           | `string`                          | `"Select..."` | Teks trigger saat kosong dan `aria-label`                       |
-| `allLabel`              | `string`                          | `"All"`       |                                                                 |
+| `onValueChange`         | `(value: string \| null) => void` | —             | `null` saat dikosongkan lewat ×                                 |
+| `placeholder`           | `string`                          | `"Select..."` | Nama filter: teks trigger saat kosong dan `aria-label`          |
 | `contentClassName`      | `string`                          | —             | Popup di-scroll setelah melewati `18rem` atau sisa tinggi layar |
 | `className`, `disabled` |                                   |               |                                                                 |
 
-Contoh dari `leads-page.tsx`:
+Contoh dari `employee-filters.tsx`:
 
 ```tsx
 <SelectFilter
-  options={ownerOptions}
-  value={owner}
-  onValueChange={setOwner}
-  placeholder="Penanggung jawab"
-  allLabel="Semua penanggung jawab"
+  options={employmentTypeFilterOptions}
+  value={value.employmentType}
+  onValueChange={(next) => set("employmentType", next)}
+  placeholder="Employment"
 />
 ```
 
@@ -188,9 +195,22 @@ Prop lain: `title`, `options: FilterOption[]`, `variant` (`"multi"` bawaan, `"si
 
 Rentang tanggal dengan preset. Di Data Grid dipasang lewat prop `filterSlot` (setelah filter toolbar); nilai dan penerapannya ke data milik fitur.
 
+| Prop             | Tipe                                          | Bawaan   | Keterangan                                                        |
+| ---------------- | --------------------------------------------- | -------- | ----------------------------------------------------------------- |
+| `value`          | `{ from: string; to: string } \| null`        | —        | Kedua ujung `yyyy-MM-dd`, inklusif; `null` berarti tanpa filter   |
+| `onValueChange`  | `(value: DateRangeValue) => void`             | —        |                                                                   |
+| `placeholder`    | `string`                                      | `"Date"` | Nama filter di tombol saat kosong                                 |
+| `emptyLabel`     | `string`                                      | —        | Label saat kosong, mis. `"All dates"`                             |
+| `presets`        | `{ label: string; value: DateRangeValue }[]`  | —        | Rentang cepat di kiri kalender; pakai `dateRangePresets(new Date())` |
+| `clearable`      | `boolean`                                     | `true`   | `false` bila rentang harus selalu terisi                          |
+| `numberOfMonths` | `number`                                      | `1`      | Jumlah bulan berdampingan di popup                                |
+| `className`, `disabled` |                                        |          |                                                                   |
+
+Tombol menampilkan rentang terpilih dengan format `dd MMM yyyy` (tahun yang sama diringkas: `01 Dec – 31 Dec 2026`).
+
 ## Menambah komponen shadcn
 
-- Primitive di `src/components/ui/` sudah dikustomisasi (style `base-nova`) dan sebagian memakai token tema, misalnya `button.tsx` memakai `--app-primary-hover` dan `text-primary-text`. Saat menjalankan `pnpm dlx shadcn@latest add <nama>`, jangan biarkan CLI menimpa file `ui/` yang sudah ada: pasang tanpa `--overwrite` dan periksa diff `ui/` setelahnya.
+- Primitive di `src/components/ui/` sudah dikustomisasi (style `base-nova`), misalnya varian `line` pada `tabs.tsx` dan ukuran/varian `button.tsx`. Saat menjalankan `pnpm dlx shadcn@latest add <nama>`, jangan biarkan CLI menimpa file `ui/` yang sudah ada: pasang tanpa `--overwrite` dan periksa diff `ui/` setelahnya.
 - Jangan memasang Data Grid atau Filters dari registry ReUI; gunakan `DataGridClient`/`DataGridServer` dan komponen di `components/filter/`.
 
 ## Yang tidak boleh dilakukan
@@ -203,9 +223,9 @@ Rentang tanggal dengan preset. Di Data Grid dipasang lewat prop `filterSlot` (se
 
 ## Verifikasi
 
-Setelah perubahan, jalankan `pnpm exec tsc --noEmit`, `pnpm lint`, dan `pnpm build`, lalu periksa manual di halaman yang memakai komponen tersebut (mis. `/leads`, `/product`, tabel di `/dashboard/*`): pilih/hapus nilai, keyboard (Enter, Escape, panah), popover dan chips, URL ikut berubah pada mode server, jumlah hasil, light/dark, dan lebar mobile. Test runner belum dikonfigurasi.
+Setelah perubahan, jalankan `pnpm exec tsc --noEmit`, `pnpm lint`, dan `pnpm build`, lalu periksa manual di halaman yang memakai komponen tersebut (mis. `/employee`, `/customer`, `/sales`, `/e-learning`): pilih/hapus nilai, keyboard (Enter, Escape, panah), popover dan chips, URL ikut berubah pada mode server, jumlah hasil, light/dark, dan lebar mobile. Test runner belum dikonfigurasi.
 
 ## Batasan saat ini
 
 - Belum ada filter chip berbasis operator maupun builder grup AND/OR (lihat [Pilih komponen yang tepat](#pilih-komponen-yang-tepat)).
-- `SelectFilter` dan `ComboboxFilter` belum merender `color`, `emoji`, `avatar`, atau `badge` dari `SelectOption`.
+- Tidak semua field `SelectOption` dirender tiap komponen (lihat tabel di [Tipe opsi](#tipe-opsi)); `emoji` belum dirender di keduanya.

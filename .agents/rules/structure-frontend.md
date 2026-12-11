@@ -1,6 +1,6 @@
 # Struktur folder dan pola coding frontend
 
-Rules ini menjadi acuan agent saat membuat file, folder, dan kode di `src/`. Isinya menggambarkan kondisi kode yang benar-benar ada di project ini, yang diturunkan dari `apps/frontend` repo acuan `nextjs-monorepo-starter` (lihat [Perbedaan dengan repo acuan](#perbedaan-dengan-repo-acuan)). Standar nama/lokasi folder secara lengkap ada di [Struktur folder](./structure-folder.md). Ikuti juga [panduan repositori](../../AGENTS.md), [Panduan Data Grid](./data-grid.md), [Panduan komponen Filter](./filter.md), dan [Pola halaman CRUD](./crud-pattern.md).
+Rules ini menjadi acuan agent saat membuat file, folder, dan kode di `src/`. Isinya menggambarkan kondisi kode yang benar-benar ada di project ini, yang diturunkan dari `apps/frontend` repo acuan `nextjs-monorepo-starter` (lihat [Perbedaan dengan repo acuan](#perbedaan-dengan-repo-acuan)). Standar nama/lokasi folder secara lengkap ada di [Struktur folder](./structure-folder.md). Ikuti juga [panduan repositori](../../AGENTS.md), [Panduan Data Grid](./data-grid.md), [Panduan komponen Filter](./filter.md), [Pola halaman CRUD](./crud-pattern.md), dan [Design system](./design.md) untuk semua keputusan tampilan.
 
 **Lima folder standar:** setiap fitur yang merupakan halaman (daun, memiliki route sendiri) memiliki lima folder standar, meskipun masih kosong. Folder induk kelompok fitur tidak boleh memiliki folder standar sama sekali; kode yang dipakai beberapa halaman anak disalin ke setiap halaman anak. Folder global di luar `features/` dibuat hanya ketika ada file nyata.
 
@@ -9,35 +9,47 @@ Rules ini menjadi acuan agent saat membuat file, folder, dan kode di `src/`. Isi
 ```text
 src/
 ├── app/                    # App Router: route, layout, Route Handler
-│   ├── (auth)/             # Halaman login tanpa shell dashboard (login-1 … login-5)
+│   ├── (auth)/             # Halaman login tanpa shell dashboard (login/)
 │   ├── (backoffice)/       # Halaman dengan shell dashboard
 │   │   ├── layout.tsx      # Sidebar + header, masing-masing dalam <Suspense>
 │   │   ├── loading.tsx     # Fallback Suspense konten halaman (Cache Components)
-│   │   ├── (page)/          # section sidebar "Page": dashboard/, access-management/, activity/, ai-chat/, ai-usage/, calendar/, checkout/, invoice/, leads/, product/, project/, receipt/, task/, workflow/
-│   │   └── (account)/       # halaman menu akun di luar sidebar: profile/, change-password/
-│   ├── layout.tsx          # Root HTML + font (next/font/google: Inter, Geist, Geist Mono)
-│   ├── page.tsx            # Redirect root (→ /login-1)
+│   │   ├── (dashboard)/    # dashboard/{main,hris,sales}
+│   │   ├── (human-resource)/   # employee/, attendance/, leave/, payroll/, announcements/
+│   │   ├── (human-capital)/    # e-learning/, organizational-structure/, overview-company/{company-history,company-profile,vision-mission}
+│   │   ├── (operational)/  # customer/, item/, sales/
+│   │   ├── (account)/      # halaman menu akun di luar sidebar: my-profile/, change-password/
+│   │   └── [...slug]/      # catch-all: URL/menu tanpa page.tsx → 404 di dalam shell
+│   ├── (print)/            # Halaman cetak tanpa shell: sales/{invoice,return}/[id]/print, payroll/…/print
+│   ├── layout.tsx          # Root HTML + font (next/font/google: Plus Jakarta Sans, Geist, Geist Mono)
+│   ├── page.tsx            # Redirect root (→ /login)
+│   ├── not-found.tsx       # 404 di luar shell
 │   ├── globals.css         # Tailwind v4 + token tema
 │   └── favicon.ico, icon.svg, apple-icon.png   # Ikon aplikasi (konvensi file Next.js)
 ├── features/<fitur>/       # UI dan logika khusus fitur (lima folder standar di folder halaman)
 ├── components/             # Komponen lintas fitur
 │   ├── ui/                 # Primitive shadcn (Base UI, style base-nova)
-│   ├── layout/             # Sidebar, header, nav, menu search, team switcher
+│   ├── layout/             # Sidebar, header, nav, menu search, app switcher, layout mode
+│   ├── window/             # Mode floating window (layer, taskbar, bridge)
 │   ├── form/               # FormSelect, FormCombobox, FormDatePicker, RequiredMark
 │   ├── crud/               # Empat pola CRUD global (CrudResource, page/dialog/sheet/inline)
 │   ├── data-grid/          # DataGridClient / DataGridServer dan bagiannya
 │   ├── filter/             # SearchFilter, SelectFilter, ComboboxFilter, FacetedFilter, DateRangeFilter
 │   ├── chart/              # ChartCard, ChartLegendToggle
+│   ├── event-calendar/     # Kalender event bersama
 │   ├── gantt/              # Komponen Gantt bersama
 │   ├── map/                # maplibre-theme.css untuk peta MapLibre
 │   ├── app-body.tsx        # Pembungkus konten halaman
-│   ├── app-logo.tsx        # Logo aplikasi
-│   ├── page-heading.tsx    # Breadcrumb + <h1>
+│   ├── app-logo.tsx        # Logo aplikasi (tone color/white)
+│   ├── page-heading.tsx    # Breadcrumb + tombol Back + <h1> + aksi
 │   ├── navigation-breadcrumb.tsx
+│   ├── not-found-view.tsx  # Tampilan 404 (standalone dan di dalam shell)
+│   ├── back-button.tsx     # Tombol kembali
+│   ├── kpi-strip.tsx       # KpiStrip
+│   ├── master-summary.tsx, master-status-toggle.tsx   # Ringkasan dan toggle status master data
 │   ├── status-badge.tsx    # StatusBadge
 │   └── person-avatar.tsx   # PersonAvatar
-├── hooks/                  # Hook lintas fitur (use-mobile, use-highlighted-code)
-├── lib/                    # Integrasi library: utils.ts (cn), highlighter.tsx, maplibre.ts (worker URL)
+├── hooks/                  # Hook lintas fitur (use-mobile, use-today, use-highlighted-code)
+├── lib/                    # Integrasi library dan helper teknis: utils.ts (cn), csv.ts, ref-options.ts, highlighter.tsx, maplibre.ts
 ├── mocks/                  # Data contoh frontend-only (*.mock.ts)
 └── utils/                  # Fungsi murni lintas fitur: editor-link.ts, editor-shortcut.ts
 ```
@@ -57,7 +69,7 @@ src/
 | `src/features/*/types/`      | Tipe/interface fitur; tipe hasil schema diturunkan dengan `z.infer`.                                                                  | Duplikat DTO response API                                              |
 | `src/features/*/utils/`      | Fungsi murni: formatter, mapper form → payload, reducer, filter, parser, export, konstanta/opsi UI fitur.                             | Komponen React, utilitas umum lintas fitur                             |
 | `src/components/ui/`         | Primitive shadcn; ditambah dengan `pnpm dlx shadcn@latest add <nama>` dari root repo (tanpa `--overwrite`).                           | Logika bisnis atau pengetahuan fitur                                   |
-| `src/components/<grup>/`     | Komponen generik lintas fitur (`crud`, `data-grid`, `filter`, `form`, `chart`, `gantt`, `layout`, `map`).                             | Impor dari `@/features/*` atau `@/mocks/*`; endpoint/resource hardcode |
+| `src/components/<grup>/`     | Komponen generik lintas fitur (`crud`, `data-grid`, `filter`, `form`, `chart`, `event-calendar`, `gantt`, `layout`, `map`, `window`).                             | Impor dari `@/features/*` atau `@/mocks/*`; endpoint/resource hardcode |
 | `src/hooks/`                 | Hook yang dipakai lebih dari satu fitur.                                                                                              | Hook resource seperti `useUsers`                                       |
 | `src/lib/`                   | Integrasi library dan konfigurasi teknis; kelak `lib/api/{client,server,errors}.ts` dan `lib/api/endpoints/<resource>.ts`.            | Komponen UI fitur                                                      |
 | `src/utils/`                 | Fungsi murni yang dipakai lintas fitur.                                                                                               | Klien auth/session/network                                             |
@@ -75,18 +87,19 @@ src/features/<fitur>/
 ```
 
 - Kelima folder wajib ada di folder halaman (fitur daun), termasuk ketika belum memiliki file. Buat langsung di filesystem (`mkdir -p .../{components,hooks,schemas,types,utils}`).
-- Jangan membuat `.gitkeep`, file placeholder, atau ekspor kosong untuk mempertahankan folder. Checkout Git baru tidak otomatis membentuk folder kosong; periksa kelengkapan lima folder setiap kali menyentuh fitur dan lengkapi dengan `mkdir -p` bila ada yang hilang. Fitur hasil salinan dari repo acuan belum semuanya lengkap.
-- Aturan berlaku untuk folder terakhir yang menjadi halaman: fitur tingkat atas tanpa subfitur dan setiap subfitur/varian halaman. Contoh: `calendar/`, `dashboard/sales/`, `authentication/auth-1/`, dan `ai-chat/float/` masing-masing memiliki lima folder tersebut. Folder induk kelompok (`dashboard/`, `authentication/`, `ai-chat/`) tidak boleh berisi `components/`, `hooks/`, `schemas/`, `types/`, atau `utils/`; isinya hanya folder halaman anak dan dokumen seperti `README.md`.
+- Jangan membuat `.gitkeep`, file placeholder, atau ekspor kosong untuk mempertahankan folder. Checkout Git baru tidak otomatis membentuk folder kosong; periksa kelengkapan lima folder setiap kali menyentuh fitur dan lengkapi dengan `mkdir -p` bila ada yang hilang. Belum semua fitur di project ini lengkap.
+- Aturan berlaku untuk folder terakhir yang menjadi halaman: fitur tingkat atas tanpa subfitur dan setiap subfitur/varian halaman. Contoh: `employee/`, `dashboard/sales/`, `authentication/login/`, dan `overview-company/company-history/` masing-masing memiliki lima folder tersebut. Folder induk kelompok (`dashboard/`, `authentication/`, `overview-company/`) tidak boleh berisi `components/`, `hooks/`, `schemas/`, `types/`, atau `utils/`; isinya hanya folder halaman anak dan dokumen seperti `README.md`.
+- Pengecualian yang sudah ada di kode: halaman yang memuat sub-resource sebagai **tab** (bukan route sendiri). Fitur halamannya tetap punya folder standar, dan tiap sub-resource menjadi subfolder dengan lima folder standar sendiri: `customer/{type,category}`, `item/{brand,category}`, `sales/{invoice,return}`.
 - Folder standar tidak perlu memiliki lima subfolder standar lagi. Buat subfolder di dalamnya hanya untuk mengelompokkan file nyata.
-- Jangan menaruh modul kode langsung di root fitur atau root kelompok fitur. Dokumen seperti `README.md` dan `LICENSE` boleh berada di root (contoh: `authentication/README.md`, `calendar/LICENSE`).
+- Jangan menaruh modul kode langsung di root fitur atau root kelompok fitur. Dokumen seperti `README.md` dan `LICENSE` boleh berada di root (contoh: `authentication/README.md`).
 
 ### Route group `(backoffice)` mengikuti sidebar
 
-Di dalam `src/app/(backoffice)/`, setiap `page.tsx` berada di route group yang sama dengan section sidebar tempat menunya tampil di `src/components/layout/app-navigation.tsx`. Setiap section sidebar punya route group sendiri (`(dashboard)`, `(human-resource)`, `(human-capital)`, `(operational)`, `(report)`); contoh `(page)/…` di bawah berasal dari repo acuan. Halaman dari menu akun yang tidak ada di sidebar (`/profile` dan `/change-password` dari `nav-user.tsx`) masuk `(account)`. Route group tidak masuk URL. Di dalam group, menu induk dengan submenu menjadi folder induk dengan anak per submenu, dan menu tanpa submenu menjadi folder sendiri sejajar menu lain: `(page)/dashboard/{main,academy,crm,finance,healthcare,hospitality,human-resource,logistics,manufacture,productivity,sales,zoo}`, `(page)/ai-chat/{page,panel,float}`, `(page)/ai-usage`, `(page)/leads`, `(page)/product`, dan seterusnya, sehingga URL-nya `/dashboard/main`, `/ai-chat/page`, `/ai-usage`, `/leads`, `/product`. `(page)/dashboard/page.tsx` me-re-export halaman `main`, sehingga `/dashboard` sama dengan `/dashboard/main`.
+Di dalam `src/app/(backoffice)/`, setiap `page.tsx` berada di route group yang sama dengan section sidebar tempat menunya tampil di `src/components/layout/app-navigation.tsx`. Setiap section sidebar punya route group sendiri: `(dashboard)`, `(human-resource)`, `(human-capital)`, `(operational)`. Halaman dari menu akun yang tidak ada di sidebar (`/my-profile` dan `/change-password` dari `nav-user.tsx`) masuk `(account)`. Route group tidak masuk URL. Di dalam group, menu induk dengan submenu menjadi folder induk dengan anak per submenu, dan menu tanpa submenu menjadi folder sendiri sejajar menu lain: `(dashboard)/dashboard/{main,hris,sales}`, `(human-capital)/overview-company/{company-history,company-profile,vision-mission}`, `(human-resource)/employee`, `(operational)/customer`, sehingga URL-nya `/dashboard/main`, `/overview-company/company-history`, `/employee`, `/customer`. `(dashboard)/dashboard/page.tsx` me-re-export halaman `main`, sehingga `/dashboard` sama dengan `/dashboard/main`. Halaman cetak berada di `(print)` di luar shell, dengan URL di bawah halaman asalnya (`/sales/invoice/[id]/print`).
 
 - Section baru (mis. `(playground)`, `(documentation)`) hanya dibuat atas permintaan pengguna.
 - Saat menambah atau memindahkan menu antar-section, pindahkan juga foldernya ke group section tujuan. Mengubah segmen URL halaman yang sudah ada harus atas permintaan pengguna.
-- Urutan menu level atas di `app-navigation.tsx` alfabetis per section (tanpa memperhatikan huruf besar-kecil); satu-satunya pengecualian adalah Dashboard yang selalu pertama di Page. Menu baru disisipkan sesuai abjad. Di submenu Dashboard, Main selalu pertama dan sisanya alfabetis; submenu lain mempertahankan urutan yang ada.
+- Urutan menu level atas di `app-navigation.tsx` alfabetis per section (tanpa memperhatikan huruf besar-kecil). Pengecualian: di Dashboard, Main selalu pertama; di Human Resource, Employee sebelum Attendance. Menu baru disisipkan sesuai abjad; submenu mempertahankan urutan yang ada. Detail dan catatannya ada di [Struktur folder](./structure-folder.md#route-group-backoffice-mengikuti-sidebar).
 - Satu URL hanya boleh dimiliki satu group.
 - Jangan menambah `layout.tsx` di group ini hanya untuk pengelompokan; shell tetap di `(backoffice)/layout.tsx`.
 - Hanya `src/app/` yang dikelompokkan per section; `src/features/` tidak.
@@ -95,22 +108,24 @@ Di dalam `src/app/(backoffice)/`, setiap `page.tsx` berada di route group yang s
 
 Satu route dipetakan ke satu fitur atau subfitur. Nama folder fitur mengikuti segmen route:
 
-| Route                                  | Fitur                                                |
-| -------------------------------------- | ---------------------------------------------------- |
-| `/login-1` … `/login-5`                | `authentication/auth-1` … `auth-5`                   |
-| `/dashboard/sales`                     | `dashboard/sales`                                    |
-| `/ai-chat/float`                       | `ai-chat/float`                                      |
-| `/leads`, `/workflow`, `/activity`     | `leads`, `workflow`, `activity` (fitur tingkat atas) |
-| `/product`, `/product/[id]`            | `product`                                            |
-| `/profile`, `/change-password`         | `profile`, `change-password`                         |
+| Route                                              | Fitur                                              |
+| -------------------------------------------------- | -------------------------------------------------- |
+| `/login`                                           | `authentication/login`                             |
+| `/dashboard/main`, `/dashboard/hris`, `/dashboard/sales` | `dashboard/main`, `dashboard/hris`, `dashboard/sales` |
+| `/employee`, `/employee/new`, `/employee/[id]`, `/employee/[id]/edit` | `employee`                      |
+| `/attendance`, `/leave`, `/payroll`                | `attendance`, `leave`, `payroll`                   |
+| `/announcements`                                   | `announcement`                                     |
+| `/customer`, `/item`, `/sales`                     | `customer`, `item`, `sales` (tab: `customer/type`, `item/brand`, `sales/invoice`, …) |
+| `/overview-company/company-history`                | `overview-company/company-history`                 |
+| `/my-profile`, `/change-password`                  | `my-profile`, `change-password`                    |
 
-- Pengecualian `/dashboard/*`: dashboard analitik (`main`, `academy`, `crm`, `finance`, `healthcare`, `hospitality`, `human-resource`, `logistics`, `manufacture`, `productivity`, `sales`, `zoo`) berada di kelompok `features/dashboard/<nama>`, dengan mock `dashboard-<nama>.mock.ts` dan file halaman `<nama>-dashboard-page.tsx`. Halaman aplikasi lain (`calendar`, `project`, `task`, `receipt`, `workflow`, `activity`, `leads`, `ai-chat/*`, dan seterusnya) berada di `/<nama>`, memakai folder fitur tingkat atas tanpa awalan `dashboard/`.
+- Pengecualian `/dashboard/*`: dashboard analitik (`main`, `hris`, `sales`) berada di kelompok `features/dashboard/<nama>`, dengan file halaman `<nama>-dashboard-page.tsx` dan mock `dashboard-<nama>.mock.ts` bila punya data sendiri (saat ini hanya `dashboard-main.mock.ts`; dashboard lain menurunkan angka dari mock modulnya). Halaman aplikasi lain (`employee`, `attendance`, `customer`, dan seterusnya) berada di `/<nama>`, memakai folder fitur tingkat atas tanpa awalan `dashboard/`.
 - Nama fitur tidak diberi awalan kelompok visual; gunakan nama pendek yang sama dengan segmen route, dan pakai nama itu juga untuk file halaman, mock (`<fitur>.mock.ts`), dan CSS fitur.
 
 ### Subfitur dan kode bersama
 
-- Setiap varian halaman memiliki lima folder standar sendiri (misalnya setiap varian login, dashboard, dan ai-chat).
-- Kode yang dipakai beberapa varian dalam satu kelompok disalin ke folder standar masing-masing halaman anak dan diimpor secara relatif; induk kelompok tidak menampung kode bersama. Contoh: `ai-chat/{float,page,panel}/utils/stream-text.ts` dan helper `kpi-strip`/`format` di setiap `dashboard/<nama>`. Perubahan pada satu salinan perlu diterapkan ke salinan lain bila perilakunya harus sama.
+- Setiap varian halaman memiliki lima folder standar sendiri (misalnya setiap dashboard dan setiap halaman `overview-company`).
+- Kode yang dipakai beberapa varian dalam satu kelompok disalin ke folder standar masing-masing halaman anak dan diimpor secara relatif; induk kelompok tidak menampung kode bersama. Contoh: `utils/format.ts` di setiap `dashboard/<nama>`, `pagination-footer.tsx` di `dashboard/{hris,sales}`, dan `rich-text.tsx` di setiap `overview-company/<nama>`. Perubahan pada satu salinan perlu diterapkan ke salinan lain bila perilakunya harus sama.
 - Kode yang dipakai lintas kelompok fitur dipindahkan ke `src/components/`, `src/hooks/`, `src/types/`, atau `src/utils/`; jangan mengimpor modul internal kelompok lain hanya untuk berbagi helper.
 - Varian shell/layout baru dibuat di file baru di `src/components/layout/`, bukan dengan menambah percabangan pada komponen shell yang sudah ada.
 
@@ -118,24 +133,24 @@ Satu route dipetakan ke satu fitur atau subfitur. Nama folder fitur mengikuti se
 
 | Jenis                  | Pola                                          | Contoh                                                |
 | ---------------------- | --------------------------------------------- | ----------------------------------------------------- |
-| File/folder            | `kebab-case` (kecuali `[id]`, `(group)`)      | `kanban-table.tsx`                                    |
-| Komponen halaman fitur | `<nama>-page.tsx` → `export function XPage`   | `finance-dashboard-page.tsx` → `FinanceDashboardPage` |
-| Komponen React         | PascalCase, named export                      | `export function KanbanTable`                         |
-| Hook                   | `use-<nama>.ts` → `useNama`                   | `use-checkout.ts` → `useCheckout`                     |
-| Schema Zod             | `<nama>.schema.ts`, konstanta suffix `Schema` | `checkout.schema.ts` → `customerSchema`               |
-| Tipe                   | `types/<nama>.ts`, PascalCase                 | `types/task.ts` → `BoardState`                        |
-| Utilitas               | `utils/<nama>.ts`                             | `utils/task-board.ts`                                 |
-| CSS khusus fitur       | `components/<nama>.css` atau `*.module.css`   | `auth-2/components/login-page.module.css`             |
-| Mock                   | `src/mocks/<fitur>[-<varian>].mock.ts`        | `dashboard-sales.mock.ts`                             |
+| File/folder            | `kebab-case` (kecuali `[id]`, `(group)`)      | `employee-columns.tsx`                                |
+| Komponen halaman fitur | `<nama>-page.tsx` → `export function XPage`   | `sales-dashboard-page.tsx` → `SalesDashboardPage`     |
+| Komponen React         | PascalCase, named export                      | `export function EmployeeCard`                        |
+| Hook                   | `use-<nama>.ts` → `useNama`                   | `use-employees.ts` → `useEmployees`                   |
+| Schema Zod             | `<nama>.schema.ts`, konstanta suffix `Schema` | `employee.schema.ts` → `employeeSchema`               |
+| Tipe                   | `types/<nama>.ts`, PascalCase                 | `types/employee.ts` → `Employee`                      |
+| Utilitas               | `utils/<nama>.ts`                             | `utils/employee-format.ts`                            |
+| CSS khusus fitur       | `components/<nama>.css` atau `*.module.css`   | `login/components/login-page.css`                     |
+| Mock                   | `src/mocks/<fitur>[-<varian>].mock.ts`        | `dashboard-main.mock.ts`, `sales-invoice.mock.ts`     |
 
 - Gunakan `.ts`/`.tsx` untuk file baru, TypeScript strict, tanpa `any` dan non-null assertion tanpa alasan. Variabel yang sengaja tidak dipakai diberi prefix `_`.
 - Hanya `page.tsx`, `layout.tsx`, `loading.tsx`, dan file khusus Next.js lain yang memakai `export default`.
-- Komponen di `src/components/` menerima data aplikasi (misalnya user aktif) lewat props dari `src/app/**/layout.tsx` atau fitur, bukan mengimpor `@/mocks/*`. Contoh: `(backoffice)/layout.tsx` memasok `user` ke header.
+- Komponen di `src/components/` menerima data aplikasi (misalnya user aktif) lewat props dari `src/app/**/layout.tsx` atau fitur, bukan mengimpor `@/mocks/*`. Contoh: `(backoffice)/layout.tsx` memasok `user` ke sidebar/header dan `NotificationCenter` lewat prop `notifications`.
 - Props yang hanya dipakai satu komponen boleh tetap didefinisikan di file komponen tersebut.
 
 ## Impor dan batas dependensi
 
-- Di dalam satu fitur/subfitur, gunakan impor relatif (`./kanban-table`, `../utils/task-board`, `../types/task`).
+- Di dalam satu fitur/subfitur, gunakan impor relatif (`./employee-columns`, `../utils/employee-format`, `../types/employee`).
 - Ke luar fitur, gunakan alias `@/` (`@/components/...`, `@/mocks/...`, `@/lib/utils`). Jangan mengimpor modul internal halaman lain.
 - Impor modul secara langsung; jangan membuat barrel `index.ts` hanya untuk meringkas atau mempertahankan lokasi lama.
 - Dependensi tipe memakai `import type`; jaga agar dependensi runtime tidak melingkar.
@@ -156,40 +171,29 @@ components/*    → components/ui, lib/, hooks/   (tidak ke features/ atau mocks
 
 ```tsx
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ProductDetailPage } from "@/features/product/components/product-detail-page";
-import { products } from "@/mocks/product.mock";
+import { EmployeeRecordPage } from "@/features/employee/components/employee-record-page";
 
 export const metadata: Metadata = {
-  title: "Product | Dashboard",
-  description: "View the details of a product.",
+  title: "Employee · View | Workspace",
+  description: "View employee details.",
 };
 
-export default async function Page({ params }: PageProps<"/product/[id]">) {
+export default async function Page({ params }: PageProps<"/employee/[id]">) {
   const { id } = await params; // params/searchParams adalah Promise
-  const product = products.find((item) => item.id === id);
-  if (!product) notFound();
-  return <ProductDetailPage key={id} product={product} />;
+  return <EmployeeRecordPage key={id} mode="view" id={id} />;
 }
 ```
 
-**Halaman yang membaca waktu saat ini** (Cache Components) — panggil `await io()` sebelum `new Date()`; boundary Suspense disediakan `(backoffice)/loading.tsx`:
+**Halaman yang membaca waktu saat ini** (Cache Components) — panggil `await io()` sebelum `new Date()`; boundary Suspense disediakan `(backoffice)/loading.tsx`. Belum ada halaman yang memerlukannya: dashboard memakai tanggal acuan dari mock, dan Client Component memakai `useToday()` (`hooks/use-today.ts`).
 
 ```tsx
 import { io } from "next/cache";
-import { SalesDashboardPage } from "@/features/dashboard/sales/components/sales-dashboard-page";
-import { workspaceHour, workspaceToday } from "@/features/dashboard/sales/utils/today";
+import { ReportPage } from "@/features/report/components/report-page"; // contoh
 
 export default async function Page() {
   await io(); // cacheComponents: tanggal dihitung per request
   const now = new Date();
-  return (
-    <SalesDashboardPage
-      today={workspaceToday(now)}
-      hour={workspaceHour(now)}
-      now={now.getTime()}
-    />
-  );
+  return <ReportPage now={now.getTime()} />;
 }
 ```
 
@@ -198,32 +202,32 @@ export default async function Page() {
 ```tsx
 import { AppBody } from "@/components/app-body";
 import { PageHeading } from "@/components/page-heading";
-import { invoice } from "@/mocks/invoice.mock";
-import { InvoiceActions } from "./invoice-actions";
-import { InvoiceDetails } from "./invoice-details";
+import { ActionQueue } from "./action-queue";
+import { DashboardHero } from "./dashboard-hero";
 
-export function InvoicePage() {
+export function MainDashboardPage() {
   return (
     <AppBody>
-      <PageHeading title="Invoice" currentPage="Invoice">
-        <InvoiceActions id={invoice.id} /* … */ />
-      </PageHeading>
-      <InvoiceDetails /* … */ />
+      <PageHeading title="Overview" currentPage="Main" />
+      <DashboardHero /* … */ />
+      <ActionQueue /* … */ />
     </AppBody>
   );
 }
 ```
 
-- Setiap `page.tsx` yang dapat dikunjungi mengekspor `metadata: Metadata` (`import type { Metadata } from "next"`) dengan `title` berformat `<Nama> | <Bagian>` (`Dashboard` atau `Workspace`) serta satu kalimat `description`. Halaman yang hanya `redirect` atau re-export tidak memerlukannya.
+- Setiap `page.tsx` yang dapat dikunjungi mengekspor `metadata: Metadata` (`import type { Metadata } from "next"`) dengan `title` berformat `<Nama> | <Bagian>` serta satu kalimat `description`. `<Bagian>` yang dipakai: `Dashboard`, `Workspace` (halaman Human Resource, Operational, dan akun), `Human Capital`, dan `Overview Company`. Sub-halaman record memakai `<Nama> · <Aksi>` (`Employee · Edit | Workspace`). Halaman yang hanya `redirect` atau re-export tidak memerlukannya.
 - Tambahkan `"use client"` hanya pada komponen yang memerlukan state, efek, event handler, atau API browser; jaga komponen halaman tetap Server Component bila tidak perlu.
 - Client Component yang memakai `usePathname()`/`useSearchParams()` atau membaca waktu saat render harus berada di dalam `<Suspense>`.
 - Jangan meneruskan callback dari Server Component ke Client Component; kirim data serializable dan definisikan kolom/handler di komponen client fitur.
-- Gunakan token tema dari `globals.css` (`bg-primary`, `text-primary-text`, `text-muted-foreground`, radius `rounded-*`) dan ukuran `rem`; jangan mengunci warna/font tersendiri. Gunakan Data Grid dan CRUD global sesuai [Panduan Data Grid](./data-grid.md).
+- Tampilan mengikuti [Design system](./design.md): token tema dari `globals.css` (`bg-primary`, `text-primary-text`, `text-muted-foreground`, radius `rounded-*`), tipografi, jarak, komponen bersama, dan state; jangan mengunci warna/font tersendiri. Gunakan Data Grid dan CRUD global sesuai [Panduan Data Grid](./data-grid.md) dan [Pola halaman CRUD](./crud-pattern.md).
 - Halaman baru di shell dashboard didaftarkan di `src/components/layout/app-navigation.tsx`; pencarian menu (`menu-search-tree.ts`) mengikuti otomatis.
 
 ## Data: mock sekarang, API kelak
 
 - Semua halaman saat ini memakai data dari `src/mocks/`. Jangan menulis array dummy di komponen atau `page.tsx`; buat/perluas `*.mock.ts` yang bertipe (`satisfies` atau tipe dari `features/*/types`).
+- Data yang bisa diubah pengguna disimpan hook fitur di localStorage lewat `useSyncExternalStore`, dengan key `lahans-<resource>-v<n>` (mis. `lahans-employees-v4`). Naikkan `<n>` saat bentuk data awal berubah. Hook tetap mendengarkan event `storage`, karena floating window berbagi data lewat event itu.
+- Gambar statis fitur disimpan di `public/assets/<fitur>/` dan dirujuk dengan URL (`/assets/<fitur>/…`).
 - Saat API tersedia, alur wajibnya: `page.tsx → features/<x>/components → features/<x>/hooks/use-<x>.ts → lib/api/endpoints/<x>.ts → lib/api/client.ts → /api/v1/<x>`. Komponen presentasional tetap dipakai; hanya sumber data yang berpindah ke hook.
 - Transform form → payload berada di `features/*/utils/`; field UI-only (misalnya konfirmasi password) tidak dikirim ke API.
 
@@ -240,8 +244,8 @@ export function InvoicePage() {
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Monorepo; app di `apps/frontend/src/`, perintah `pnpm --filter frontend …`          | Satu app; kode di `src/` pada root repo, perintah `pnpm <script>`           | Pakai path `src/` dan perintah tanpa `--filter`                        |
 | Section `(playground)` dan `(documentation)` (`/chart/*`, `/crud/*`, `/filter/*`, `/table/*`) | Tidak ada; fitur dan mock yang hanya dipakai section itu tidak disalin      | Jangan membuat ulang tanpa permintaan pengguna                         |
-| Preferences (`preferences.tsx`, `preferences-config.ts`, `preferences-provider.tsx`, varian layout multi/header) | Tidak ada; shell memakai gaya sidebar default, variabel `--app-*` di `globals.css` memakai nilai default | Fitur preferences akan dibuat khusus; jangan menyalin dari repo acuan  |
-| Font lokal di `app/fonts/`                                                           | `next/font/google` (Inter, Geist, Geist Mono)                               | Ikuti project ini                                                      |
+| Preferences (`preferences.tsx`, `preferences-config.ts`, `preferences-provider.tsx`, varian layout multi/header) | Tidak ada. Gantinya: app switcher (warna per aplikasi), mode layout sidebar/header, mode floating window, dan tema gelap, semuanya preferensi client-only di localStorage | Jangan menyalin dari repo acuan; lihat CLAUDE.md dan [Design system](./design.md#shell-aplikasi) |
+| Font lokal di `app/fonts/`                                                           | `next/font/google` (Plus Jakarta Sans, Geist, Geist Mono)                   | Ikuti project ini                                                      |
 | `components/reui/` + `components/filter/{advanced,group}/`                           | Tidak ada                                                                   | Filter chip/builder belum tersedia; diskusikan sebelum memasang        |
 | `cacheComponents` tidak aktif                                                       | `cacheComponents`, `partialPrefetching`, `reactCompiler` aktif              | Ikuti aturan `io()`/`<Suspense>` di [Struktur folder](./structure-folder.md#cache-components-wajib-di-project-ini) |
 

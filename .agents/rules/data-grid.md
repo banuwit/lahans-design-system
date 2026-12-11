@@ -1,13 +1,14 @@
 # Panduan Data Grid
 
-Panduan ini berlaku saat memakai atau mengubah komponen global di [data-grid](../../src/components/data-grid/) dan kontrol filternya di [filter](../../src/components/filter/) (detail opsi filter ada di [Panduan komponen Filter](./filter.md)). Ikuti juga [Struktur folder](./structure-folder.md). Jangan menyalin implementasi grid ke setiap fitur.
+Panduan ini berlaku saat memakai atau mengubah komponen global di [data-grid](../../src/components/data-grid/) dan kontrol filternya di [filter](../../src/components/filter/) (detail opsi filter ada di [Panduan komponen Filter](./filter.md)). Ikuti juga [Struktur folder](./structure-folder.md) dan, untuk keputusan visual tabel (warna header, kepadatan, isi sel, toolbar, pagination), [Design system](./design.md#tabel-dan-daftar). Jangan menyalin implementasi grid ke setiap fitur.
 
 Contoh pemakaian di project ini:
 
-- [leads-list.tsx](../../src/features/leads/components/leads-list.tsx) — `DataGridClient` dengan `toolbar`, `pagination="simple"`, kolom aksi terpin di kanan, dan teks empty state kustom.
-- Tabel di `features/dashboard/*` (mis. [crm-opportunities.tsx](../../src/features/dashboard/crm/components/crm-opportunities.tsx), [recent-customers.tsx](../../src/features/dashboard/main/components/recent-customers.tsx)) — `DataGridClient` ringkas di dalam kartu.
+- [crud-list.tsx](../../src/components/crud/crud-list.tsx) — daftar semua resource `CrudResource` (Employee, Customer, Item, dan master datanya): `DataGridClient` dengan kolom No, header dropdown, pinning, `fillHeight`, dan `renderBody` untuk tampilan galeri.
+- [sales-invoice-list.tsx](../../src/features/sales/invoice/components/sales-invoice-list.tsx) dan [sales-return-list.tsx](../../src/features/sales/return/components/sales-return-list.tsx) — `DataGridClient` langsung: `toolbar` (`searches` + `facets`), `filterSlot` berisi `DateRangeFilter`, `columnState` terkendali, `pagination="advance"`.
+- [payroll-page.tsx](../../src/features/payroll/components/payroll-page.tsx), [attendance-page.tsx](../../src/features/attendance/components/attendance-page.tsx), [leave-page.tsx](../../src/features/leave/components/leave-page.tsx), [announcement-page.tsx](../../src/features/announcement/components/announcement-page.tsx) — grid di dalam card dengan toolbar milik fitur.
 
-Fitur lanjutan (DnD baris/kolom, inline editing, edit per sel, grouping, virtual scroll, mode server) tersedia di komponen, tetapi **belum ada contoh fitur** di project ini. Contoh lengkapnya ada di halaman `/table/*` repo acuan `nextjs-monorepo-starter`, yang sengaja tidak disalin.
+Fitur lanjutan (DnD baris/kolom, inline editing, edit per sel, grouping, detail baris, virtual scroll, mode server) tersedia di komponen, tetapi **belum ada contoh fitur** di project ini. Contoh lengkapnya ada di halaman `/table/*` repo acuan `nextjs-monorepo-starter`, yang sengaja tidak disalin.
 
 ## Pilih mode yang tepat
 
@@ -62,28 +63,56 @@ export function ItemsGrid({ items }: { items: Item[] }) {
 }
 ```
 
-Konfigurasi yang dipakai daftar di project ini (dari `leads-list.tsx`):
+Konfigurasi yang dipakai daftar di project ini (diringkas dari `sales-invoice-list.tsx`):
 
 ```tsx
 <DataGridClient
-  key={pipeline.id} // remount agar filter tahap lama ter-reset saat pipeline berganti
+  fillHeight // grid mengisi tinggi card, pagination menempel ke dasar
   columns={columns}
-  data={leads}
-  getRowId={(lead) => lead.id}
-  toolbar={toolbar}
-  pagination="simple"
-  defaultPageSize={20}
-  defaultColumnPinning={{ start: [], end: ["actions"] }}
-  emptyTitle="Belum ada lead"
-  emptyDescription="Tambahkan lead pertama di pipeline ini."
-  emptyFilteredTitle="Lead tidak ditemukan"
-  emptyFilteredDescription="Coba ubah filter tahap atau sumber."
+  data={rows}
+  getRowId={(row) => row.id}
+  defaultSorting={[{ id: "totalAmount", desc: true }]}
+  toolbar={{
+    searches: [{ key: "number", placeholder: "Search invoice number..." }],
+    facets: [
+      { key: "status", title: "Status", options: statusOptions, variant: "single" },
+      { key: "branch", title: "Branch", options: branchOptions },
+    ],
+  }}
+  filterSlot={
+    <DateRangeFilter
+      value={dateRange}
+      onValueChange={setDateRange}
+      placeholder="Trans date"
+      presets={dateRangePresets(new Date())}
+    />
+  }
+  pagination="advance"
+  defaultPageSize={10}
+  pageSizeOptions={[10, 25, 50, 100]}
+  showVisibilityToggle={false}
+  emptyTitle="No sales invoice yet"
+  emptyFilteredTitle="No sales invoice found"
 />
 ```
 
+Daftar halaman memakai `pagination="advance"` dengan 10 baris dan pilihan 10/25/50/100; teks empty state berbahasa Inggris dan membedakan "belum ada data" dari "tidak ada hasil" (lihat [Design system](./design.md#state-dan-feedback)).
+
 Mode client mendukung `pagination="advance" | "simple" | "none"` (bawaan `advance`), `defaultSorting`, `defaultColumnOrder`, `loading`, teks empty state, dan `actions`. `loading={true}` menampilkan skeleton serta menyembunyikan pagination selama pemuatan. `toolbar` opsional; visibility toggle tetap tersedia tanpa toolbar selama `showVisibilityToggle` tidak `false`. `facets` memakai pilihan multi/single dengan tombol Apply. Pada mode client, grid mengaitkan facet dan filter toolbar lain ke filter `multiValue` untuk kolom yang id-nya cocok. Search client bersifat **per kolom**, bukan global lintas kolom.
 
-`toolbar.more` menampung `dropdowns`/`comboboxes` tambahan: sampai tiga filter tampil di samping search, lebih dari itu disembunyikan di baris sendiri di balik tombol ikon filter (badge jumlah filter aktif, terbuka otomatis bila ada yang aktif). `filterSlot` menaruh kontrol filter lain (mis. `DateRangeFilter`) setelah filter toolbar; `scrollHeight` mengatur tinggi area scroll `stickyHeader`; `rowGrouping.renderFooter` menambah baris penutup per grup (mis. tombol tambah baris).
+`toolbar.more` menampung `dropdowns`/`comboboxes` tambahan di baris sendiri di bawah toolbar, dibuka/ditutup tombol ikon filter di kiri pencarian (badge jumlah filter aktif, terbuka otomatis bila ada yang aktif). `moreFilterSlot` menaruh kontrol filter milik fitur di baris yang sama, dengan `moreFilterSlotActive` sebagai jumlah filter aktifnya. `filterSlot` menaruh kontrol filter lain (mis. `DateRangeFilter`) setelah filter toolbar; `scrollHeight` mengatur tinggi area scroll `stickyHeader`; `rowGrouping.renderFooter` menambah baris penutup per grup (mis. tombol tambah baris).
+
+Prop tampilan:
+
+| Prop           | Bawaan  | Keterangan                                                                                   |
+| -------------- | ------- | -------------------------------------------------------------------------------------------- |
+| `compact`      | `true`  | Jarak baris rapat (`p-2`). `false` menambah `py-3.5`                                         |
+| `striped`      | `false` | Baris selang-seling berlatar `bg-muted/30`                                                   |
+| `columnLines`  | `false` | Garis pemisah antar-kolom                                                                    |
+| `bordered`     | `true`  | Bingkai tabel ber-radius. Matikan bila grid menempel di dalam card yang sudah berbingkai     |
+| `stickyHeader` | —       | Header tetap terlihat di viewport scroll (bawaan `true` untuk virtual scroll)                |
+| `fillHeight`   | `false` | Grid meregang mengisi tinggi induk (flex column) dan pagination menempel ke dasar            |
+| `renderBody`   | —       | Mengganti tabel dengan layout lain (mis. galeri card) untuk baris halaman saat ini; toolbar, filter, search, dan pagination tetap dipakai |
 
 `toolbar` juga menerima `dropdowns` (`SelectFilter`) dan `comboboxes` (`ComboboxFilter`, opsi `multiple` dan `trigger: "popup"`); keduanya memakai bentuk nilai yang sama dengan facet. Opsi tiap komponen filter dijelaskan di [Panduan komponen Filter](./filter.md).
 
@@ -191,7 +220,7 @@ Komponen server ini tetap Client Component: bila `columns` berisi fungsi render,
 
 ## Pin, tampilan, dan aksi
 
-Pin statis tanpa kontrol unpin (dipakai `leads-list.tsx` dan tabel dashboard untuk kolom aksi):
+Pin statis tanpa kontrol unpin (mis. kolom aksi di kanan):
 
 ```tsx
 <DataGridClient
@@ -210,4 +239,4 @@ Gunakan `enableColumnPinning` hanya bila pengguna boleh mengubah pin dari menu [
 - Search global bawaan lintas beberapa kolom belum tersedia di mode client; fitur dapat menyediakan filter sendiri, atau gunakan mode server dengan key `search` untuk pencarian global melalui API.
 - Data Grid tidak menyediakan row selection, checkbox, atau bulk actions. `actions` adalah tombol aksi biasa di toolbar, bukan aksi berbasis baris terpilih.
 - Grid mengikuti token tema dan pembungkus halaman [AppBody](../../src/components/app-body.tsx); jangan mengunci warna/font tersendiri. Periksa light/dark serta scroll horizontal dan pinned column pada lebar kecil.
-- Setelah perubahan, jalankan `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build`, dan pemeriksaan manual di dev server (mis. `/leads` dan tabel di `/dashboard/*`). Test runner belum dikonfigurasi.
+- Setelah perubahan, jalankan `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build`, dan pemeriksaan manual di dev server (mis. `/employee`, `/customer`, `/sales`, `/payroll`). Test runner belum dikonfigurasi.
