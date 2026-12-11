@@ -39,7 +39,6 @@ export function createAttendanceColumns({
       id: "name",
       accessorFn: (row) => `${row.employee.name} ${row.employee.employeeId}`,
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Employee" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <div className="flex min-w-56 items-center gap-3">
           <PersonAvatar
@@ -60,7 +59,6 @@ export function createAttendanceColumns({
     {
       accessorKey: "status",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <StatusBadge tone={statusTones[row.original.status]}>
           {statusLabels[row.original.status]}
@@ -71,7 +69,6 @@ export function createAttendanceColumns({
       id: "branch",
       accessorFn: (row) => row.employee.branch,
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Branch" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <span className="whitespace-nowrap">
           {row.original.employee.branch}
@@ -82,7 +79,6 @@ export function createAttendanceColumns({
       id: "checkIn",
       accessorFn: (row) => row.checkIn?.time ?? "",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Check-in" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <span
           className={
@@ -98,7 +94,6 @@ export function createAttendanceColumns({
     {
       accessorKey: "checkOut",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Check-out" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <span
           className={
@@ -115,7 +110,6 @@ export function createAttendanceColumns({
       id: "location",
       accessorFn: (row) => row.checkIn?.address ?? "",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Location" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <p className="max-w-56 min-w-40 truncate text-muted-foreground">
           {row.original.checkIn?.address ?? "–"}

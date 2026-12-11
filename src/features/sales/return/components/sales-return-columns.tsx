@@ -89,7 +89,6 @@ export function createSalesReturnColumns({
     {
       accessorKey: "number",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Number" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-44">
@@ -108,7 +107,6 @@ export function createSalesReturnColumns({
     {
       accessorKey: "branch",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Branch" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <div className="min-w-36">
           <p>{row.original.branch}</p>
@@ -120,7 +118,6 @@ export function createSalesReturnColumns({
       id: "customer",
       accessorFn: (row) => row.customer.name,
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Customer" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <div className="min-w-56">
           <p className="truncate">{row.original.customer.name}</p>
@@ -133,7 +130,6 @@ export function createSalesReturnColumns({
     {
       accessorKey: "status",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <StatusBadge tone={statusTones[row.original.status]}>
           {statusLabels[row.original.status]}
@@ -143,7 +139,6 @@ export function createSalesReturnColumns({
     {
       accessorKey: "approval",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Approval" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <StatusBadge tone={approvalTones[row.original.approval]}>
           {approvalLabels[row.original.approval]}
@@ -153,7 +148,6 @@ export function createSalesReturnColumns({
     {
       accessorKey: "returnAmount",
       header: ({ column }) => <DataGridHeaderDropdown column={column} title="Return Amount" />,
-      enableSorting: false,
       cell: ({ row }) => (
         <span className="whitespace-nowrap tabular-nums">
           {formatReturnAmount(row.original.returnAmount)}

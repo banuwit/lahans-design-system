@@ -110,7 +110,6 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
     id: "employee",
     accessorFn: (row) => row.employee.name,
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Employee" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <div className="flex min-w-52 items-center gap-3">
         <PersonAvatar name={row.original.employee.name} size="lg" />
@@ -126,7 +125,6 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   {
     accessorKey: "type",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Type" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <span className="flex items-center gap-2 whitespace-nowrap">
         <span
@@ -144,7 +142,6 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
     id: "period",
     accessorFn: (row) => row.startDate,
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Period" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <div className="min-w-40">
         <p className="whitespace-nowrap tabular-nums">
@@ -159,7 +156,6 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   {
     accessorKey: "reason",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Reason" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <p
         className="max-w-64 min-w-44 truncate text-muted-foreground"
@@ -172,7 +168,6 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   {
     accessorKey: "status",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Status" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <StatusBadge tone={statusTones[row.original.status]}>
         {statusLabels[row.original.status]}
@@ -182,7 +177,6 @@ export const leaveColumns: ColumnDef<DataGridFeatures, LeaveRow>[] = [
   {
     accessorKey: "createdAt",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Submitted" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-muted-foreground tabular-nums">
         {formatDate(row.original.createdAt.slice(0, 10))}

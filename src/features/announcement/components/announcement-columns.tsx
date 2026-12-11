@@ -88,7 +88,6 @@ export const announcementColumns: ColumnDef<
   {
     accessorKey: "title",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Title" />,
-    enableSorting: false,
     enableHiding: false,
     cell: ({ row }) => (
       <div className="flex max-w-[28rem] min-w-64 items-center gap-2 font-medium">
@@ -110,7 +109,6 @@ export const announcementColumns: ColumnDef<
   {
     accessorKey: "publishDate",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Published" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <span className="whitespace-nowrap tabular-nums">
         {formatDate(row.original.publishDate)}
@@ -120,7 +118,6 @@ export const announcementColumns: ColumnDef<
   {
     accessorKey: "endDate",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Ends" />,
-    enableSorting: false,
     cell: ({ row }) =>
       row.original.endDate ? (
         <span className="whitespace-nowrap tabular-nums">
@@ -136,7 +133,6 @@ export const announcementColumns: ColumnDef<
     id: "recipients",
     accessorFn: (row) => row.recipients.length,
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Recipients" />,
-    enableSorting: false,
     cell: ({ row }) => {
       const { targets, recipients } = row.original;
       return (
@@ -159,7 +155,6 @@ export const announcementColumns: ColumnDef<
     id: "read",
     accessorFn: (row) => row.readRate,
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Read" />,
-    enableSorting: false,
     cell: ({ row }) =>
       row.original.status === "draft" || row.original.status === "scheduled" ? (
         <span className="whitespace-nowrap text-muted-foreground">

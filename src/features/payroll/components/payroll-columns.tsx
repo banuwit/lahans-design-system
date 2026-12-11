@@ -84,7 +84,6 @@ export const payrollColumns: ColumnDef<DataGridFeatures, PayrollRow>[] = [
   {
     accessorKey: "title",
     header: ({ column }) => <DataGridHeaderDropdown column={column} title="Title" />,
-    enableSorting: false,
     cell: ({ row }) => (
       <div className="flex min-w-64 flex-col items-start gap-1">
         <span className="font-medium">{row.original.title}</span>
