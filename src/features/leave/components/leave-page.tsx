@@ -178,7 +178,7 @@ export function LeavePage() {
           onClick={() => open({ mode: "create" })}
         >
           <PlusIcon data-icon="inline-start" />
-          Add New
+          <span className="max-sm:sr-only">Add leave request</span>
         </Button>
       </PageHeading>
 

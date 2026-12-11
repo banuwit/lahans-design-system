@@ -52,6 +52,7 @@ export function CustomerForm({
       {...props}
       schema={customerSchema}
       fields={createFields(typeOptions, categoryOptions)}
+      submitLabel="Save customer"
       fieldsClassName="grid gap-6 sm:grid-cols-2"
       defaults={{
         code: "",

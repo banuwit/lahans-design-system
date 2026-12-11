@@ -1,6 +1,6 @@
 "use client";
 import { RequiredMark } from "@/components/form/required-mark";
-import { useId, useState } from "react";
+import { useId, useState, Fragment } from "react";
 import type { z } from "zod";
 import { FormDatePicker } from "@/components/form/form-date-picker";
 import { FormSelect } from "@/components/form/form-select";
@@ -54,6 +54,8 @@ export type CrudField<T> = {
   required?: boolean;
   /** Span the full width of a multi-column form. */
   wide?: boolean;
+  /** Starts a new group of fields: a heading shown above this field. */
+  section?: string;
   /** Shown but not editable, e.g. a value the system works out. */
   readOnly?: boolean;
   /** Optional text must be a hex color such as `#047857` when filled in. */
@@ -85,12 +87,15 @@ export function CrudForm<T extends CrudRecord>({
   layout = "default",
   heading,
   fieldsClassName,
+  submitLabel = "Save",
 }: CrudFormProps<T> & {
   defaults: Omit<T, keyof CrudRecord>;
   fields: CrudField<T>[];
   schema: z.ZodType<T>;
   /** Layout for the field list, e.g. a two-column grid on full pages. */
   fieldsClassName?: string;
+  /** Text of the submit button, e.g. "Save employee". */
+  submitLabel?: string;
 }) {
   const formId = useId();
   const [original] = useState(record);
@@ -115,7 +120,7 @@ export function CrudForm<T extends CrudRecord>({
       </Button>
       <Button type="submit" disabled={pending}>
         {pending && <Spinner data-icon="inline-start" />}
-        Save
+        {submitLabel}
       </Button>
     </>
   );
@@ -128,7 +133,7 @@ export function CrudForm<T extends CrudRecord>({
           ? "h-full min-h-0"
           : layout === "sheet" || layout === "dialog"
             ? "min-h-0 flex-1"
-            : "gap-6",
+            : "gap-6 max-sm:pb-16",
       )}
       onChange={onDirty}
       onSubmit={async (event) => {
@@ -233,8 +238,13 @@ export function CrudForm<T extends CrudRecord>({
             required: field.required,
           };
           return (
+            <Fragment key={field.name}>
+              {field.section && (
+                <h3 className="font-heading text-sm font-semibold not-first:border-t not-first:pt-6 sm:col-span-full">
+                  {field.section}
+                </h3>
+              )}
             <Field
-              key={field.name}
               data-invalid={!!errors[field.name]}
               orientation={
                 layout === "panel" && field.type === "boolean"
@@ -358,6 +368,7 @@ export function CrudForm<T extends CrudRecord>({
                 <FieldError id={`${id}-error`}>{errors[field.name]}</FieldError>
               )}
             </Field>
+            </Fragment>
           );
         })}
       </FieldGroup>
@@ -366,6 +377,9 @@ export function CrudForm<T extends CrudRecord>({
           data-slot="crud-form-actions"
           className={cn(
             "flex shrink-0 flex-wrap justify-end gap-2",
+            // Ponsel: bilah aksi menempel di bawah layar (Card ber-overflow-hidden, jadi fixed bukan sticky).
+            layout === "default" &&
+              "max-sm:fixed max-sm:inset-x-2 max-sm:bottom-[calc(var(--mobile-nav-height,env(safe-area-inset-bottom,0px))+0.5rem)] max-sm:z-10 max-sm:rounded-xl max-sm:border max-sm:bg-card max-sm:p-2 max-sm:shadow-lg max-sm:[&>button]:flex-1",
             (layout === "sheet" || layout === "dialog") &&
               "border-t bg-muted/30 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6",
             layout === "panel" &&

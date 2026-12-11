@@ -18,6 +18,7 @@ export function BrandForm(props: CrudFormProps<Brand>) {
       {...props}
       schema={brandSchema}
       fields={fields}
+      submitLabel="Save brand"
       defaults={{ code: "", name: "", description: "", status: "active" }}
     />
   );

@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
 import { AppBody } from "@/components/app-body";
 import { PageHeading } from "@/components/page-heading";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { companyProfiles } from "@/mocks/company-profile.mock";
@@ -49,16 +48,7 @@ export function CompanyProfileDetailPage({ slug }: { slug: string }) {
 
   return (
     <AppBody>
-      <PageHeading title="Company Profile" currentPage={profile.name}>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={COMPANY_PROFILE_BASE_PATH} />}
-        >
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
-      </PageHeading>
+      <PageHeading title="Company Profile" currentPage={profile.name} backHref={COMPANY_PROFILE_BASE_PATH} />
 
       <Card className="grid gap-0 py-0 @4xl/main:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="relative aspect-[1972/804] bg-white @4xl/main:aspect-auto @4xl/main:min-h-72">

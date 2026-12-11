@@ -62,7 +62,7 @@ export function AnnouncementPage() {
   const [filters, setFilters] = useState<AnnouncementFilters>(
     emptyAnnouncementFilters,
   );
-  const [view, setView] = useState<AnnouncementView>("table");
+  const [view, setView] = useState<AnnouncementView>("cards");
   const searching = !!filters.query.trim();
   const visible = useMemo(
     () => filterAnnouncements(rows, filters),
@@ -120,7 +120,7 @@ export function AnnouncementPage() {
           render={<Link href={`${ANNOUNCEMENT_BASE_PATH}/new`} />}
         >
           <PlusIcon data-icon="inline-start" />
-          Add New
+          <span className="max-sm:sr-only">Add announcement</span>
         </Button>
       </PageHeading>
 
@@ -155,11 +155,11 @@ export function AnnouncementPage() {
               onValueChange={setFilters}
               end={
                 <TabsList aria-label="Announcement view">
-                  <TabsTrigger value="table" className="px-3">
-                    <TableIcon /> Table
-                  </TabsTrigger>
                   <TabsTrigger value="cards" className="px-3">
                     <LayoutGridIcon /> Card
+                  </TabsTrigger>
+                  <TabsTrigger value="table" className="px-3">
+                    <TableIcon /> Table
                   </TabsTrigger>
                 </TabsList>
               }

@@ -9,11 +9,7 @@ import type {
   ColumnVisibilityState,
 } from "@tanstack/react-table";
 import {
-  CircleCheckIcon,
-  FileTextIcon,
   PlusIcon,
-  UsersRoundIcon,
-  WalletIcon,
 } from "lucide-react";
 
 import { AppBody } from "@/components/app-body";
@@ -86,7 +82,7 @@ export function PayrollPage() {
 
   const [visibility, setVisibility] = useState<ColumnVisibilityState>({});
   const [order, setOrder] = useState<ColumnOrderState>([]);
-  const [pinning, setPinning] = useState<ColumnPinningState>({ start: [], end: [] });
+  const [pinning, setPinning] = useState<ColumnPinningState>({ start: [], end: ["actions"] });
 
   const active = rows.filter((row) => row.active).length;
 
@@ -124,21 +120,17 @@ export function PayrollPage() {
         label="Payroll summary"
         ready={ready}
         items={[
-          { label: "Payroll runs", value: String(rows.length), unit: "runs", icon: FileTextIcon, tone: "emerald" },
+          { label: "Payroll runs", value: String(rows.length), unit: "runs" },
           {
             label: "Employees paid",
             value: String(rows.reduce((total, row) => total + row.employees, 0)),
             unit: "payslips",
-            icon: UsersRoundIcon,
-            tone: "sky",
           },
           {
             label: "Total net pay",
             value: formatRupiahShort(rows.reduce((total, row) => total + row.totalNet, 0)),
-            icon: WalletIcon,
-            tone: "amber",
           },
-          { label: "Activated", value: `${active} / ${rows.length}`, unit: "runs", icon: CircleCheckIcon, tone: "violet" },
+          { label: "Activated", value: `${active} / ${rows.length}`, unit: "runs" },
         ]}
       />
 

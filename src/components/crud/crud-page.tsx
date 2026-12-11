@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { AppBody } from "@/components/app-body";
 import { PageHeading } from "@/components/page-heading";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,8 @@ export function CrudPage({
   title,
   currentPage = title,
   actions,
+  backHref,
+  onBack,
   children,
   sidePanel,
 }: {
@@ -16,6 +18,9 @@ export function CrudPage({
   /** Last breadcrumb item; defaults to the title. */
   currentPage?: string;
   actions?: ReactNode;
+  /** Parent page; see `PageHeading`. */
+  backHref?: string;
+  onBack?: (event: MouseEvent<HTMLElement>) => void;
   children: ReactNode;
   sidePanel?: ReactNode;
 }) {
@@ -48,7 +53,7 @@ export function CrudPage({
       <div
         data-slot="crud-page-body"
         className={cn(
-          "min-w-0 flex-1 [&_[data-slot=page-heading-content]]:flex-wrap",
+          "min-w-0 flex-1",
           sidePanel && "hidden md:block",
         )}
       >
@@ -56,6 +61,8 @@ export function CrudPage({
           <PageHeading
             title={title}
             currentPage={currentPage}
+            backHref={backHref}
+            onBack={onBack}
           >
             {actions}
           </PageHeading>

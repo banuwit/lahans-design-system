@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon, PencilIcon } from "lucide-react";
+import { PencilIcon } from "lucide-react";
 import { CrudPage } from "@/components/crud/crud-page";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -110,12 +110,12 @@ export function ItemRecordPage({
   return (
     <CrudPage
       title={title}
-      actions={
-        <Button variant="outline" onClick={cancel}>
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
-      }
+      backHref={back}
+      onBack={(event) => {
+        if (!dirty) return;
+        event.preventDefault();
+        setDiscard(true);
+      }}
     >
       {error && (
         <Alert variant="destructive">

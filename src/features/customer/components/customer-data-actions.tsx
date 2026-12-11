@@ -22,7 +22,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { downloadCsv } from "@/lib/csv";
@@ -89,7 +88,6 @@ export function CustomerDataActions({
             <UploadIcon />
             Import
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
           <DropdownMenuItem
             disabled={rows.length === 0}
             onClick={() =>

@@ -197,6 +197,12 @@ export function CrudResource<T extends CrudRecord>({
         error,
       })
     ) : null;
+  // Label spesifik ("Add employee"); di ponsel hanya ikon agar tetap sebaris dengan judul.
+  const addLabel = (
+    <span className={embedded ? undefined : "max-sm:sr-only"}>
+      Add {title.toLowerCase()}
+    </span>
+  );
   const addActions = (
     <>
       {headerActions}
@@ -206,7 +212,7 @@ export function CrudResource<T extends CrudRecord>({
           render={<Link href={`${basePath}/new`} />}
         >
           <PlusIcon data-icon="inline-start" />
-          Add New
+          {addLabel}
         </Button>
       ) : (
         <Button
@@ -222,7 +228,7 @@ export function CrudResource<T extends CrudRecord>({
           }}
         >
           <PlusIcon data-icon="inline-start" />
-          Add New
+          {addLabel}
         </Button>
       )}
     </>
@@ -253,7 +259,7 @@ export function CrudResource<T extends CrudRecord>({
         loading={!ready && !error}
         label={label}
         basePath={basePath}
-        pinActions={pattern === "inline"}
+        pinActions
         actionsMenu={
           rowActions
             ? rowActions === "menu"

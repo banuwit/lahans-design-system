@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon, PencilIcon } from "lucide-react";
+import { PencilIcon } from "lucide-react";
 import { CrudPage } from "@/components/crud/crud-page";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -40,37 +40,26 @@ import { EmployeeForm } from "./employee-form";
 function EmployeeDetail({ record }: { record: Employee }) {
   const extra = [
     { label: "Phone", value: record.phone || "—" },
-    { label: "Join date", value: formatEmployeeDate(record.joinDate) },
     { label: "Created", value: formatEmployeeDate(record.createdAt) },
     { label: "Updated", value: formatEmployeeDate(record.updatedAt) },
   ];
   return (
-    <div className="flex flex-col gap-6">
-      <dl className="grid gap-5 sm:grid-cols-2">
-        {employeeColumns.map((column) => (
-          <div key={column.key}>
-            <dt className="mb-1 text-xs text-muted-foreground">{column.label}</dt>
-            <dd className="break-words text-sm">
-              {column.render ? column.render(record) : String(column.value(record))}
-            </dd>
-          </div>
-        ))}
-        {extra.map((item) => (
-          <div key={item.label}>
-            <dt className="mb-1 text-xs text-muted-foreground">{item.label}</dt>
-            <dd className="text-sm">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <Button
-        className="w-fit"
-        nativeButton={false}
-        render={<Link href={`${EMPLOYEE_BASE_PATH}/${record.id}/edit`} />}
-      >
-        <PencilIcon data-icon="inline-start" />
-        Edit employee
-      </Button>
-    </div>
+    <dl className="grid gap-5 sm:grid-cols-2">
+      {employeeColumns.map((column) => (
+        <div key={column.key}>
+          <dt className="mb-1 text-xs text-muted-foreground">{column.label}</dt>
+          <dd className="break-words text-sm">
+            {column.render ? column.render(record) : String(column.value(record))}
+          </dd>
+        </div>
+      ))}
+      {extra.map((item) => (
+        <div key={item.label}>
+          <dt className="mb-1 text-xs text-muted-foreground">{item.label}</dt>
+          <dd className="text-sm">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -91,7 +80,7 @@ export function EmployeeRecordPage({
       ? "Add employee"
       : mode === "edit"
         ? "Edit employee"
-        : "Employee details";
+        : (record?.name ?? "Employee details");
   const back = mode === "edit" ? `${EMPLOYEE_BASE_PATH}/${id}` : EMPLOYEE_BASE_PATH;
 
   useEffect(() => {
@@ -109,11 +98,23 @@ export function EmployeeRecordPage({
   return (
     <CrudPage
       title={title}
+      backHref={back}
+      onBack={(event) => {
+        if (!dirty) return;
+        event.preventDefault();
+        setDiscard(true);
+      }}
       actions={
-        <Button variant="outline" onClick={cancel}>
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
+        mode === "view" &&
+        record && (
+          <Button
+            nativeButton={false}
+            render={<Link href={`${EMPLOYEE_BASE_PATH}/${record.id}/edit`} />}
+          >
+            <PencilIcon data-icon="inline-start" />
+            Edit employee
+          </Button>
+        )
       }
     >
       {error && (
@@ -143,14 +144,12 @@ export function EmployeeRecordPage({
       ) : (
         <Card className="w-full max-w-3xl">
           <CardHeader>
-            <CardTitle>
-              {mode === "view" ? record?.name : "Employee information"}
-            </CardTitle>
-            <CardDescription>
-              {mode === "view"
-                ? `${record?.employeeId} · ${record?.position}`
-                : "Fill in the employee details. Fields marked * are required."}
-            </CardDescription>
+            <CardTitle>Employee information</CardTitle>
+            {mode !== "view" && (
+              <CardDescription>
+                Fill in the employee details. Fields marked * are required.
+              </CardDescription>
+            )}
           </CardHeader>
           <CardContent>
             {mode === "view" && record ? (

@@ -79,7 +79,7 @@ export const payrollColumns: ColumnDef<DataGridFeatures, PayrollRow>[] = [
     accessorKey: "id",
     header: ({ column }) => <DataGridHeaderSort column={column} title="Period" />,
     cell: ({ row }) => (
-      <span className="font-mono text-sm font-semibold">{row.original.id}</span>
+      <span className="font-mono text-sm">{row.original.id}</span>
     ),
   },
   {

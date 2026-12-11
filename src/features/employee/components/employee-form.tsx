@@ -17,7 +17,13 @@ import {
 } from "../utils/employee-options";
 
 const fields: CrudField<Employee>[] = [
-  { name: "employeeId", label: "Employee ID", required: true, placeholder: "LMN-0001" },
+  {
+    name: "employeeId",
+    label: "Employee ID",
+    required: true,
+    placeholder: "LMN-0001",
+    section: "Identity",
+  },
   { name: "name", label: "Full name", required: true, placeholder: "Employee name" },
   {
     name: "email",
@@ -32,7 +38,13 @@ const fields: CrudField<Employee>[] = [
     placeholder: "081234567890",
     description: "Optional.",
   },
-  { name: "position", label: "Position", required: true, placeholder: "HR Supervisor" },
+  {
+    name: "position",
+    label: "Position",
+    required: true,
+    placeholder: "HR Supervisor",
+    section: "Placement",
+  },
   {
     name: "branch",
     label: "Branch",
@@ -58,6 +70,7 @@ const fields: CrudField<Employee>[] = [
   },
   {
     name: "employmentType",
+    section: "Employment",
     label: "Employment type",
     type: "select",
     required: true,
@@ -86,6 +99,7 @@ export function EmployeeForm(props: CrudFormProps<Employee>) {
       {...props}
       schema={employeeSchema}
       fields={fields}
+      submitLabel="Save employee"
       fieldsClassName="grid gap-6 sm:grid-cols-2"
       defaults={{
         employeeId: "",

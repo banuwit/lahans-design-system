@@ -18,7 +18,7 @@ import { announcementStatus } from "../utils/announcement-status";
 
 // Pratinjau frontend-only: data disimpan di localStorage browser ini.
 // Saat API tersedia, ganti isi hook ini dengan TanStack Query tanpa mengubah komponen.
-const storageKey = "lahans-announcements-v3";
+const storageKey = "lahans-announcements-v4";
 const changedEvent = "announcements-changed";
 const listSchema = z.array(announcementSchema);
 

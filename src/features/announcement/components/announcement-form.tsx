@@ -631,7 +631,7 @@ export function AnnouncementForm({
         </Button>
         <Button type="submit" disabled={pending}>
           {pending && <Spinner data-icon="inline-start" />}
-          Save
+          Save announcement
         </Button>
       </div>
     </form>

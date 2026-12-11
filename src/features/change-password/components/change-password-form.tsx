@@ -104,7 +104,7 @@ export function ChangePasswordForm() {
         >
           Reset
         </Button>
-        <Button type="submit">Save</Button>
+        <Button type="submit">Update password</Button>
       </div>
       {saved && (
         <Alert role="status">

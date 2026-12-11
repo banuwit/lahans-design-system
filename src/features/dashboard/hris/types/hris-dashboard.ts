@@ -1,20 +1,6 @@
 import type { LeaveRow } from "@/features/leave/types/leave";
 
-export type KpiDelta = {
-  value: string;
-  direction: "up" | "down" | "flat";
-  sentiment: "good" | "bad" | "neutral";
-};
-
-export type Kpi = {
-  label: string;
-  value: string;
-  delta?: KpiDelta;
-  /** Short text after the delta, e.g. "vs 10-day average". */
-  context?: string;
-  /** 0–1; draws a thin meter under the value. */
-  progress?: number;
-};
+export type { Kpi, KpiDelta } from "@/components/kpi-strip";
 
 /** Headcount per attendance status; `total` is everyone expected that day. */
 export type AttendanceTally = {

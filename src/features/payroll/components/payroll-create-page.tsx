@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon, UsersRoundIcon, XIcon } from "lucide-react";
+import { UsersRoundIcon, XIcon } from "lucide-react";
 
 import { CrudPage } from "@/components/crud/crud-page";
 import { FormCombobox } from "@/components/form/form-combobox";
@@ -72,12 +72,7 @@ export function PayrollCreatePage() {
     <CrudPage
       title="New payroll run"
       currentPage="New run"
-      actions={
-        <Button variant="outline" nativeButton={false} render={<Link href={PAYROLL_BASE_PATH} />}>
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
-      }
+      backHref={PAYROLL_BASE_PATH}
     >
       {!ready || !today ? (
         <Skeleton className="h-96" />
@@ -521,9 +516,7 @@ function PayrollForm({
         <Button variant="outline" nativeButton={false} render={<Link href={PAYROLL_BASE_PATH} />}>
           Cancel
         </Button>
-        <Button type="submit">
-          Save
-        </Button>
+        <Button type="submit">Save payroll run</Button>
       </div>
     </form>
   );

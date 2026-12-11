@@ -1,12 +1,9 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
 
 import { AppBody } from "@/components/app-body";
 import { PageHeading } from "@/components/page-heading";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   companyValues,
@@ -54,16 +51,7 @@ export function VisionMissionDetailPage({ slug }: { slug: string }) {
 
   return (
     <AppBody>
-      <PageHeading title={company.name} currentPage={company.name}>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={VISION_MISSION_BASE_PATH} />}
-        >
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
-      </PageHeading>
+      <PageHeading title={company.name} currentPage={company.name} backHref={VISION_MISSION_BASE_PATH} />
 
       <section
         aria-labelledby="values-wordmark"

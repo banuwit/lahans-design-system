@@ -26,7 +26,7 @@ import {
   topCustomers,
 } from "../utils/sales-dashboard-data";
 import { CreditLimitWatch } from "./credit-limit-watch";
-import { KpiStrip } from "./kpi-strip";
+import { KpiStrip } from "@/components/kpi-strip";
 import { PaceToTarget } from "./pace-to-target";
 import { ReceivablesAging } from "./receivables-aging";
 import { ReturnsPanel } from "./returns-panel";

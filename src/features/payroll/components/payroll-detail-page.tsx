@@ -9,8 +9,6 @@ import type {
   ColumnVisibilityState,
 } from "@tanstack/react-table";
 import {
-  ArrowLeftIcon,
-  CalendarDaysIcon,
   CircleCheckIcon,
   ClockIcon,
   DownloadIcon,
@@ -18,8 +16,6 @@ import {
   PowerOffIcon,
   Trash2Icon,
   UserPlusIcon,
-  UsersRoundIcon,
-  WalletIcon,
 } from "lucide-react";
 
 import { CrudPage } from "@/components/crud/crud-page";
@@ -191,13 +187,10 @@ export function PayrollDetailPage({ id }: { id: string }) {
     <CrudPage
       title={batch?.title ?? "Payroll run details"}
       currentPage="Detail"
+      backHref={PAYROLL_BASE_PATH}
       actions={
         <>
           {batch && <PayrollStatusBadge active={batch.active} />}
-          <Button variant="outline" nativeButton={false} render={<Link href={PAYROLL_BASE_PATH} />}>
-            <ArrowLeftIcon data-icon="inline-start" />
-            Back
-          </Button>
           {batch &&
             (batch.active ? (
               <Button variant="outline" onClick={() => ask("deactivate")}>
@@ -237,10 +230,10 @@ export function PayrollDetailPage({ id }: { id: string }) {
             label="Payroll run summary"
             ready
             items={[
-              { label: "Total employees", value: String(batch.employees), unit: "employees", icon: UsersRoundIcon, tone: "emerald" },
-              { label: "Total net pay", value: formatRupiahShort(batch.totalNet), unit: "net", icon: WalletIcon, tone: "amber" },
-              { label: "Work days", value: String(batch.workDays), unit: "days", icon: CalendarDaysIcon, tone: "sky" },
-              { label: "Process date", value: formatDate(batch.processDate), icon: ClockIcon, tone: "violet" },
+              { label: "Total employees", value: String(batch.employees), unit: "employees" },
+              { label: "Total net pay", value: formatRupiahShort(batch.totalNet), unit: "net" },
+              { label: "Work days", value: String(batch.workDays), unit: "days" },
+              { label: "Process date", value: formatDate(batch.processDate) },
             ]}
           />
 

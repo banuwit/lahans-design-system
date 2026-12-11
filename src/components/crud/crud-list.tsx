@@ -332,8 +332,9 @@ export function CrudList<T extends { id: string }>({
   return (
     <section aria-label={`${title} list`} className="min-w-0">
       {/* Dengan `header`: bar di tepi atas card (garis bawah), seperti tab di halaman kursus. */}
+      {/* Hairline = inset shadow, bukan border-b: garis aktif tab menjorok 1px dan dengan border-b memicu scrollbar vertikal. */}
       <Card className={header ? "gap-0 py-0" : undefined}>
-        {header && <div className="overflow-x-auto border-b px-4 pt-2 sm:px-6">{header}</div>}
+        {header && <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)] sm:px-6">{header}</div>}
         <CardContent className={header ? "min-w-0 py-(--card-spacing)" : "min-w-0"}>
           <CrudListActionsContext value={actions}>
             <DataGridClient
@@ -373,7 +374,7 @@ export function CrudList<T extends { id: string }>({
                       >
                         <TabsList aria-label={`${title} view`}>
                           <TabsTrigger value="gallery" className="px-3">
-                            <LayoutGridIcon /> Gallery
+                            <LayoutGridIcon /> Card
                           </TabsTrigger>
                           <TabsTrigger value="table" className="px-3">
                             <TableIcon /> Table

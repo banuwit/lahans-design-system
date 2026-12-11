@@ -11,7 +11,7 @@ import { CredentialsForm } from "./credentials-form";
 export function LoginPage() {
   return (
     <main className="grid min-h-dvh gap-2 bg-background p-2 text-foreground lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-0 lg:p-3">
-      <aside className="dark relative isolate flex min-h-88 flex-col justify-between gap-10 overflow-hidden rounded-2xl bg-[#0a0a0a] p-6 text-white sm:p-10 lg:min-h-0 lg:rounded-3xl lg:p-14">
+      <aside className="dark relative isolate flex flex-col justify-between gap-6 overflow-hidden sm:min-h-88 sm:gap-10 rounded-2xl bg-[#0a0a0a] p-6 text-white sm:p-10 lg:min-h-0 lg:rounded-3xl lg:p-14">
         <AuthWaves />
         {/* Scrim agar teks tetap terbaca di atas pita gelombang. */}
         <div
@@ -21,14 +21,17 @@ export function LoginPage() {
         <AuthBrand />
         <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 delay-300 duration-700 fill-mode-both motion-reduce:animate-none lg:gap-8">
           <div className="flex max-w-lg flex-col gap-3">
-            <p className="font-heading text-3xl font-semibold tracking-tight text-balance lg:text-5xl lg:leading-[1.05]">
+            <p className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-5xl lg:leading-[1.05]">
               {loginHighlight.headline}
             </p>
-            <p className="max-w-md text-sm text-pretty text-white/65 lg:text-base">
+            <p className="max-w-md text-sm text-pretty text-white/65 max-sm:hidden lg:text-base">
               {loginHighlight.lead}
             </p>
           </div>
-          <AuthApps />
+          {/* Ponsel: panel jadi pita ringkas agar form terlihat tanpa scroll. */}
+          <div className="max-sm:hidden">
+            <AuthApps />
+          </div>
         </div>
       </aside>
 

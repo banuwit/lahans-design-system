@@ -18,6 +18,7 @@ export function CustomerCategoryForm(props: CrudFormProps<CustomerCategory>) {
       {...props}
       schema={customerCategorySchema}
       fields={fields}
+      submitLabel="Save customer category"
       defaults={{ code: "", name: "", description: "", status: "active" }}
     />
   );

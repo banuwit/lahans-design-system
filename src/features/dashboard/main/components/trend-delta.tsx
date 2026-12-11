@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import type { Delta } from "../types/dashboard";
 
 const sentimentClass = {
-  good: "text-emerald-700 dark:text-emerald-400",
+  good: "text-success",
   bad: "text-destructive",
   neutral: "text-muted-foreground",
 } as const;

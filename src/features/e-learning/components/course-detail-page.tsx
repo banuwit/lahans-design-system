@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeftIcon,
   CircleCheckIcon,
   InfoIcon,
   ListIcon,
@@ -11,7 +9,6 @@ import {
 import { AppBody } from "@/components/app-body";
 import { PageHeading } from "@/components/page-heading";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -100,16 +97,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
 
   return (
     <AppBody>
-      <PageHeading title="E-Learning" currentPage={course.title}>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={E_LEARNING_BASE_PATH} />}
-        >
-          <ArrowLeftIcon data-icon="inline-start" />
-          Kembali
-        </Button>
-      </PageHeading>
+      <PageHeading title="E-Learning" currentPage={course.title} backHref={E_LEARNING_BASE_PATH} />
 
       <section
         aria-labelledby="course-title"
@@ -266,7 +254,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         </Card>
         <Card className="min-w-0 gap-0 py-0">
           <Tabs defaultValue="about" className="min-w-0 gap-0">
-            <div className="overflow-x-auto border-b px-4 pt-2 sm:px-6">
+            <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)] sm:px-6">
               <TabsList variant="line" className="h-11">
                 <TabsTrigger value="about" className={tabTriggerClassName}>
                   Tentang Kursus

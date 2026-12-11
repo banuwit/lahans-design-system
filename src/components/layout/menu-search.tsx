@@ -4,53 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SearchIcon, XIcon } from "lucide-react";
 
-import {
-  type NavigationItem,
-  useAppNavigation,
-} from "@/components/layout/app-navigation";
-import { filterNavigation } from "@/components/layout/menu-search-tree";
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+import { MenuSearchDialog } from "@/components/layout/menu-search-dialog";
 import { Kbd } from "@/components/ui/kbd";
 import { useSidebar } from "@/components/ui/sidebar";
-
-function MenuTree({
-  items,
-  onSelect,
-}: {
-  items: NavigationItem[];
-  onSelect: (url: string) => void;
-}) {
-  return items.map((item) =>
-    item.items?.length ? (
-      <div key={item.title}>
-        <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-foreground [&_svg]:size-4">
-          {item.icon}
-          <span>{item.title}</span>
-        </div>
-        <div className="ml-3 border-l border-border pl-2">
-          <MenuTree items={item.items} onSelect={onSelect} />
-        </div>
-      </div>
-    ) : (
-      <CommandItem
-        key={item.url}
-        value={item.url}
-        onSelect={() => onSelect(item.url)}
-      >
-        {item.icon}
-        <span>{item.title}</span>
-      </CommandItem>
-    ),
-  );
-}
 
 /**
  * Pencarian menu di sidebar. Sidebar terbuka: input yang memfilter menu di bawahnya
@@ -66,11 +22,8 @@ export function MenuSearch({
   /** URL hasil pertama filter sidebar; dibuka dengan Enter. */
   firstMatchUrl?: string;
 }) {
-  const navigation = useAppNavigation();
   const { state, isMobile } = useSidebar();
   const collapsed = state === "collapsed" && !isMobile;
-  const [search, setSearch] = useState("");
-  const menuGroups = filterNavigation(navigation, search);
 
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -140,29 +93,7 @@ export function MenuSearch({
           )}
         </div>
       )}
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <Command shouldFilter={false}>
-          <CommandInput
-            placeholder="Search pages..."
-            value={search}
-            onValueChange={setSearch}
-          />
-          <CommandList>
-            <CommandEmpty>No menus found.</CommandEmpty>
-            {menuGroups.map((group) => (
-              <CommandGroup key={group.title} heading={group.title}>
-                <MenuTree
-                  items={group.items}
-                  onSelect={(url) => {
-                    setOpen(false);
-                    router.push(url);
-                  }}
-                />
-              </CommandGroup>
-            ))}
-          </CommandList>
-        </Command>
-      </CommandDialog>
+      <MenuSearchDialog open={open} onOpenChange={setOpen} />
     </>
   );
 }

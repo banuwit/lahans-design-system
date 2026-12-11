@@ -13,8 +13,8 @@ import { MONTH_LABELS } from "../utils/payroll-options";
 
 const statusOptions: { value: PayrollStatusFilter; label: string }[] = [
   { value: "all", label: "All" },
-  { value: "inactive", label: "Inactive" },
   { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
 ];
 
 const monthOptions = MONTH_LABELS.map((label, index) => ({

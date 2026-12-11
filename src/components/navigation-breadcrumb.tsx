@@ -66,9 +66,12 @@ export function NavigationBreadcrumb({ currentPage }: { currentPage: string }) {
   return (
     <Breadcrumb>
       <BreadcrumbList className="text-xs">
-        {parents.map((item) => (
+        {parents.map((item, index) => (
           <Fragment key={`${item.title}:${item.url}`}>
-            <BreadcrumbItem className="hidden md:block">
+            {/* Mobile: hanya induk terdekat; judul halaman sudah ada di H1. */}
+            <BreadcrumbItem
+              className={index === parents.length - 1 ? undefined : "hidden md:block"}
+            >
               {item.url.startsWith("/") ? (
                 <BreadcrumbLink href={item.url}>{item.title}</BreadcrumbLink>
               ) : (
@@ -78,7 +81,7 @@ export function NavigationBreadcrumb({ currentPage }: { currentPage: string }) {
             <BreadcrumbSeparator className="hidden md:block" />
           </Fragment>
         ))}
-        <BreadcrumbItem>
+        <BreadcrumbItem className="hidden md:block">
           <BreadcrumbPage>{page}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>

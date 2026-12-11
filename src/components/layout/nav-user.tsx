@@ -13,12 +13,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
-import { KeyRound, LogOutIcon } from "lucide-react";
+import { KeyRound, LogOutIcon, UserRoundIcon } from "lucide-react";
 
 export type NavUserData = {
   name: string;
   email: string;
 };
+
+function userInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
 
 export function NavUser({
   user,
@@ -28,13 +38,7 @@ export function NavUser({
   placement?: "header" | "rail";
 }) {
   const inRail = placement === "rail";
-  const initials = user.name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
+  const initials = userInitials(user.name);
 
   return (
     <DropdownMenu>
@@ -80,6 +84,10 @@ export function NavUser({
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
+          <DropdownMenuItem render={<Link href="/my-profile" />}>
+            <UserRoundIcon />
+            My Profile
+          </DropdownMenuItem>
           <DropdownMenuItem render={<Link href="/change-password" />}>
             <KeyRound />
             Change Password

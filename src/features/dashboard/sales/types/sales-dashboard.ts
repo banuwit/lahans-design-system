@@ -1,20 +1,6 @@
 import type { SalesInvoiceStatus } from "@/features/sales/invoice/types/sales-invoice";
 
-export type KpiDelta = {
-  value: string;
-  direction: "up" | "down" | "flat";
-  sentiment: "good" | "bad" | "neutral";
-};
-
-export type Kpi = {
-  label: string;
-  value: string;
-  delta?: KpiDelta;
-  /** Short text after the delta, e.g. "vs November". */
-  context?: string;
-  /** 0–1; draws a thin meter under the value. */
-  progress?: number;
-};
+export type { Kpi, KpiDelta } from "@/components/kpi-strip";
 
 /** One day of the month on the pace chart; amounts are cumulative Rupiah. */
 export type PacePoint = {

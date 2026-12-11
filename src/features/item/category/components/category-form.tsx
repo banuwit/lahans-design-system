@@ -18,6 +18,7 @@ export function CategoryForm(props: CrudFormProps<Category>) {
       {...props}
       schema={categorySchema}
       fields={fields}
+      submitLabel="Save item category"
       defaults={{ code: "", name: "", description: "", status: "active" }}
     />
   );

@@ -3,7 +3,6 @@
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeftIcon,
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -77,12 +76,12 @@ export function PayrollSlipPage({ id, code }: { id: string; code: string }) {
     <CrudPage
       title={slip?.employee.name ?? "Payslip"}
       currentPage="Payslip"
-      actions={
-        <Button variant="outline" onClick={() => go(batchPath(id))}>
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
-      }
+      backHref={batchPath(id)}
+      onBack={(event) => {
+        if (!dirty) return;
+        event.preventDefault();
+        setLeaveTo(batchPath(id));
+      }}
     >
       {error && (
         <Alert variant="destructive">
@@ -468,7 +467,7 @@ function SlipEditor({
         </Card>
       </div>
 
-      <Card className="sticky bottom-4 z-10 shadow-lg">
+      <Card className="sticky bottom-[calc(var(--mobile-nav-height,0px)+1rem)] z-10 shadow-lg">
         <CardContent className="flex flex-wrap items-center gap-3">
           <p className="font-semibold">
             Total net pay:{" "}
@@ -504,7 +503,7 @@ function SlipEditor({
             {!locked && (
               <Button disabled={!dirty} onClick={save}>
                 <CheckIcon data-icon="inline-start" />
-                Save
+                Save payslip
               </Button>
             )}
           </div>

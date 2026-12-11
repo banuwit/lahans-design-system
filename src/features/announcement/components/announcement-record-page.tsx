@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeftIcon,
   PencilIcon,
   PinIcon,
   PinOffIcon,
@@ -98,12 +97,14 @@ export function AnnouncementRecordPage({
   return (
     <CrudPage
       title={titles[mode]}
+      backHref={back}
+      onBack={(event) => {
+        if (!dirty) return;
+        event.preventDefault();
+        setDiscard(true);
+      }}
       actions={
         <>
-          <Button variant="outline" onClick={cancel}>
-            <ArrowLeftIcon data-icon="inline-start" />
-            Back
-          </Button>
           {mode === "view" && record && (
             <>
               <Button

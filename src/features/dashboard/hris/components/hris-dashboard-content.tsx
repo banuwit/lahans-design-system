@@ -25,7 +25,7 @@ import { AttendanceByBranch } from "./attendance-by-branch";
 import { AttendanceTrend } from "./attendance-trend";
 import { AttendanceWatchlist } from "./attendance-watchlist";
 import { HiringByYear } from "./hiring-by-year";
-import { KpiStrip } from "./kpi-strip";
+import { KpiStrip } from "@/components/kpi-strip";
 import { LeavePanel } from "./leave-panel";
 import { WorkforceMix } from "./workforce-mix";
 

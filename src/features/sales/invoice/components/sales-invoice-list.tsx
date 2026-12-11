@@ -65,7 +65,7 @@ export function SalesInvoiceList({ header }: { header: ReactNode }) {
     <section aria-label="Daftar sales invoice" className="min-w-0">
       {/* Bar tab di tepi atas card (garis bawah), seperti tab di halaman kursus. */}
       <Card className="gap-0 py-0">
-        <div className="overflow-x-auto border-b px-4 pt-2 sm:px-6">{header}</div>
+        <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)] sm:px-6">{header}</div>
         <CardContent className="min-w-0 py-(--card-spacing)">
           <DataGridClient
             columns={columns}

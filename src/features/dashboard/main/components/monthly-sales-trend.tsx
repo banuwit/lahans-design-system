@@ -30,8 +30,8 @@ const signed = (ratio: number) => `${ratio >= 0 ? "+" : "-"}${formatPercent(Math
 
 const tone = (ratio: number) =>
   ratio >= 0
-    ? "text-emerald-700 dark:text-emerald-400"
-    : "text-amber-700 dark:text-amber-400";
+    ? "text-success"
+    : "text-warning";
 
 /**
  * Monthly sales this year against the same months last year. The running month
@@ -55,9 +55,9 @@ export function MonthlySalesTrend({ trend, year }: { trend: Trend; year: number 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
           <div className="flex flex-col gap-0.5">
             <dt className="text-xs text-muted-foreground">Jan–{through} total</dt>
-            <dd className="flex items-baseline gap-2 font-heading text-xl font-semibold tabular-nums">
-              {formatRupiahCompact(trend.total)}
-              <span className={`text-xs font-medium ${tone(trend.growth)}`}>
+            <dd className="flex flex-wrap items-baseline gap-x-2 font-heading text-xl font-semibold tabular-nums">
+              <span className="whitespace-nowrap">{formatRupiahCompact(trend.total)}</span>
+              <span className={`text-xs font-medium whitespace-nowrap ${tone(trend.growth)}`}>
                 {signed(trend.growth)} vs {year - 1}
               </span>
             </dd>
@@ -70,9 +70,11 @@ export function MonthlySalesTrend({ trend, year }: { trend: Trend; year: number 
           </div>
           <div className="col-span-2 flex flex-col gap-0.5 sm:col-span-1">
             <dt className="text-xs text-muted-foreground">{trend.projectedMonth} projected</dt>
-            <dd className="flex items-baseline gap-2 font-heading text-xl font-semibold tabular-nums">
-              {formatRupiahCompact(trend.points[trend.monthsDone]?.projected ?? 0)}
-              <span className={`text-xs font-medium ${tone(trend.projectedGrowth)}`}>
+            <dd className="flex flex-wrap items-baseline gap-x-2 font-heading text-xl font-semibold tabular-nums">
+              <span className="whitespace-nowrap">
+                {formatRupiahCompact(trend.points[trend.monthsDone]?.projected ?? 0)}
+              </span>
+              <span className={`text-xs font-medium whitespace-nowrap ${tone(trend.projectedGrowth)}`}>
                 {signed(trend.projectedGrowth)} vs {year - 1}
               </span>
             </dd>

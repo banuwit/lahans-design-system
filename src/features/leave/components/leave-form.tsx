@@ -57,6 +57,7 @@ export function LeaveForm({
       {...props}
       schema={leaveSchema}
       fields={fields}
+      submitLabel="Save leave request"
       fieldsClassName="sm:grid sm:grid-cols-2 sm:content-start sm:items-start sm:gap-x-4"
       defaults={{
         employeeId: "",

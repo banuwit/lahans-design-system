@@ -40,7 +40,7 @@ export function EmployeeCard({
   actions: ReactNode;
 }) {
   return (
-    <Card className="h-full gap-4 p-4">
+    <Card className="relative h-full gap-4 p-4 transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring">
       <div className="flex items-start gap-3">
         <span
           aria-hidden
@@ -51,13 +51,13 @@ export function EmployeeCard({
         <div className="min-w-0 flex-1">
           <Link
             href={`${EMPLOYEE_BASE_PATH}/${employee.id}`}
-            className="block truncate font-semibold hover:underline"
+            className="block truncate font-semibold outline-none after:absolute after:inset-0"
           >
             {employee.name}
           </Link>
           <p className="font-mono text-xs text-muted-foreground">ID {employee.employeeId}</p>
         </div>
-        <div className="-me-2 -mt-1 shrink-0">{actions}</div>
+        <div className="relative z-10 -me-2 -mt-1 shrink-0">{actions}</div>
       </div>
 
       <div className="flex flex-wrap gap-1.5">

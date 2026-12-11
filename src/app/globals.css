@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-geist-sans);
+  --font-heading: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--app-font);
   --font-mono: var(--font-geist-mono);
   --shadow-surface: var(--surface-shadow);
@@ -31,6 +31,9 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -56,12 +59,13 @@
 }
 
 :root {
-  --app-font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --app-font: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
+  /* Netral = zinc Tailwind, ditulis sebagai var(--color-zinc-*) agar tetap satu palet. */
+  --card: var(--color-white);
+  --card-foreground: var(--color-zinc-950);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-zinc-950);
   /* Primary per aplikasi: --app-primary-* di-set oleh AppSwitcher; fallback = Lahans Lens
      (primary = warna terang, teks primary = warna gelap). */
   --primary: var(--app-primary-light, #e92229);
@@ -73,76 +77,80 @@
      transparan agar menyatu dengan permukaan di bawahnya. */
   --secondary: color-mix(in oklab, var(--primary) 5%, transparent);
   --secondary-foreground: var(--primary-text);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
+  --muted: var(--color-zinc-100);
+  /* zinc-600, bukan 500: teks redup juga tampil di atas body zinc-100 (AA 4.5:1). */
+  --muted-foreground: var(--color-zinc-600);
+  --accent: var(--color-zinc-100);
+  --accent-foreground: var(--color-zinc-900);
+  --destructive: var(--color-red-600);
+  /* Teks status: langkah 700 agar lolos AA di atas putih. */
+  --success: var(--color-emerald-700);
+  --warning: var(--color-amber-700);
+  --info: var(--color-blue-700);
+  --border: var(--color-zinc-200);
+  --input: var(--color-zinc-200);
   --ring: var(--primary);
-  --chart-1: oklch(0.845 0.143 164.978); /* teal-500 */
-  --chart-2: oklch(0.696 0.17 162.48); /* blue-500 */
-  --chart-3: oklch(0.596 0.145 163.225); /* amber-500 */
-  --chart-4: oklch(0.508 0.118 165.612); /* violet-500 */
-  --chart-5: oklch(0.432 0.095 166.913); /* rose-500 */
-  --chart-6: oklch(0.715 0.143 215.221); /* cyan-500 */
-  --chart-7: oklch(0.705 0.213 47.604); /* orange-500 */
-  --chart-8: oklch(0.667 0.295 322.15); /* fuchsia-500 */
-  --chart-9: oklch(0.768 0.233 130.85); /* lime-500 */
-  --chart-10: oklch(0.554 0.046 257.417); /* slate-500 */
+  /* Grafik: nilai sama seperti sebelumnya, ditulis sebagai warna Tailwind. */
+  --chart-1: var(--color-emerald-300);
+  --chart-2: var(--color-emerald-500);
+  --chart-3: var(--color-emerald-600);
+  --chart-4: var(--color-emerald-700);
+  --chart-5: var(--color-emerald-800);
+  --chart-6: var(--color-cyan-500);
+  --chart-7: var(--color-orange-500);
+  --chart-8: var(--color-fuchsia-500);
+  --chart-9: var(--color-lime-500);
+  --chart-10: var(--color-slate-500);
   --radius: 0.875rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar: var(--color-zinc-50);
+  --sidebar-foreground: var(--color-zinc-950);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
+  --sidebar-accent: var(--color-zinc-100);
+  --sidebar-accent-foreground: var(--color-zinc-900);
+  --sidebar-border: var(--color-zinc-200);
+  --sidebar-ring: var(--color-zinc-400);
+  --background: var(--color-white);
+  --foreground: var(--color-zinc-950);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
+  --background: var(--color-zinc-950);
+  --foreground: var(--color-zinc-50);
+  --card: var(--color-zinc-900);
+  --card-foreground: var(--color-zinc-50);
+  --popover: var(--color-zinc-900);
+  --popover-foreground: var(--color-zinc-50);
   --primary: var(--app-primary-dark, color-mix(in oklch, #e92229 90%, white));
   --primary-foreground: var(--app-primary-foreground, #fff);
   --primary-text: var(--app-primary-text-dark, color-mix(in oklch, #e92229 65%, white));
   --secondary: color-mix(in oklab, var(--primary) 10%, transparent);
   --secondary-foreground: var(--primary-text);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --muted: var(--color-zinc-800);
+  --muted-foreground: var(--color-zinc-400);
+  --accent: var(--color-zinc-800);
+  --accent-foreground: var(--color-zinc-50);
+  --destructive: var(--color-red-400);
+  --success: var(--color-emerald-400);
+  --warning: var(--color-amber-400);
+  --info: var(--color-blue-400);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: var(--primary);
-  --chart-1: oklch(0.845 0.143 164.978); /* teal-600 */
-  --chart-2: oklch(0.696 0.17 162.48); /* blue-600 */
-  --chart-3: oklch(0.596 0.145 163.225); /* amber-600 */
-  --chart-4: oklch(0.508 0.118 165.612); /* violet-600 */
-  --chart-5: oklch(0.432 0.095 166.913); /* rose-600 */
-  --chart-6: oklch(0.609 0.126 221.723); /* cyan-600 */
-  --chart-7: oklch(0.646 0.222 41.116); /* orange-600 */
-  --chart-8: oklch(0.591 0.293 322.896); /* fuchsia-600 */
-  --chart-9: oklch(0.648 0.2 131.684); /* lime-600 */
-  --chart-10: oklch(0.446 0.043 257.281); /* slate-600 */
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --chart-6: var(--color-cyan-600);
+  --chart-7: var(--color-orange-600);
+  --chart-8: var(--color-fuchsia-600);
+  --chart-9: var(--color-lime-600);
+  --chart-10: var(--color-slate-600);
+  --sidebar: var(--color-zinc-900);
+  --sidebar-foreground: var(--color-zinc-50);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-accent: var(--color-zinc-800);
+  --sidebar-accent-foreground: var(--color-zinc-50);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --sidebar-ring: var(--color-zinc-500);
 }
 
 :root {
@@ -308,9 +316,43 @@
   }
 }
 
+/* Mobile: header menempel ke tepi layar dengan ring 1px seperti card
+   (ring-1 ring-foreground/10), juga saat halaman di-scroll (menggantikan bayangan). */
+@media (width < 48rem) {
+  [data-slot="app-header"],
+  [data-slot="app-sidebar-header-shell"][data-scrolled] [data-slot="app-header"] {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+}
+
 [data-slot="sidebar-wrapper"],
 [data-slot="sidebar-inset"] {
-  background-color: var(--app-body-light, oklch(96.7% 0.001 286.375));
+  background-color: var(--app-body-light, var(--color-zinc-100));
+}
+
+/* Celah 8px di atas header floating: ditutup warna body agar konten yang
+   di-scroll tidak mengintip di atas header. Mobile tidak punya celah (header
+   menempel ke tepi layar), jadi strip ini hanya mulai md. */
+[data-slot="app-sidebar-header-shell"]::before {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  [data-slot="app-sidebar-header-shell"]::before {
+    display: block;
+  }
+}
+
+[data-slot="app-sidebar-header-shell"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5rem;
+  background-color: var(--app-body-light, var(--color-zinc-100));
+}
+
+.dark [data-slot="app-sidebar-header-shell"]::before {
+  background-color: var(--app-body-dark, #0a0a0a);
 }
 
 .dark [data-slot="sidebar-wrapper"],
@@ -344,10 +386,17 @@
   html {
     @apply font-sans;
   }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
+}
+
+/* Plus Jakarta Sans berspasi kata sempit; tracking-tight membuatnya makin rapat
+   ("Rp 496,3 jt" terbaca menyatu), jadi spasi kata dilebarkan sedikit. */
+.font-heading.tracking-tight {
+  word-spacing: 0.14em;
 }
 
 [data-playground-draft-preview-print-root] {

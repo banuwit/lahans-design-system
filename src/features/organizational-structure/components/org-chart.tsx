@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Background,
   Panel,
@@ -12,7 +11,7 @@ import {
   useViewport,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { ArrowLeftIcon, MinusIcon, PlusIcon, ScanIcon } from "lucide-react";
+import { MinusIcon, PlusIcon, ScanIcon } from "lucide-react";
 
 import { CrudPage } from "@/components/crud/crud-page";
 import { Button } from "@/components/ui/button";
@@ -114,16 +113,7 @@ function Chart({ company, root }: { company: Company; root: OrgPosition }) {
     <CrudPage
       title="Organizational Structure"
       currentPage={company.name}
-      actions={
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={ORGANIZATIONAL_STRUCTURE_BASE_PATH} />}
-        >
-          <ArrowLeftIcon data-icon="inline-start" />
-          Back
-        </Button>
-      }
+      backHref={ORGANIZATIONAL_STRUCTURE_BASE_PATH}
       sidePanel={
         selected ? (
           <PositionPanel
