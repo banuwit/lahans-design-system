@@ -98,7 +98,7 @@ src/features/<fitur>/
 
 ### Route group `(backoffice)` mengikuti sidebar
 
-- Setiap `page.tsx` di `(backoffice)` berada di route group yang sama dengan section sidebar tempat menunya tampil di `components/layout/app-navigation.tsx`. Section saat ini: Dashboard `(dashboard)`, Human Resource `(human-resource)`, Human Capital `(human-capital)`, Operational `(operational)`, Report `(report)`; group dibuat saat halaman pertama section itu dibuat. Halaman dari menu akun yang tidak ada di sidebar (`nav-user.tsx`) masuk `(account)`. Route group tidak masuk URL.
+- Setiap `page.tsx` di `(backoffice)` berada di route group yang sama dengan section sidebar tempat menunya tampil di `components/layout/app-navigation.tsx`. Section saat ini: Dashboard `(dashboard)`, Human Resource `(human-resource)`, Human Capital `(human-capital)`, Operational `(operational)`; group dibuat saat halaman pertama section itu dibuat. Halaman dari menu akun yang tidak ada di sidebar (`nav-user.tsx`) masuk `(account)`. Route group tidak masuk URL.
 - Section baru (mis. `(playground)`, `(documentation)`) hanya dibuat atas permintaan pengguna, sebagai route group sejajar group section lain dan section baru di `app-navigation.tsx`.
 - Di dalam group, menu induk dengan submenu menjadi folder induk dengan anak per submenu (`(page)/dashboard/{main,sales,…}`, `(page)/ai-chat/{page,panel,float}`); menu tanpa submenu menjadi folder sendiri sejajar menu lain (`(page)/ai-usage`, `(page)/calendar`). URL-nya `/dashboard/main`, `/ai-chat/page`, `/ai-usage`, `/calendar`.
 - Mengubah segmen URL halaman yang sudah ada harus atas permintaan pengguna.

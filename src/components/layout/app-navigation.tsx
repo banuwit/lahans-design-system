@@ -4,12 +4,8 @@ import type { ReactNode } from "react";
 import {
   Building2Icon,
   BriefcaseBusinessIcon,
-  CalendarClockIcon,
-  CalendarDaysIcon,
   CalendarOffIcon,
-  ChartColumnIcon,
   ChartLineIcon,
-  ChartPieIcon,
   ClockIcon,
   ContactRoundIcon,
   GraduationCapIcon,
@@ -117,19 +113,6 @@ const mainNavigation: NavigationSection[] = [
         url: "/strategic-management",
         icon: <PresentationIcon />,
       },
-    ],
-  },
-  {
-    title: "Report",
-    icon: <ChartColumnIcon />,
-    items: [
-      {
-        title: "Attendance History",
-        url: "/attendance-history",
-        icon: <CalendarClockIcon />,
-      },
-      { title: "Calendar", url: "/calendar", icon: <CalendarDaysIcon /> },
-      { title: "Summary Sales", url: "/summary-sales", icon: <ChartPieIcon /> },
     ],
   },
 ];

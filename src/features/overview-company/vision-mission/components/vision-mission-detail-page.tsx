@@ -67,7 +67,7 @@ export function VisionMissionDetailPage({ slug }: { slug: string }) {
 
       <section
         aria-labelledby="values-wordmark"
-        className="relative isolate overflow-hidden rounded-2xl text-white shadow-surface"
+        className="relative isolate overflow-hidden rounded-xl text-white shadow-surface"
       >
         <div
           aria-hidden
