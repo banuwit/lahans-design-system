@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 export function DataGridLoading() {
   return (
     <div role="status" className="space-y-3 p-4">
-      <span className="sr-only">Loading data...</span>
+      <span className="sr-only">Loading data…</span>
       <div aria-hidden="true" className="space-y-3">
         {Array.from({ length: 4 }, (_, index) => (
           <div key={index} className="flex items-center gap-4">

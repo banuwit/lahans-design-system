@@ -106,7 +106,7 @@ export function MenuSearchDialog({
     >
       <Command shouldFilter={false}>
         <CommandInput
-          placeholder="Search menu..."
+          placeholder="Search menu…"
           value={search}
           onValueChange={setSearch}
         />

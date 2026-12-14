@@ -68,7 +68,7 @@ Prop opsional:
 | `summary`                                           | Konten di antara judul halaman dan card daftar, biasanya `KpiStrip`/`MasterSummary`                          |
 | `headerActions`                                     | Tombol di kiri tombol tambah (mis. dropdown Import/Export)                                                   |
 | `pagination`, `defaultPageSize`, `pageSizeOptions`  | Gaya dan ukuran halaman; daftar di project ini memakai `"advance"`, 10 baris, pilihan 10/25/50/100           |
-| `searchPlaceholder`                                 | Default `Search <label kolom pertama>...`                                                                    |
+| `searchPlaceholder`                                 | Default `Search <label kolom pertama>…`                                                                    |
 | `filterSlot`                                        | Filter utama di toolbar (mis. toggle status)                                                                 |
 | `moreFilters`, `moreFiltersActive`                  | Baris filter tambahan yang bisa disembunyikan, dan jumlah yang aktif (badge tombol filter)                   |
 | `filtersActive`                                     | `true` bila filter milik fitur aktif, agar daftar kosong ditampilkan sebagai "tidak ada hasil"               |

@@ -66,7 +66,7 @@ export function AttendanceToolbar({
       <SearchFilter
         defaultValue={value.query}
         onValueChange={(query) => onValueChange({ ...value, query })}
-        placeholder="Search name, ID, or branch..."
+        placeholder="Search name, ID, or branch…"
         className="w-full sm:w-auto sm:max-w-64 sm:min-w-44 sm:flex-1"
       />
       {dateFilter}

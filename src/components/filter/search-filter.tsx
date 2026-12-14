@@ -31,7 +31,7 @@ export interface SearchFilterProps {
 export function SearchFilter({
   defaultValue = "",
   onValueChange,
-  placeholder = "Search...",
+  placeholder = "Search…",
   debounceMs = 300,
   className,
 }: SearchFilterProps) {

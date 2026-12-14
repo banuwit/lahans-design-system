@@ -167,7 +167,9 @@
      --sidebar = warna gelap aplikasi: dipakai solid di tema gelap, sebagai ujung
      gradasi di tema terang, dan sebagai dasar warna hover/border sidebar. */
   --sidebar: var(--app-sidebar-dark, #8e222b);
-  --sidebar-foreground: #fff;
+  /* Teks di atas permukaan sidebar: putih, kecuali aplikasi yang memasang
+     --app-sidebar-foreground (Impact: gelap, karena putih tidak terbaca di atas kuning). */
+  --sidebar-foreground: var(--app-sidebar-foreground, #fff);
   --sidebar-primary: var(--sidebar-foreground);
   --sidebar-primary-foreground: var(--sidebar);
   --sidebar-accent: color-mix(
@@ -188,6 +190,8 @@
    Harus setelah blok :root di atas (spesifisitas sama) agar token turunan ikut menyesuaikan. */
 .dark {
   --sidebar: color-mix(in srgb, var(--app-sidebar-dark, #8e222b) 55%, #000);
+  /* Sidebar gelap selalu cukup kontras dengan putih, untuk semua aplikasi. */
+  --sidebar-foreground: #fff;
 }
 
 /* Tema terang: gradasi diagonal dari warna terang aplikasi (kiri atas) ke warna
@@ -236,20 +240,20 @@
 
 /* Garis vertikal submenu yang terbuka: putih. */
 [data-slot="sidebar"] [data-sidebar="menu-sub"] {
-  border-color: #fff;
+  border-color: var(--sidebar-foreground);
 }
 
-/* Teks menu navigasi sidebar (bukan team switcher): medium, diredam (putih 70%); putih penuh saat hover, fokus, atau aktif.
+/* Teks menu navigasi sidebar (bukan team switcher): medium, diredam (90%); penuh saat hover, fokus, atau aktif.
    Ikon ikut warna teks (currentColor). */
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-button"],
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"] {
-  color: rgb(255 255 255 / 0.7);
+  color: color-mix(in srgb, var(--sidebar-foreground) 90%, transparent);
   font-weight: 500;
   transition: color 150ms ease, background-color 150ms ease;
 }
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-button"]:is(:hover, :focus-visible, [data-active], [data-open]),
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"]:is(:hover, :focus-visible, [data-active]) {
-  color: #fff;
+  color: var(--sidebar-foreground);
 }
 [data-slot="sidebar"] [data-sidebar="content"] [data-sidebar="menu-sub-button"] > svg {
   color: inherit;
@@ -264,7 +268,7 @@
 /* Menu aktif di sidebar: putih 20% di atas warna aplikasi (terang & gelap). */
 [data-slot="sidebar"] [data-sidebar="menu-button"][data-active],
 [data-slot="sidebar"] [data-sidebar="menu-sub-button"][data-active] {
-  background-color: rgb(255 255 255 / 0.2);
+  background-color: color-mix(in srgb, var(--sidebar-foreground) 20%, transparent);
 }
 
 /* Penanda menu aktif: bar putih di sisi kiri item halaman yang sedang dibuka
@@ -281,12 +285,12 @@
   left: 0;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background-color: #fff;
+  background-color: var(--sidebar-foreground);
 }
 
-/* Judul grup sidebar: 11px, semibold, kapital, putih 60%. */
+/* Judul grup sidebar: 11px, semibold, kapital, 80%. */
 [data-slot="sidebar-group-label"] {
-  color: color-mix(in srgb, var(--sidebar-foreground) 60%, transparent);
+  color: color-mix(in srgb, var(--sidebar-foreground) 80%, transparent);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -314,7 +318,7 @@
 @supports (backdrop-filter: blur(1px)) {
   [data-header-shell][data-scrolled] [data-slot="app-header"],
   [data-header-shell][data-scrolled] [data-slot="app-header-toggle"] {
-    background-color: color-mix(in oklab, var(--header-surface) 72%, transparent);
+    background-color: color-mix(in oklab, var(--header-surface) 90%, transparent);
     backdrop-filter: blur(16px) saturate(1.6);
     box-shadow: var(--surface-shadow);
   }
@@ -408,8 +412,9 @@ html[data-embed] [data-slot="mobile-navigation-menu"] {
   background-color: var(--app-body-light, var(--color-zinc-100));
 }
 
-/* Celah 16px di atas header floating: ditutup warna body agar konten yang
-   di-scroll tidak mengintip di atas header. Mobile tidak punya celah (header
+/* Seluruh baris header floating (celah 16px di atasnya, celah antara toggle dan
+   header, dan sudut membulatnya) ditutup warna body agar konten yang di-scroll
+   tidak mengintip di sela-selanya. Mobile tidak punya celah (header
    menempel ke tepi layar), jadi strip ini hanya mulai md. */
 [data-slot="app-sidebar-header-shell"]::before {
   display: none;
@@ -424,8 +429,8 @@ html[data-embed] [data-slot="mobile-navigation-menu"] {
 [data-slot="app-sidebar-header-shell"]::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 1rem;
+  inset: 0;
+  z-index: -1;
   background-color: var(--app-body-light, var(--color-zinc-100));
 }
 

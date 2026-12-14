@@ -41,7 +41,7 @@ export function PayrollToolbar({
       <SearchFilter
         defaultValue={value.query}
         onValueChange={(query) => onValueChange({ ...value, query })}
-        placeholder="Search by title or month..."
+        placeholder="Search by title or month…"
         className="w-full sm:w-auto sm:max-w-72 sm:min-w-52 sm:flex-1"
       />
       <SelectFilter

@@ -29,7 +29,7 @@ export function EmployeePage() {
       title="Employee"
       pattern="page"
       pagination="advance"
-      searchPlaceholder="Search name..."
+      searchPlaceholder="Search name…"
       pinActions={false}
       defaultPageSize={10}
       pageSizeOptions={[10, 25, 50, 100]}

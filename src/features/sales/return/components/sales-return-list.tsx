@@ -65,7 +65,7 @@ export function SalesReturnList({ header }: { header: ReactNode }) {
             }}
             toolbar={{
               searches: [
-                { key: "number", placeholder: "Search return number..." },
+                { key: "number", placeholder: "Search return number…" },
               ],
             }}
             filterSlot={
@@ -83,9 +83,9 @@ export function SalesReturnList({ header }: { header: ReactNode }) {
             enableColumnOrdering
             enableColumnPinning
             showHeaderVisibilityToggle={false}
-            emptyTitle={dateRange ? "Sales return tidak ditemukan" : "Belum ada sales return"}
-            emptyFilteredTitle="Sales return tidak ditemukan"
-            emptyFilteredDescription="Coba nomor retur lain."
+            emptyTitle={dateRange ? "No sales return found" : "No sales return yet"}
+            emptyFilteredTitle="No sales return found"
+            emptyFilteredDescription="Try another keyword or change the filters."
           />
         </CardContent>
       </Card>

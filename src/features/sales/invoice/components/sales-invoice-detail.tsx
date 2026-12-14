@@ -77,7 +77,7 @@ export function SalesInvoiceDetail({
         </span>
       </DetailItem>
       <DetailItem label="Aging">
-        <span className="tabular-nums">{salesInvoice.aging} hari</span>
+        <span className="tabular-nums">{salesInvoice.aging} days</span>
       </DetailItem>
       <DetailItem label="Limit Amount">
         <span className={cn("tabular-nums", overLimit && "font-semibold text-destructive")}>

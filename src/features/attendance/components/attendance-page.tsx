@@ -165,7 +165,7 @@ export function AttendancePage() {
             {/* Peta dilepas saat tab Table aktif dan dibuat ulang saat kembali,
                 agar kamera dihitung dengan ukuran kontainer yang benar. */}
             <TabsContent value="map" className="relative min-w-0">
-              <div className="h-[28rem] md:h-[max(28rem,calc(100vh-24rem))]">
+              <div className="h-[28rem] md:h-[max(28rem,calc(100dvh-24rem))]">
                 <AttendanceMap
                   records={checkedIn}
                   fitKey={date}
@@ -230,14 +230,14 @@ export function AttendancePage() {
                 showHeaderVisibilityToggle={false}
                 emptyTitle={
                   !ready
-                    ? "Memuat absensi…"
+                    ? "Loading attendance…"
                     : filtered
-                      ? "Absensi tidak ditemukan"
-                      : "Belum ada data absensi"
+                      ? "No attendance found"
+                      : "No attendance yet"
                 }
                 emptyDescription={
                   filtered
-                    ? "Coba nama pegawai lain atau ubah filter."
+                    ? "Try another keyword or change the filters."
                     : undefined
                 }
               />

@@ -49,7 +49,7 @@ export function ItemsGrid({ items }: { items: Item[] }) {
       data={items}
       getRowId={(row) => row.id}
       toolbar={{
-        searches: [{ key: "name", placeholder: "Search name..." }],
+        searches: [{ key: "name", placeholder: "Search name…" }],
         facets: [
           {
             key: "status",
@@ -73,7 +73,7 @@ Konfigurasi yang dipakai daftar di project ini (diringkas dari `sales-invoice-li
   getRowId={(row) => row.id}
   defaultSorting={[{ id: "totalAmount", desc: true }]}
   toolbar={{
-    searches: [{ key: "number", placeholder: "Search invoice number..." }],
+    searches: [{ key: "number", placeholder: "Search invoice number…" }],
     facets: [
       { key: "status", title: "Status", options: statusOptions, variant: "single" },
       { key: "branch", title: "Branch", options: branchOptions },
@@ -180,7 +180,7 @@ Teruskan `data` dan `meta` dari envelope daftar REST. `filters` berisi query akt
   filters={filters}
   getRowId={(row) => row.id}
   toolbar={{
-    searches: [{ key: "search", placeholder: "Search..." }],
+    searches: [{ key: "search", placeholder: "Search…" }],
     dropdowns: [
       {
         key: "status",

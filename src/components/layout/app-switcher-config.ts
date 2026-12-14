@@ -13,13 +13,18 @@ export type AppTheme = {
   /** Persentase campuran putih untuk tema gelap agar tetap kontras di latar gelap. */
   darkLift: number;
   /**
-   * Dua warna sidebar aplikasi (teks sidebar selalu putih).
+   * Dua warna sidebar aplikasi.
    * Tema terang: gradasi dari `light` ke `dark`. Tema gelap: `dark` saja (solid).
    */
   sidebar: {
     light: string;
     dark: string;
   };
+  /**
+   * Warna teks di atas permukaan sidebar pada tema terang; default putih.
+   * Tema gelap selalu putih. Nilainya token palet Tailwind, bukan hex.
+   */
+  sidebarForeground?: string;
 };
 
 export const APPS: AppTheme[] = [
@@ -38,6 +43,7 @@ export const APPS: AppTheme[] = [
     primaryForeground: "#18181b",
     darkLift: 0,
     sidebar: { light: "#F8C212", dark: "#A08005" },
+    sidebarForeground: "var(--color-amber-950)",
   },
   {
     id: "builder",
@@ -82,6 +88,7 @@ export function appThemeVariables(app: AppTheme): Record<string, string> {
     "--app-primary-foreground": app.primaryForeground ?? "#fff",
     "--app-sidebar-light": app.sidebar.light,
     "--app-sidebar-dark": app.sidebar.dark,
+    "--app-sidebar-foreground": app.sidebarForeground ?? "#fff",
   };
 }
 

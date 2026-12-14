@@ -167,7 +167,7 @@ function ReadersReport({
           <SearchFilter
             defaultValue={query}
             onValueChange={setQuery}
-            placeholder="Search name or employee ID..."
+            placeholder="Search name or employee ID…"
             className="w-full sm:w-auto sm:max-w-64 sm:min-w-44 sm:flex-1"
           />
           <SelectFilter

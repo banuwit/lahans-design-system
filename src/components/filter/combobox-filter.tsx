@@ -44,7 +44,7 @@ interface ComboboxFilterBaseProps {
   trigger?: "input" | "popup";
   /** Input text (input trigger) or button text (popup trigger) when empty. */
   placeholder?: string;
-  /** Search box text inside the popup trigger. Default: "Search...". */
+  /** Search box text inside the popup trigger. Default: "Search…". */
   searchPlaceholder?: string;
   emptyMessage?: string;
   className?: string;
@@ -276,8 +276,8 @@ export function ComboboxFilter(props: ComboboxFilterProps) {
   const {
     options,
     trigger = "input",
-    placeholder = "Search...",
-    searchPlaceholder = "Search...",
+    placeholder = "Search…",
+    searchPlaceholder = "Search…",
     emptyMessage = "No results found.",
     className,
     disabled = false,

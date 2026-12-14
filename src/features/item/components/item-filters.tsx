@@ -33,7 +33,7 @@ export function ItemMoreFilters({
         value={value.categories}
         onValueChange={(next) => set("categories", next)}
         placeholder="Category"
-        searchPlaceholder="Search category..."
+        searchPlaceholder="Search category…"
         emptyMessage="No category found."
       />
       <ComboboxFilter
@@ -43,7 +43,7 @@ export function ItemMoreFilters({
         value={value.brands}
         onValueChange={(next) => set("brands", next)}
         placeholder="Brand"
-        searchPlaceholder="Search brand..."
+        searchPlaceholder="Search brand…"
         emptyMessage="No brand found."
       />
       <SelectFilter

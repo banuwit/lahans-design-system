@@ -76,7 +76,7 @@ Cara utama memakai komponen dasar adalah lewat prop `toolbar` milik `DataGridSer
 
 ```tsx
 const toolbar: ToolbarConfig = {
-  searches: [{ key: "search", placeholder: "Search ID, name, or email..." }],
+  searches: [{ key: "search", placeholder: "Search ID, name, or email…" }],
   dropdowns: [
     {
       key: "role",
@@ -85,10 +85,10 @@ const toolbar: ToolbarConfig = {
     },
   ],
   comboboxes: [
-    { key: "manager", placeholder: "Search manager...", options: managers },
+    { key: "manager", placeholder: "Search manager…", options: managers },
     {
       key: "department",
-      placeholder: "Department...",
+      placeholder: "Department…",
       multiple: true,
       options: departments,
     },
@@ -96,7 +96,7 @@ const toolbar: ToolbarConfig = {
       key: "city",
       placeholder: "City",
       trigger: "popup",
-      searchPlaceholder: "Search city...",
+      searchPlaceholder: "Search city…",
       options: cities,
     },
   ],
@@ -126,7 +126,7 @@ Semua komponen dasar adalah Client Component dan bisa dipakai di form, kartu, at
 | `onValueChange` | `(value: string) => void` | —             | Dipanggil setelah berhenti mengetik `debounceMs`, dan langsung saat tombol hapus diklik |
 | `defaultValue`  | `string`                  | `""`          | Uncontrolled; untuk mereset dari luar, ganti `key`                                      |
 | `debounceMs`    | `number`                  | `300`         |                                                                                         |
-| `placeholder`   | `string`                  | `"Search..."` | Juga dipakai sebagai `aria-label`                                                       |
+| `placeholder`   | `string`                  | `"Search…"` | Juga dipakai sebagai `aria-label`                                                       |
 | `className`     | `string`                  | lebar `w-56`  |                                                                                         |
 
 ```tsx
@@ -146,7 +146,7 @@ Satu pilihan tanpa pencarian, di atas shadcn `Select`. Daftar hanya berisi opsi 
 | `options`               | `SelectOption[]`                  | —             | Opsi dengan `group` sama tampil di bawah judul grup             |
 | `value`                 | `string \| null`                  | —             | Controlled                                                      |
 | `onValueChange`         | `(value: string \| null) => void` | —             | `null` saat dikosongkan lewat ×                                 |
-| `placeholder`           | `string`                          | `"Select..."` | Nama filter: teks trigger saat kosong dan `aria-label`          |
+| `placeholder`           | `string`                          | `"Select…"` | Nama filter: teks trigger saat kosong dan `aria-label`          |
 | `contentClassName`      | `string`                          | —             | Popup di-scroll setelah melewati `18rem` atau sisa tinggi layar |
 | `className`, `disabled` |                                   |               |                                                                 |
 
@@ -172,8 +172,8 @@ Pilihan dengan pencarian (label, value, `description`, `keywords`), di atas shad
 | `value`                 | `string \| null` atau `string[]` | —                     | Controlled                                  |
 | `onValueChange`         | sesuai `multiple`                | —                     |                                             |
 | `trigger`               | `"input" \| "popup"`             | `"input"`             | Lihat tabel di bawah                        |
-| `placeholder`           | `string`                         | `"Search..."`         | Teks input (input) atau teks tombol (popup) |
-| `searchPlaceholder`     | `string`                         | `"Search..."`         | Hanya untuk `trigger="popup"`               |
+| `placeholder`           | `string`                         | `"Search…"`         | Teks input (input) atau teks tombol (popup) |
+| `searchPlaceholder`     | `string`                         | `"Search…"`         | Hanya untuk `trigger="popup"`               |
 | `emptyMessage`          | `string`                         | `"No results found."` |                                             |
 | `className`, `disabled` |                                  |                       |                                             |
 

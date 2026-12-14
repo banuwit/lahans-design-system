@@ -32,7 +32,7 @@ export function CategoryTab({
       title="Category"
       pattern="dialog"
       pagination="advance"
-      searchPlaceholder="Search name or code..."
+      searchPlaceholder="Search name or code…"
       rowActions="buttons"
       defaultPageSize={10}
       pageSizeOptions={[10, 25, 50, 100]}

@@ -68,7 +68,7 @@ export function NavUser({
             <SidebarMenuButton
               size="lg"
               // Resting: half of the active-menu surface (white 20%, see globals.css); hover and open: the same as the active menu.
-              className="bg-white/10 text-sidebar-accent-foreground hover:bg-white/20 aria-expanded:bg-white/20 group-data-[collapsible=icon]:justify-center"
+              className="bg-sidebar-foreground/10 text-sidebar-accent-foreground hover:bg-sidebar-foreground/20 aria-expanded:bg-sidebar-foreground/20 group-data-[collapsible=icon]:justify-center"
               tooltip={user.name}
               aria-label={`Account menu for ${user.name}`}
             />

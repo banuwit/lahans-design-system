@@ -28,14 +28,14 @@ export function DashboardHero({
     <section
       aria-labelledby="dashboard-hero-title"
       data-slot="dashboard-hero"
-      className="relative isolate overflow-hidden rounded-xl text-white shadow-surface"
+      className="relative isolate overflow-hidden rounded-xl text-sidebar-foreground shadow-surface"
     >
       <div aria-hidden className="absolute inset-0 -z-10 bg-sidebar-surface-reverse" />
       <DashboardHeroArt />
       <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
         <div className="@container/hero flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <p className="text-sm text-white/75">
+            <p className="text-sm text-sidebar-foreground/75">
               <time dateTime={asOf}>{formatLongDate(asOf)}</time>
             </p>
             <h2
@@ -52,9 +52,9 @@ export function DashboardHero({
                 <Link
                   href={item.href}
                   title={`${item.section}: ${item.label}`}
-                  className="group/kpi flex h-full flex-col gap-0.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2 shadow-xs outline-none backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"
+                  className="group/kpi flex h-full flex-col gap-0.5 rounded-xl border border-sidebar-foreground/20 bg-sidebar-foreground/10 px-3 py-2 shadow-xs outline-none backdrop-blur-sm transition-colors hover:bg-sidebar-foreground/15 focus-visible:ring-2 focus-visible:ring-sidebar-foreground"
                 >
-                  <span className="flex items-center justify-between gap-1 text-xs text-white/75">
+                  <span className="flex items-center justify-between gap-1 text-xs text-sidebar-foreground/75">
                     <span className="truncate">{item.label}</span>
                     <ArrowUpRightIcon
                       aria-hidden
@@ -65,8 +65,8 @@ export function DashboardHero({
                     {item.value}
                   </span>
                   {(item.delta || item.context) && (
-                    <span className="flex min-w-0 items-center gap-x-1 text-[0.6875rem] text-white/70">
-                      {item.delta && <TrendDelta delta={item.delta} className="text-[0.6875rem] text-white" />}
+                    <span className="flex min-w-0 items-center gap-x-1 text-[0.6875rem] text-sidebar-foreground/70">
+                      {item.delta && <TrendDelta delta={item.delta} className="text-[0.6875rem] text-sidebar-foreground" />}
                       {item.context && <span className="truncate">{item.context}</span>}
                     </span>
                   )}
@@ -76,8 +76,8 @@ export function DashboardHero({
           </ul>
         </div>
 
-        <div className="flex flex-col gap-1 lg:self-stretch lg:justify-center lg:border-l lg:border-white/15 lg:pl-8">
-          <h3 className="text-sm font-medium text-white/80">Attendance today</h3>
+        <div className="flex flex-col gap-1 lg:self-stretch lg:justify-center lg:border-l lg:border-sidebar-foreground/15 lg:pl-8">
+          <h3 className="text-sm font-medium text-sidebar-foreground/80">Attendance today</h3>
           <AttendanceDial attendance={attendance} />
         </div>
       </div>

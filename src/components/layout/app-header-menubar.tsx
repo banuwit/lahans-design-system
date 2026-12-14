@@ -138,7 +138,7 @@ export function AppHeaderMenubar() {
         onClick={() => setSearchOpen(true)}
       >
         <SearchIcon aria-hidden />
-        <span className="max-lg:hidden">Search menu...</span>
+        <span className="max-lg:hidden">Search menu…</span>
         <Kbd className="pointer-events-none px-1.5 text-[10px] max-lg:hidden">
           <span className="text-xs">⌘</span>K
         </Kbd>

@@ -50,7 +50,7 @@ export function SelectFilter({
   options,
   value,
   onValueChange,
-  placeholder = "Select...",
+  placeholder = "Select…",
   className,
   contentClassName,
   disabled = false,

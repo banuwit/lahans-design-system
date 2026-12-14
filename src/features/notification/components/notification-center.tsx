@@ -203,7 +203,7 @@ export function NotificationCenter() {
           </Button>
         </div>
 
-        <div className="max-h-[min(28rem,calc(100vh-8rem))] overflow-y-auto overscroll-contain px-1 pb-1">
+        <div className="max-h-[min(28rem,calc(100dvh-8rem))] overflow-y-auto overscroll-contain px-1 pb-1">
           {visible.length === 0 ? (
             <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
               <span className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">

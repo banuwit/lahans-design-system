@@ -65,7 +65,7 @@ export function CharacterDialog({ character }: { character: ValueCharacter }) {
         render={
           <button
             type="button"
-            aria-label={`Lihat dossier ${displayName}`}
+            aria-label={`View dossier of ${displayName}`}
             className="group/character relative block aspect-[695/1000] w-full overflow-hidden rounded-xl text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           />
         }

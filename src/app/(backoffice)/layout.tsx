@@ -34,6 +34,13 @@ export default function BackofficeLayout({
         }}
       />
       {/* --mobile-nav-height: tinggi bar navigasi bawah, dipakai konten dan bar aksi sticky. */}
+      {/* Skip link: fokus pertama keyboard, melompati navigasi ke konten halaman. */}
+      <a
+        href="#main-content"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-card focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:font-medium focus-visible:shadow-lg focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Skip to main content
+      </a>
       <AppHeaderTitleProvider>
       <SidebarProvider className="max-md:[--mobile-nav-height:calc(3.25rem_+_max(0.5rem,env(safe-area-inset-bottom)))]">
         {/* Sidebar & header membaca usePathname(): wajib di dalam Suspense (cacheComponents). */}
@@ -44,7 +51,7 @@ export default function BackofficeLayout({
         >
           <AppSidebar user={user} />
         </Suspense>
-        <SidebarInset className="min-w-0 max-md:pb-(--mobile-nav-height)">
+        <SidebarInset id="main-content" tabIndex={-1} className="min-w-0 outline-none max-md:pb-(--mobile-nav-height)">
           <Suspense fallback={<div className="h-12 shrink-0 border-b" />}>
             <AppSidebarHeader notifications={<NotificationCenter />} />
           </Suspense>

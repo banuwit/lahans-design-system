@@ -263,14 +263,14 @@ export function LeavePage() {
                   showHeaderVisibilityToggle={false}
                   emptyTitle={
                     !ready
-                      ? "Memuat cuti…"
+                      ? "Loading leave requests…"
                       : filtered
-                        ? "Pengajuan cuti tidak ditemukan"
-                        : "Belum ada pengajuan cuti"
+                        ? "No leave request found"
+                        : "No leave request yet"
                   }
                   emptyDescription={
                     filtered
-                      ? "Coba nama pegawai lain atau ubah filter."
+                      ? "Try another keyword or change the filters."
                       : undefined
                   }
                 />

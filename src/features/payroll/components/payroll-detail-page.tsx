@@ -343,7 +343,7 @@ export function PayrollDetailPage({ id }: { id: string }) {
                 <SearchFilter
                   defaultValue={query}
                   onValueChange={setQuery}
-                  placeholder="Search name or employee ID..."
+                  placeholder="Search name or employee ID…"
                   className="w-full sm:max-w-72"
                 />
                 <p className="text-sm text-muted-foreground">

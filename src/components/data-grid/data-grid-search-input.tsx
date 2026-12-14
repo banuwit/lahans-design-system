@@ -17,7 +17,7 @@ interface DataGridSearchInputProps {
 
 /** Toolbar search box; looks the same as `SearchFilter` (icon + clear button). */
 export function DataGridSearchInput({
-  placeholder = "Search...",
+  placeholder = "Search…",
   value,
   onChange,
   className,

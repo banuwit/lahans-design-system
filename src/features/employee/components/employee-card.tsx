@@ -44,7 +44,7 @@ export function EmployeeCard({
       <div className="flex items-start gap-3">
         <span
           aria-hidden
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-muted text-sm font-semibold text-foreground"
         >
           {initials(employee.name)}
         </span>

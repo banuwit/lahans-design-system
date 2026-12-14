@@ -37,7 +37,7 @@ export function AnnouncementToolbar({
       <SearchFilter
         defaultValue={value.query}
         onValueChange={(query) => onValueChange({ ...value, query })}
-        placeholder="Search title..."
+        placeholder="Search title…"
         className="w-full sm:w-56"
       />
       {/* Toggle status bisa digulir menyamping di layar sempit. */}

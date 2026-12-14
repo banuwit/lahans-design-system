@@ -23,9 +23,9 @@ export function statusOf(row: SalesInvoice): SalesInvoiceStatus {
 }
 
 export const statusLabels: Record<SalesInvoiceStatus, string> = {
-  unpaid: "Belum Lunas",
-  partial: "Lunas Sebagian",
-  paid: "Lunas",
+  unpaid: "Unpaid",
+  partial: "Partially paid",
+  paid: "Paid",
 };
 
 export const statusTextClasses: Record<SalesInvoiceStatus, string> = {

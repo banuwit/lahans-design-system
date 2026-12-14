@@ -13,9 +13,9 @@ const ARC = (CIRCUMFERENCE * SWEEP) / 360;
 const GAP = 3;
 
 const segments = [
-  { key: "present", label: "Present", stroke: "stroke-white", swatch: "bg-white" },
-  { key: "late", label: "Late", stroke: "stroke-white/55", swatch: "bg-white/55" },
-  { key: "onLeave", label: "On leave", stroke: "stroke-white/25", swatch: "bg-white/25" },
+  { key: "present", label: "Present", stroke: "stroke-sidebar-foreground", swatch: "bg-sidebar-foreground" },
+  { key: "late", label: "Late", stroke: "stroke-sidebar-foreground/55", swatch: "bg-sidebar-foreground/55" },
+  { key: "onLeave", label: "On leave", stroke: "stroke-sidebar-foreground/25", swatch: "bg-sidebar-foreground/25" },
   { key: "absent", label: "Absent", stroke: "stroke-amber-300", swatch: "bg-amber-300" },
 ] as const;
 
@@ -55,7 +55,7 @@ export function AttendanceDial({
     <div className={cn("flex items-center gap-5", className)}>
       <div className="relative size-32 shrink-0">
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" className="size-full overflow-visible">
-          <g className="stroke-white/30" strokeWidth={1}>
+          <g className="stroke-sidebar-foreground/30" strokeWidth={1}>
             {ticks.map((tick) => (
               <line
                 key={tick.index}
@@ -72,7 +72,7 @@ export function AttendanceDial({
             cy={CENTER}
             r={RADIUS}
             fill="none"
-            className="stroke-white/10"
+            className="stroke-sidebar-foreground/10"
             strokeWidth={12}
             strokeDasharray={`${ARC} ${CIRCUMFERENCE}`}
             transform={`rotate(${START} ${CENTER} ${CENTER})`}
@@ -99,7 +99,7 @@ export function AttendanceDial({
           <span className="font-heading text-2xl leading-none font-semibold tracking-tight tabular-nums">
             {formatPercent(onSite / total)}
           </span>
-          <span className="mt-1 text-[0.6875rem] text-white/75">
+          <span className="mt-1 text-[0.6875rem] text-sidebar-foreground/75">
             {onSite} of {total} on site
           </span>
         </div>
@@ -109,7 +109,7 @@ export function AttendanceDial({
         {segments.map((segment) => (
           <div key={segment.key} className="flex items-center gap-2">
             <span aria-hidden className={cn("h-3 w-1 rounded-full", segment.swatch)} />
-            <dt className="flex-1 text-xs text-white/80">{segment.label}</dt>
+            <dt className="flex-1 text-xs text-sidebar-foreground/80">{segment.label}</dt>
             <dd className="font-heading text-sm font-semibold tabular-nums">
               {attendance[segment.key]}
             </dd>

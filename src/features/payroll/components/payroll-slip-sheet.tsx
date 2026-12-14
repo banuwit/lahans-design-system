@@ -87,7 +87,7 @@ export function PayrollSlipSheet({
 
       <div className="flex items-center justify-between rounded-xl bg-emerald-50 px-4 py-3 dark:bg-emerald-950">
         <span className="font-semibold">Total net pay</span>
-        <span className="text-xl font-bold text-emerald-700 tabular-nums dark:text-emerald-300">
+        <span className="text-xl font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
           {formatRupiah(totals.net)}
         </span>
       </div>

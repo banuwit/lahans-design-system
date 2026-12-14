@@ -50,7 +50,7 @@ export function LeaveToolbar({
       <SearchFilter
         defaultValue={value.query}
         onValueChange={(query) => onValueChange({ ...value, query })}
-        placeholder="Search name or ID..."
+        placeholder="Search name or ID…"
         className="w-full sm:w-auto sm:max-w-64 sm:min-w-44 sm:flex-1"
       />
       <SelectFilter

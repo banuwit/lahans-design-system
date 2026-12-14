@@ -36,7 +36,7 @@ export function CustomerTab() {
       title="Customer"
       pattern="page"
       pagination="advance"
-      searchPlaceholder="Search name or code..."
+      searchPlaceholder="Search name or code…"
       defaultPageSize={10}
       pageSizeOptions={[10, 25, 50, 100]}
       headerActions={

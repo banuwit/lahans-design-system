@@ -351,7 +351,7 @@ export function CrudList<T extends { id: string }>({
                           key: searchColumn.key,
                           placeholder:
                             searchPlaceholder ??
-                            `Search ${searchColumn.label.toLowerCase()}...`,
+                            `Search ${searchColumn.label.toLowerCase()}…`,
                         },
                       ],
                     }

@@ -102,17 +102,17 @@ export function CourseCatalog({
   }
 
   const categoryOptions = [
-    { value: ALL, label: "Semua kategori" },
+    { value: ALL, label: "All categories" },
     ...categories.map((item) => ({ value: item.code, label: item.label })),
   ];
 
   return (
-    <section aria-label="Katalog kursus" className="flex flex-col gap-4">
+    <section aria-label="Course catalog" className="flex flex-col gap-4">
       {/* Search fills what the filters leave; it takes its own row when they need it all. */}
       <Card size="sm" className="flex-row flex-wrap items-center gap-2 px-4">
         <SearchFilter
           onValueChange={(value) => update(() => setSearch(value.trim()))}
-          placeholder="Cari kode, judul, atau topik kursus"
+          placeholder="Search code, title, or topic…"
           className="w-full min-w-64 flex-1"
         />
         <div className="flex max-w-full flex-wrap items-center gap-2">
@@ -120,19 +120,19 @@ export function CourseCatalog({
             options={roleOptions}
             value={role}
             onValueChange={(value) => update(() => setRole(value))}
-            placeholder="Semua peran"
+            placeholder="All roles"
           />
           <SelectFilter
             options={levelOptions}
             value={level}
             onValueChange={(value) => update(() => setLevel(value))}
-            placeholder="Semua tingkat"
+            placeholder="All levels"
           />
         </div>
         {/* Category filter on its own row; swipes sideways on narrow screens. */}
         <div className={`${swipeRow} w-full`}>
           <ToggleGroup
-            aria-label="Kategori"
+            aria-label="Category"
             variant="outline"
             value={[category ?? ALL]}
             onValueChange={(values) => {
@@ -157,19 +157,19 @@ export function CourseCatalog({
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p aria-live="polite" className="font-medium">
-          {filtered.length} dari {courses.length} kursus
+          {filtered.length} of {courses.length} courses
         </p>
         <p className="flex items-center gap-3 text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <span aria-hidden className="size-2 rounded-full bg-emerald-500" />
-            {readyCount} siap dimulai
+            {readyCount} ready to start
           </span>
           <span className="flex items-center gap-1.5">
             <span
               aria-hidden
               className="size-2 rounded-full bg-muted-foreground/50"
             />
-            {filtered.length - readyCount} terkunci
+            {filtered.length - readyCount} locked
           </span>
         </p>
       </div>
@@ -192,9 +192,9 @@ export function CourseCatalog({
               <EmptyMedia variant="icon">
                 <SearchXIcon />
               </EmptyMedia>
-              <EmptyTitle>Kursus tidak ditemukan</EmptyTitle>
+              <EmptyTitle>No course found</EmptyTitle>
               <EmptyDescription>
-                Coba kata kunci, peran, tingkat, atau kategori lain.
+                Try another keyword or change the filters.
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -202,11 +202,11 @@ export function CourseCatalog({
       )}
 
       <nav
-        aria-label="Halaman katalog"
+        aria-label="Catalog pages"
         className="flex items-center justify-between gap-2 text-sm text-muted-foreground"
       >
         <span>
-          Halaman {currentPage} dari {pageCount}
+          Page {currentPage} of {pageCount}
         </span>
         <div className="flex gap-2">
           <Button
@@ -216,7 +216,7 @@ export function CourseCatalog({
             onClick={() => setPage(currentPage - 1)}
           >
             <ChevronLeftIcon data-icon="inline-start" />
-            Sebelumnya
+            Previous
           </Button>
           <Button
             variant="outline"
@@ -224,7 +224,7 @@ export function CourseCatalog({
             disabled={currentPage >= pageCount}
             onClick={() => setPage(currentPage + 1)}
           >
-            Berikutnya
+            Next
             <ChevronRightIcon data-icon="inline-end" />
           </Button>
         </div>

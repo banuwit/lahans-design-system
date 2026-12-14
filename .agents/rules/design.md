@@ -73,7 +73,7 @@ Didefinisikan di `APPS` ([app-switcher-config.ts](../../src/components/layout/ap
 | Lahans Connect | `#006A3B` | `#003C1C` |
 | Lahans Gate | `#AD23C8` | `#541049` |
 
-Komponen tidak pernah menulis hex di atas. Permukaan yang harus sewarna sidebar memakai utility `bg-sidebar-surface` (gradasi 160° terang → gelap di tema terang, solid di tema gelap) atau `bg-sidebar-surface-reverse` (arah terbalik, dipakai hero dashboard). Teks di atas permukaan itu putih: `text-white`, `text-white/75` untuk teks sekunder, tile `border-white/20 bg-white/10`.
+Komponen tidak pernah menulis hex di atas. Permukaan yang harus sewarna sidebar memakai utility `bg-sidebar-surface` (gradasi 160° terang → gelap di tema terang, solid di tema gelap) atau `bg-sidebar-surface-reverse` (arah terbalik, dipakai hero dashboard). Teks di atas permukaan itu memakai token `sidebar-foreground` (putih; di Impact tema terang amber-950 karena putih tidak terbaca di atas kuning): `text-sidebar-foreground`, `text-sidebar-foreground/75` untuk teks sekunder, tile `border-sidebar-foreground/20 bg-sidebar-foreground/10`. Jangan menulis `text-white` di permukaan ini.
 
 ### Warna status
 
@@ -254,7 +254,7 @@ Variabel layout yang wajib dipakai, jangan di-hardcode:
 | `--sidebar-width` | Lebar sidebar |
 | `--card-spacing` | Padding card |
 
-Sidebar (diatur `globals.css`, jangan di-override per halaman): teks menu putih 70% dan `font-medium`, putih penuh saat hover/aktif; menu aktif berlatar putih 20% dengan bar putih 3px di kiri; judul grup 11px semibold kapital putih 60%; hover tanpa latar. Logo memakai `AppLogo tone="white"` di permukaan berwarna dan `tone="color"` di permukaan netral.
+Sidebar (diatur `globals.css`, jangan di-override per halaman): teks menu `sidebar-foreground` 90% dan `font-medium`, penuh saat hover/aktif; menu aktif berlatar `sidebar-foreground` 20% dengan bar 3px di kiri; judul grup 11px semibold kapital 80%; hover tanpa latar. Logo memakai `AppLogo tone="white"` di permukaan berwarna dan `tone="color"` di permukaan netral.
 
 Elemen setinggi layar memakai `100dvh` dan `env(safe-area-inset-*)`, bukan `100vh`.
 
@@ -328,7 +328,7 @@ Primitive ditambah lewat shadcn CLI dan tidak diubah gayanya per halaman. Kompos
 ### Badge dan avatar
 
 - Status dan kategori: `StatusBadge` (lihat [Warna status](#warna-status)). `Badge` polos untuk jumlah atau label netral. Badge tidak dipakai sebagai tombol.
-- Orang: [`PersonAvatar`](../../src/components/person-avatar.tsx) (`sm` 24px, default 32px, `lg` 36px), atau lingkaran inisial `bg-primary text-primary-foreground font-semibold` (40px di tabel, 48px di card, 64px di kepala profil).
+- Orang: [`PersonAvatar`](../../src/components/person-avatar.tsx) (`sm` 24px, default 32px, `lg` 36px), atau lingkaran inisial `font-semibold`: netral `bg-muted text-foreground` di daftar (40px di tabel, 48px di card) supaya tidak bersaing dengan tombol utama, dan `bg-primary text-primary-foreground` di kepala profil (64px).
 - Sel "orang" di tabel: avatar + nama `font-semibold` + baris kedua `font-mono text-xs text-muted-foreground` berisi ID.
 
 ### Form
@@ -354,7 +354,7 @@ Tabel memakai Data Grid ([panduan](./data-grid.md)); daftar resource memakai `Cr
 - Kolom pertama `No` (`tabular-nums`), lalu kolom identitas, lalu kolom lain, dan `Actions` paling kanan selebar isinya.
 - Isi sel maksimal dua baris: baris utama + baris kedua `text-xs text-muted-foreground`. Sel dipotong `max-w-72 truncate`.
 - Angka rata kanan dan `tabular-nums`; tanggal format pendek; status `StatusBadge`; nilai kosong `—`.
-- Toolbar: kiri pencarian (lebar `w-56`, placeholder `Search <hal>...`, debounce 300ms) dan filter; kanan pengalih tampilan dan aksi. Filter tambahan di baris kedua yang dibuka tombol ikon filter.
+- Toolbar: kiri pencarian (lebar `w-56`, placeholder `Search <hal>…`, debounce 300ms) dan filter; kanan pengalih tampilan dan aksi. Filter tambahan di baris kedua yang dibuka tombol ikon filter.
 - Pagination di dasar card: `Showing 1 to 10 of 42 results`, pilihan jumlah baris, tombol halaman 32px. Daftar CRUD memakai 10 baris dengan pilihan 10/25/50/100.
 - Tampilan galeri (tab `Card` / `Table`) memakai grid galeri di [Grid halaman](#grid-halaman), dengan toolbar dan pagination yang sama.
 

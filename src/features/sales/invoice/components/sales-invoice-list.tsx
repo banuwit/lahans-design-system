@@ -83,7 +83,7 @@ export function SalesInvoiceList({ header }: { header: ReactNode }) {
             }}
             toolbar={{
               searches: [
-                { key: "number", placeholder: "Search invoice number..." },
+                { key: "number", placeholder: "Search invoice number…" },
               ],
               facets: [
                 {
@@ -110,9 +110,9 @@ export function SalesInvoiceList({ header }: { header: ReactNode }) {
             enableColumnOrdering
             enableColumnPinning
             showHeaderVisibilityToggle={false}
-            emptyTitle={dateRange ? "Sales invoice tidak ditemukan" : "Belum ada sales invoice"}
-            emptyFilteredTitle="Sales invoice tidak ditemukan"
-            emptyFilteredDescription="Coba nomor invoice lain atau ubah filter."
+            emptyTitle={dateRange ? "No sales invoice found" : "No sales invoice yet"}
+            emptyFilteredTitle="No sales invoice found"
+            emptyFilteredDescription="Try another keyword or change the filters."
           />
         </CardContent>
       </Card>

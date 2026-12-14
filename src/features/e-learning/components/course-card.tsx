@@ -62,7 +62,7 @@ export function CourseCard({
           {isPassed && (
             <Image
               src="/assets/e-learning/badge-complete-course.png"
-              alt="Lulus"
+              alt="Passed"
               width={64}
               height={64}
               className="absolute top-2 right-2 size-16 drop-shadow-md"
@@ -89,7 +89,7 @@ export function CourseCard({
             </span>
             <span className="flex items-center gap-1.5">
               <BookOpenIcon aria-hidden className="size-3.5" />
-              {course.modules.length} modul
+              {course.modules.length} modules
             </span>
           </p>
 

@@ -29,7 +29,7 @@ export const employeeColumns: CrudColumn<Employee>[] = [
       <div className="flex items-center gap-3">
         <span
           aria-hidden
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold text-foreground"
         >
           {initials(row.name)}
         </span>

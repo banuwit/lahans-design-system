@@ -275,7 +275,7 @@ export function FacetedFilter({
             <Search className="absolute top-2.5 left-2.5 h-3.5 w-3.5 text-muted-foreground" />
             <Input
               autoFocus
-              placeholder={title ? `Search ${title.toLowerCase()}...` : "Search..."}
+              placeholder={title ? `Search ${title.toLowerCase()}…` : "Search…"}
               value={searchValue}
               onChange={(event) => setSearch(event.target.value)}
               className="h-8 pl-8 shadow-none focus-visible:ring-0"
@@ -295,7 +295,7 @@ export function FacetedFilter({
                 )}
               >
                 {isLoading
-                  ? "Loading..."
+                  ? "Loading…"
                   : isError
                     ? "Failed to load. Try again."
                     : "No results found."}

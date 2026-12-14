@@ -72,24 +72,24 @@ export function CourseDetailPage({ slug }: { slug: string }) {
   const tone = course.cover ? heroTone.cover : heroTone.plain;
 
   const summary = [
-    { label: "Durasi", value: formatDuration(course.durationMinutes) },
-    { label: "Jumlah Modul", value: `${course.modules.length} modul` },
-    { label: "Prasyarat", value: formatPrerequisites(course), wide: true },
-    { label: "Asesmen", value: formatAssessment(course), wide: true },
+    { label: "Duration", value: formatDuration(course.durationMinutes) },
+    { label: "Modules", value: `${course.modules.length} modules` },
+    { label: "Prerequisites", value: formatPrerequisites(course), wide: true },
+    { label: "Assessment", value: formatAssessment(course), wide: true },
     {
-      label: "Kredensial",
-      value: `Sertifikat berlaku ${course.certificateValidityMonths} bulan`,
+      label: "Credential",
+      value: `Certificate valid for ${course.certificateValidityMonths} months`,
       wide: true,
     },
-    { label: "Status Pendaftaran", value: status, wide: true },
+    { label: "Enrollment status", value: status, wide: true },
     ...(course.pretestScorePct !== undefined
-      ? [{ label: "Tes awal", value: `${course.pretestScorePct}% · Menguasai` }]
+      ? [{ label: "Pre-test", value: `${course.pretestScorePct}% · Mastered` }]
       : []),
     ...(course.finalAssessment
       ? [
           {
-            label: "Asesmen akhir",
-            value: `${course.finalAssessment.scorePct}% · Menguasai`,
+            label: "Final assessment",
+            value: `${course.finalAssessment.scorePct}% · Mastered`,
           },
         ]
       : []),
@@ -147,7 +147,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                 )}
               >
                 <ListIcon aria-hidden className="size-4" />
-                {course.modules.length} modul
+                {course.modules.length} modules
               </li>
               <li
                 className={cn(
@@ -162,7 +162,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             <div className="flex max-w-md flex-col gap-1.5">
               <div
                 role="progressbar"
-                aria-label="Progres kursus"
+                aria-label="Course progress"
                 aria-valuenow={course.progressPct}
                 aria-valuemin={0}
                 aria-valuemax={100}
@@ -178,7 +178,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                 />
               </div>
               <span className={cn("text-xs", tone.muted)}>
-                {course.progressPct}% selesai
+                {course.progressPct}% complete
               </span>
             </div>
           </div>
@@ -203,11 +203,11 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             </span>
             <div className="flex flex-col gap-1">
               <span className={cn("text-xs font-medium", tone.muted)}>
-                Kredensial
+                Credential
               </span>
               <p className="font-heading leading-snug font-semibold">
-                Sertifikat operasional Lahans — berlaku{" "}
-                {course.certificateValidityMonths} bulan
+                Lahans operational certificate — valid for{" "}
+                {course.certificateValidityMonths} months
               </p>
             </div>
             <dl
@@ -217,11 +217,11 @@ export function CourseDetailPage({ slug }: { slug: string }) {
               )}
             >
               {[
-                ["Durasi", formatDuration(course.durationMinutes)],
-                ["Nilai lulus", `${course.passingScorePct}%`],
+                ["Duration", formatDuration(course.durationMinutes)],
+                ["Passing score", `${course.passingScorePct}%`],
                 [
-                  "Upaya",
-                  course.maxAttempts ? `Maks. ${course.maxAttempts}×` : "—",
+                  "Attempts",
+                  course.maxAttempts ? `Max ${course.maxAttempts}×` : "—",
                 ],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col gap-0.5">
@@ -236,7 +236,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
 
       <div className="grid gap-4 @4xl/main:grid-cols-[20rem_minmax(0,1fr)] @4xl/main:items-start">
         <Card size="sm" className="gap-3 px-4">
-          <h3 className={sectionTitleClassName}>Ringkasan Kursus</h3>
+          <h3 className={sectionTitleClassName}>Course summary</h3>
           <dl className="grid grid-cols-2 gap-2">
             {summary.map((item) => (
               <div
@@ -257,21 +257,21 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             <div className="overflow-x-auto px-4 pt-2 pb-px shadow-[inset_0_-1px_0_var(--color-border)]">
               <TabsList variant="line" className="h-11">
                 <TabsTrigger value="about" className={tabTriggerClassName}>
-                  Tentang Kursus
+                  About Course
                 </TabsTrigger>
                 {course.pretestScorePct !== undefined && (
                   <TabsTrigger value="pretest" className={tabTriggerClassName}>
-                    Tes Awal
+                    Pre-Test
                   </TabsTrigger>
                 )}
                 <TabsTrigger value="content" className={tabTriggerClassName}>
-                  Materi Kursus
+                  Course Content
                 </TabsTrigger>
                 <TabsTrigger
                   value="certificate"
                   className={tabTriggerClassName}
                 >
-                  Sertifikat
+                  Certificate
                 </TabsTrigger>
               </TabsList>
             </div>
@@ -280,9 +280,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
               <div className="flex flex-col gap-4">
                 <section className="flex flex-col gap-3">
                   <div className="flex flex-col gap-0.5">
-                    <h3 className={sectionTitleClassName}>Hasil Belajar</h3>
+                    <h3 className={sectionTitleClassName}>Learning outcomes</h3>
                     <p className="text-sm text-muted-foreground">
-                      Kemampuan yang harus terbukti setelah kursus
+                      Skills to demonstrate after the course
                     </p>
                   </div>
                   <ul className="flex flex-col gap-2.5">
@@ -301,7 +301,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                   </ul>
                 </section>
                 <section className="flex flex-col gap-3 border-t pt-6">
-                  <h3 className={sectionTitleClassName}>Deskripsi</h3>
+                  <h3 className={sectionTitleClassName}>Description</h3>
                   <div className="flex flex-col gap-2 leading-relaxed text-muted-foreground [&_strong]:text-foreground">
                     {course.description.map((paragraph, index) => (
                       <p key={index}>
@@ -311,7 +311,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                   </div>
                 </section>
                 <section className="flex flex-col gap-3 border-t pt-6">
-                  <h3 className={sectionTitleClassName}>Target Peserta</h3>
+                  <h3 className={sectionTitleClassName}>Target audience</h3>
                   <ul className="flex flex-wrap gap-2">
                     {course.roles.map((role) => (
                       <li key={role}>
@@ -334,9 +334,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                   {course.pretestScorePct}%
                 </span>
                 <div className="flex flex-col gap-0.5">
-                  <h3 className={sectionTitleClassName}>Tes awal selesai</h3>
+                  <h3 className={sectionTitleClassName}>Pre-test completed</h3>
                   <p className="text-sm text-muted-foreground">
-                    Skor {course.pretestScorePct}% · Menguasai
+                    Score {course.pretestScorePct}% · Mastered
                   </p>
                 </div>
               </TabsContent>
@@ -358,18 +358,18 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="font-medium">{module.title}</span>
                       <span className="text-xs text-muted-foreground">
-                        skor {module.scorePct}% ({module.correctCount}/
+                        score {module.scorePct}% ({module.correctCount}/
                         {module.questionCount})
                         {module.attachmentCount
-                          ? ` · ${module.attachmentCount} lampiran`
+                          ? ` · ${module.attachmentCount} attachments`
                           : ""}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
-                      <Badge variant="secondary">Skor {module.scorePct}%</Badge>
+                      <Badge variant="secondary">Score {module.scorePct}%</Badge>
                       {module.isCompleted && (
                         <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                          Selesai
+                          Completed
                         </Badge>
                       )}
                       <span className="w-14 text-right text-muted-foreground">
@@ -377,7 +377,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                       </span>
                       <CircleCheckIcon
                         aria-label={
-                          module.isCompleted ? "Selesai" : "Belum selesai"
+                          module.isCompleted ? "Completed" : "Not completed"
                         }
                         className={
                           module.isCompleted
@@ -391,7 +391,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
               </ol>
               <p className="flex items-center gap-2 rounded-xl bg-secondary px-4 py-3 text-sm text-secondary-foreground">
                 <InfoIcon aria-hidden className="size-4 shrink-0" />
-                Selesaikan semua modul dan uji pemahaman sebelum asesmen akhir.
+                Complete all modules and knowledge checks before the final assessment.
               </p>
             </TabsContent>
 
@@ -401,13 +401,14 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             >
               <p className="flex items-start gap-3 rounded-xl bg-secondary p-4 text-sm leading-relaxed text-secondary-foreground">
                 <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-                Sertifikat terbit hanya setelah pendaftaran dinyatakan lulus.
-                Asesor harus menandai OJT kompeten jika kursus punya tugas OJT.
+                Certificates are issued only after the enrollment is marked as
+                passed. The assessor must mark the OJT as competent if the
+                course has an OJT assignment.
               </p>
               <div className="flex flex-col gap-0.5">
-                <h3 className={sectionTitleClassName}>Sertifikat</h3>
+                <h3 className={sectionTitleClassName}>Certificate</h3>
                 <p className="text-sm text-muted-foreground">
-                  Syarat kelulusan dan masa berlaku kredensial kursus ini.
+                  Pass requirements and validity period of the credential for this course.
                 </p>
               </div>
               <ol className="flex flex-col gap-2">

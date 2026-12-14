@@ -360,7 +360,7 @@ function SlipEditor({
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium">Net pay</span>
-              <p className="text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-300">
+              <p className="text-2xl font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
                 {formatRupiah(totals.net)}
               </p>
             </div>

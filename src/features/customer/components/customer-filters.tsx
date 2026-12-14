@@ -36,7 +36,7 @@ export function CustomerMoreFilters({
         value={value.types}
         onValueChange={(types) => onValueChange({ ...value, types })}
         placeholder="Type"
-        searchPlaceholder="Search type..."
+        searchPlaceholder="Search type…"
         emptyMessage="No type found."
       />
       <ComboboxFilter
@@ -46,7 +46,7 @@ export function CustomerMoreFilters({
         value={value.categories}
         onValueChange={(categories) => onValueChange({ ...value, categories })}
         placeholder="Category"
-        searchPlaceholder="Search category..."
+        searchPlaceholder="Search category…"
         emptyMessage="No category found."
       />
       <SelectFilter
@@ -68,14 +68,14 @@ export function CustomerMoreFilters({
         value={value.branches}
         onValueChange={(next) => set("branches", next)}
         placeholder="Branch"
-        searchPlaceholder="Search branch..."
+        searchPlaceholder="Search branch…"
         emptyMessage="No branch found."
       />
       <ComboboxFilter
         options={salesmanOptions}
         value={value.salesman}
         onValueChange={(next) => set("salesman", next)}
-        placeholder="Search salesman..."
+        placeholder="Search salesman…"
         emptyMessage="No salesman found."
         className="w-52"
       />

@@ -38,7 +38,7 @@ export function DashboardHeroArt({ className }: { className?: string }) {
       viewBox="0 0 1200 320"
       preserveAspectRatio="xMidYMid slice"
       fill="none"
-      className={cn("pointer-events-none absolute inset-0 -z-10 size-full text-white", className)}
+      className={cn("pointer-events-none absolute inset-0 -z-10 size-full text-sidebar-foreground", className)}
     >
       {circles.map((circle) => (
         <circle

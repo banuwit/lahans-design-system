@@ -60,7 +60,7 @@ export function EmployeeFilterBar({
         options={positionFilterOptions(rows)}
         value={value.position}
         onValueChange={(next) => set("position", next)}
-        placeholder="Search position..."
+        placeholder="Search position…"
         emptyMessage="No position found."
         className="w-52"
       />
@@ -85,7 +85,7 @@ export function EmployeeFilterBar({
           })
         }
         placeholder="Division"
-        searchPlaceholder="Search division..."
+        searchPlaceholder="Search division…"
         emptyMessage="No division found."
       />
       {/* ComboboxFilter popup + multiple: tombol dengan badge jumlah; opsi bergantung pada Division. */}
@@ -96,7 +96,7 @@ export function EmployeeFilterBar({
         value={value.departments}
         onValueChange={(next) => set("departments", next)}
         placeholder="Department"
-        searchPlaceholder="Search department..."
+        searchPlaceholder="Search department…"
         emptyMessage="No department found."
       />
       {/* ComboboxFilter input + multiple: pilihan tampil sebagai chips,
@@ -106,7 +106,7 @@ export function EmployeeFilterBar({
         options={branchFilterOptions}
         value={value.branches}
         onValueChange={(next) => set("branches", next)}
-        placeholder="Search branch..."
+        placeholder="Search branch…"
         emptyMessage="No branch found."
         className="w-72"
         footer={
