@@ -317,7 +317,7 @@ export function AnnouncementDetail({
       )}
 
       <Tabs value={view} onValueChange={setView} className="min-w-0 gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 shadow-[inset_0_-1px_0_var(--color-zinc-300)] dark:shadow-[inset_0_-1px_0_var(--color-border)]">
           <TabsList variant="line">
             <TabsTrigger value="information">Information</TabsTrigger>
             <TabsTrigger value="read-report">Read report</TabsTrigger>

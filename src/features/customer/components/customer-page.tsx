@@ -26,7 +26,7 @@ export function CustomerPage() {
     <AppBody>
       <PageHeading title="Customer" currentPage="Customer" />
       <Tabs defaultValue="customer" className="min-w-0 flex-1 gap-4">
-        <TabsList variant="line" aria-label="Customer master data">
+        <TabsList variant="line" aria-label="Customer master data" className="w-full justify-start shadow-[inset_0_-1px_0_var(--color-zinc-300)] dark:shadow-[inset_0_-1px_0_var(--color-border)]">
           <TabsTrigger value="customer" className="flex-none px-3">
             Customer
           </TabsTrigger>
