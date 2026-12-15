@@ -16,7 +16,8 @@ const segments = [
   { key: "present", label: "Present", stroke: "stroke-sidebar-foreground", swatch: "bg-sidebar-foreground" },
   { key: "late", label: "Late", stroke: "stroke-sidebar-foreground/55", swatch: "bg-sidebar-foreground/55" },
   { key: "onLeave", label: "On leave", stroke: "stroke-sidebar-foreground/25", swatch: "bg-sidebar-foreground/25" },
-  { key: "absent", label: "Absent", stroke: "stroke-amber-300", swatch: "bg-amber-300" },
+  // Amber tidak terlihat di atas kuning Impact (tema terang); di sana Absent memakai rose.
+  { key: "absent", label: "Absent", stroke: "stroke-amber-300 not-dark:in-data-[app=impact]:stroke-rose-700", swatch: "bg-amber-300 not-dark:in-data-[app=impact]:bg-rose-700" },
 ] as const;
 
 function point(angle: number, radius: number) {

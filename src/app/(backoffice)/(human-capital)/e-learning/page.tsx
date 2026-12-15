@@ -3,7 +3,7 @@ import { ELearningPage } from "@/features/e-learning/components/e-learning-page"
 
 export const metadata: Metadata = {
   title: "E-Learning | Human Capital",
-  description: "Katalog kursus e-learning yang bisa langsung dimulai.",
+  description: "Catalog of e-learning courses you can start right away.",
 };
 
 export default function Page() {

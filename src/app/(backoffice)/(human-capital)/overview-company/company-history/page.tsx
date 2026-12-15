@@ -3,7 +3,7 @@ import { CompanyHistoryPage } from "@/features/overview-company/company-history/
 
 export const metadata: Metadata = {
   title: "Company History | Overview Company",
-  description: "Perjalanan dan tonggak sejarah perusahaan.",
+  description: "The company's journey and milestones.",
 };
 
 export default function Page() {

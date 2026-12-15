@@ -1,6 +1,6 @@
 "use client"
 
-import { ListFilterIcon } from "lucide-react"
+import { FunnelIcon } from "lucide-react"
 
 import { ComboboxFilter } from "@/components/filter/combobox-filter"
 import { SelectFilter } from "@/components/filter/select-filter"
@@ -68,7 +68,7 @@ export function DataGridMoreFiltersToggle({
       aria-controls={controlsId}
       onClick={onToggle}
     >
-      <ListFilterIcon />
+      <FunnelIcon />
       {!open && activeCount > 0 ? (
         <span
           aria-hidden="true"

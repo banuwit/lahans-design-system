@@ -24,6 +24,7 @@ import {
   formatAssessment,
   formatDuration,
   formatPrerequisites,
+  plural,
 } from "../utils/course-format";
 import { CourseCoverIllustration } from "./course-cover-illustration";
 import { RichText } from "./rich-text";
@@ -73,12 +74,12 @@ export function CourseDetailPage({ slug }: { slug: string }) {
 
   const summary = [
     { label: "Duration", value: formatDuration(course.durationMinutes) },
-    { label: "Modules", value: `${course.modules.length} modules` },
+    { label: "Modules", value: plural(course.modules.length, "module") },
     { label: "Prerequisites", value: formatPrerequisites(course), wide: true },
     { label: "Assessment", value: formatAssessment(course), wide: true },
     {
       label: "Credential",
-      value: `Certificate valid for ${course.certificateValidityMonths} months`,
+      value: `Certificate valid for ${plural(course.certificateValidityMonths, "month")}`,
       wide: true,
     },
     { label: "Enrollment status", value: status, wide: true },
@@ -361,7 +362,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
                         score {module.scorePct}% ({module.correctCount}/
                         {module.questionCount})
                         {module.attachmentCount
-                          ? ` · ${module.attachmentCount} attachments`
+                          ? ` · ${plural(module.attachmentCount, "attachment")}`
                           : ""}
                       </span>
                     </div>

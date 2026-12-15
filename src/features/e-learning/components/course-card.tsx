@@ -22,6 +22,7 @@ import {
   formatDuration,
   formatPrerequisites,
   formatProgress,
+  plural,
 } from "../utils/course-format";
 
 /**
@@ -89,7 +90,7 @@ export function CourseCard({
             </span>
             <span className="flex items-center gap-1.5">
               <BookOpenIcon aria-hidden className="size-3.5" />
-              {course.modules.length} modules
+              {plural(course.modules.length, "module")}
             </span>
           </p>
 

@@ -8,7 +8,7 @@ type Props = PageProps<"/overview-company/vision-mission/[slug]">;
 
 export const metadata: Metadata = {
   title: "Vision & Mission · View | Overview Company",
-  description: "Nilai inti perusahaan dan karakter yang mewakilinya.",
+  description: "A company core value and the character that represents it.",
 };
 
 export function generateStaticParams() {

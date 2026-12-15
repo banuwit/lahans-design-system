@@ -3,7 +3,7 @@ import { VisionMissionPage } from "@/features/overview-company/vision-mission/co
 
 export const metadata: Metadata = {
   title: "Vision & Mission | Overview Company",
-  description: "Visi, misi, dan nilai inti perusahaan.",
+  description: "The company's vision, mission, and core values.",
 };
 
 export default function Page() {

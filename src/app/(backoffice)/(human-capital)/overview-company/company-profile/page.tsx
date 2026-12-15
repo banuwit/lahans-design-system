@@ -3,7 +3,7 @@ import { CompanyProfilePage } from "@/features/overview-company/company-profile/
 
 export const metadata: Metadata = {
   title: "Company Profile | Overview Company",
-  description: "Profil perusahaan dalam grup.",
+  description: "Profiles of the companies in the group.",
 };
 
 export default function Page() {

@@ -30,6 +30,11 @@ export const COURSE_CTA_LABEL: Record<CourseStatus, string> = {
   locked: "View prerequisites",
 };
 
+/** 1 → "1 module", 3 → "3 modules". */
+export function plural(count: number, noun: string) {
+  return `${count} ${count === 1 ? noun : `${noun}s`}`;
+}
+
 /** 95 → "1 hr 35 min", 120 → "2 hrs", 45 → "45 min". */
 export function formatDuration(minutes: number) {
   const hours = Math.floor(minutes / 60);
@@ -56,19 +61,19 @@ export function formatAssessment(
   course: Pick<Course, "finalAssessment" | "passingScorePct">,
 ) {
   return course.finalAssessment
-    ? `Final test ${course.finalAssessment.questionCount} questions · passing score ${course.passingScorePct}`
+    ? `Final test ${plural(course.finalAssessment.questionCount, "question")} · passing score ${course.passingScorePct}`
     : `Passing score ${course.passingScorePct}%`;
 }
 
 /** Requirements listed on the certificate tab, in the order the reference shows them. */
 export function certificateRequirements(course: Course) {
   return [
-    `Complete ${course.modules.length} modules and the available knowledge checks.`,
+    `Complete ${plural(course.modules.length, "module")} and the available knowledge checks.`,
     course.finalAssessment
-      ? `Final assessment of ${course.finalAssessment.questionCount} questions with a passing score of ${course.passingScorePct}%.`
+      ? `Final assessment of ${plural(course.finalAssessment.questionCount, "question")} with a passing score of ${course.passingScorePct}%.`
       : `Course passing score ${course.passingScorePct}%.`,
     "This course has no OJT assignment.",
-    `The certificate is valid for ${course.certificateValidityMonths} months after passing.`,
+    `The certificate is valid for ${plural(course.certificateValidityMonths, "month")} after passing.`,
     "Complete the certificate scope and level in the course settings.",
     "Verify the certificate number in the LMS Certificate verification menu.",
     course.prerequisites.length

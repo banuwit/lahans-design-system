@@ -64,10 +64,10 @@ export const dashboardAgenda = [
   {
     id: "agenda-strategy",
     date: "2026-12-17",
-    title: "Review strategi Q1 2027",
-    detail: "Draft OKR divisi Sales dan Production",
-    module: "Strategic Management",
-    href: "/strategic-management",
+    title: "Review target sales Q1 2027",
+    detail: "Draft target per cabang untuk divisi Sales",
+    module: "Sales",
+    href: "/sales",
   },
   {
     id: "agenda-payroll",

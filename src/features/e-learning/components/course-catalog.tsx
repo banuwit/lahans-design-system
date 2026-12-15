@@ -17,7 +17,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 import type { Course, CourseCategory } from "../types/e-learning";
-import { COURSE_LEVEL_LABEL, COURSE_ROLE_LABEL } from "../utils/course-format";
+import { COURSE_LEVEL_LABEL, COURSE_ROLE_LABEL, plural } from "../utils/course-format";
 import { CourseCard } from "./course-card";
 
 const PAGE_SIZE = 9;
@@ -157,7 +157,7 @@ export function CourseCatalog({
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p aria-live="polite" className="font-medium">
-          {filtered.length} of {courses.length} courses
+          {filtered.length} of {plural(courses.length, "course")}
         </p>
         <p className="flex items-center gap-3 text-muted-foreground">
           <span className="flex items-center gap-1.5">

@@ -7,8 +7,8 @@ import { courses } from "@/mocks/e-learning.mock";
 type Props = PageProps<"/e-learning/[slug]">;
 
 export const metadata: Metadata = {
-  title: "Detail Kursus | E-Learning",
-  description: "Hasil belajar, modul, dan syarat sertifikat kursus.",
+  title: "E-Learning · View | Human Capital",
+  description: "Course outcomes, modules, and certificate requirements.",
 };
 
 export function generateStaticParams() {
