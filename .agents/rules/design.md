@@ -73,7 +73,7 @@ Didefinisikan di `APPS` ([app-switcher-config.ts](../../src/components/layout/ap
 | Lahans Connect | `#006A3B` | `#003C1C` |
 | Lahans Gate | `#AD23C8` | `#541049` |
 
-Komponen tidak pernah menulis hex di atas. Permukaan yang harus sewarna sidebar memakai utility `bg-sidebar-surface` (gradasi 160° terang → gelap di tema terang, solid di tema gelap) atau `bg-sidebar-surface-reverse` (arah terbalik, dipakai hero dashboard). Teks di atas permukaan itu memakai token `sidebar-foreground` (putih; di Impact tema terang amber-950 karena putih tidak terbaca di atas kuning): `text-sidebar-foreground`, `text-sidebar-foreground/75` untuk teks sekunder, tile `border-sidebar-foreground/20 bg-sidebar-foreground/10`. Jangan menulis `text-white` di permukaan ini.
+Komponen tidak pernah menulis hex di atas. Permukaan yang harus sewarna sidebar memakai utility `bg-sidebar-surface` (gradasi 160° terang → gelap di tema terang, solid di tema gelap) atau `bg-sidebar-surface-reverse` (arah terbalik, dipakai hero dashboard). Teks di atas permukaan itu memakai token `sidebar-foreground` (putih; di Impact tema terang yellow-950 karena putih tidak terbaca di atas kuning): `text-sidebar-foreground`, `text-sidebar-foreground/75` untuk teks sekunder, tile `border-sidebar-foreground/20 bg-sidebar-foreground/10`. Jangan menulis `text-white` di permukaan ini. Satu pengecualian atas permintaan pengguna: semua teks dan grafik Attendance di hero dashboard putih di Lahans Impact (`in-data-[app=impact]:text-white`).
 
 ### Warna status
 

@@ -43,7 +43,7 @@ export const APPS: AppTheme[] = [
     primaryForeground: "#18181b",
     darkLift: 0,
     sidebar: { light: "#F8C212", dark: "#A08005" },
-    sidebarForeground: "var(--color-amber-950)",
+    sidebarForeground: "var(--color-yellow-950)",
   },
   {
     id: "builder",

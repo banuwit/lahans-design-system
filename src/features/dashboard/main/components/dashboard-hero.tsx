@@ -32,7 +32,8 @@ export function DashboardHero({
     >
       <div aria-hidden className="absolute inset-0 -z-10 bg-sidebar-surface-reverse" />
       <DashboardHeroArt />
-      <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+      {/* Impact: semua teks dan grafik Attendance putih (permintaan desain). */}
+      <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8 in-data-[app=impact]:text-white in-data-[app=impact]:**:text-white">
         <div className="@container/hero flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-sm text-sidebar-foreground/75">
@@ -76,7 +77,7 @@ export function DashboardHero({
           </ul>
         </div>
 
-        <div className="flex flex-col gap-1 lg:self-stretch lg:justify-center lg:border-l lg:border-sidebar-foreground/15 lg:pl-8">
+        <div className="flex flex-col gap-1 lg:self-stretch lg:justify-center lg:border-l lg:border-sidebar-foreground/15 lg:pl-8 in-data-[app=impact]:[--sidebar-foreground:#fff]">
           <h3 className="text-sm font-medium text-sidebar-foreground/80">Attendance today</h3>
           <AttendanceDial attendance={attendance} />
         </div>
