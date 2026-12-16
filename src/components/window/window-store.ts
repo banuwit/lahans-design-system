@@ -21,7 +21,7 @@ const rectSchema = z.object({
 
 const windowSchema = z.object({
   id: z.string(),
-  /** URL menu yang membuka window ini: satu menu, satu window. */
+  /** URL menu yang membuka window ini (menentukan ikonnya). */
   menuUrl: z.string(),
   /** Halaman yang sedang tampil di dalam window (berubah saat bernavigasi di dalamnya). */
   url: z.string().startsWith("/"),
@@ -155,11 +155,9 @@ export function setWorkspaceSize(size: Size) {
   workspace = size;
 }
 
-/** Buka halaman menu di window baru, atau bawa window menu itu ke depan bila sudah ada. */
+/** Buka halaman menu di window baru; menu yang sama boleh dibuka lebih dari satu kali. */
 export function openWindow({ url, title }: { url: string; title: string }) {
   const now = current();
-  const existing = now.windows.find((item) => item.menuUrl === url);
-  if (existing) return raise(existing.id);
   if (now.windows.length >= MAX_WINDOWS) {
     return commit({ ...now, limitReached: true });
   }

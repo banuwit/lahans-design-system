@@ -39,7 +39,8 @@ export function NavigationLink({
           return;
         }
         event.preventDefault();
-        openWindow({ url: href, title: menuTitle });
+        // Klik kedua dari klik ganda diabaikan, supaya tidak membuka dua window.
+        if (event.detail < 2) openWindow({ url: href, title: menuTitle });
       }}
     />
   );
