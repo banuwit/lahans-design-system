@@ -374,7 +374,7 @@ export function CrudList<T extends { id: string }>({
                       >
                         <TabsList aria-label={`${title} view`}>
                           <TabsTrigger value="gallery" className="px-3">
-                            <LayoutGridIcon /> Card
+                            <LayoutGridIcon /> Grid
                           </TabsTrigger>
                           <TabsTrigger value="table" className="px-3">
                             <TableIcon /> Table

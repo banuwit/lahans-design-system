@@ -368,7 +368,7 @@ Tabel memakai Data Grid ([panduan](./data-grid.md)); daftar resource memakai `Cr
 
 | Varian | Tampilan | Dipakai untuk |
 | --- | --- | --- |
-| `default` | Segmen berlatar `bg-muted`, tab aktif putih | Pengalih tampilan atau mode dalam satu konteks: Card/Table, periode grafik, Sidebar/Header |
+| `default` | Segmen berlatar `bg-muted`, tab aktif putih | Pengalih tampilan atau mode dalam satu konteks: Grid/Table, periode grafik, Sidebar/Header |
 | `line` | Teks dengan garis bawah primary pada tab aktif | Bagian halaman atau bagian isi card: Customer/Type/Category, Personal/Employment |
 
 - Tab `line` tingkat halaman berada langsung di bawah `PageHeading`, trigger `flex-none px-3`.
