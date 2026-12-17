@@ -2,6 +2,7 @@
 
 import { AppWindowIcon } from "lucide-react";
 
+import { headerControlBorder } from "@/components/layout/header-control";
 import { Button } from "@/components/ui/button";
 import { setWindowMode, useWindowState } from "@/components/window/window-store";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ export function WindowModeToggle() {
       aria-pressed={enabled}
       className={cn(
         "relative max-md:hidden",
+        !enabled && headerControlBorder,
         enabled &&
           "in-data-[slot=app-header-top]:bg-primary-foreground in-data-[slot=app-header-top]:text-sidebar in-data-[slot=app-header-top]:hover:bg-primary-foreground/85 dark:in-data-[slot=app-header-top]:bg-sidebar-foreground dark:in-data-[slot=app-header-top]:hover:bg-sidebar-foreground/85",
       )}

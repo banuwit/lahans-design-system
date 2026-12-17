@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useRef, useState } from "react";
 
+import { headerControlBorder } from "@/components/layout/header-control";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -146,7 +147,7 @@ export function NotificationCenter() {
           <Button
             variant="ghost"
             size="icon"
-            className="relative"
+            className={cn("relative", headerControlBorder)}
             aria-label={
               unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"
             }

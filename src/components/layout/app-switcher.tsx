@@ -10,6 +10,7 @@ import {
   DEFAULT_APP_ID,
   findApp,
 } from "@/components/layout/app-switcher-config";
+import { headerControlBorder } from "@/components/layout/header-control";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -93,7 +94,10 @@ export function AppSwitcher() {
             variant="ghost"
             // Bar atas mode layout header (md+): selalu di permukaan hover, supaya terbaca
             // sebagai kontrol di atas warna aplikasi. Di header terang: hanya saat hover.
-            className="min-w-0 gap-2 px-2 font-medium text-foreground md:in-data-[slot=app-header-top]:bg-muted"
+            className={cn(
+              "min-w-0 gap-2 px-2 font-medium text-foreground md:in-data-[slot=app-header-top]:bg-muted",
+              headerControlBorder,
+            )}
             aria-label={`Switch application: ${active.name}`}
             title={active.name}
           />

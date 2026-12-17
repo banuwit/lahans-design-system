@@ -6,6 +6,7 @@ import { type ReactNode, useSyncExternalStore } from "react";
 import { AppLogo } from "@/components/app-logo";
 import { AppHeaderTitleSlot } from "@/components/layout/app-header-title";
 import { AppSwitcher } from "@/components/layout/app-switcher";
+import { headerControlBorder } from "@/components/layout/header-control";
 import { useLayoutMode } from "@/components/layout/layout-mode";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
@@ -41,6 +42,7 @@ export function AppHeaderActions({
         size="icon"
         aria-label="Toggle dark mode"
         title="Toggle dark mode"
+        className={headerControlBorder}
         onClick={() => {
           const dark = document.documentElement.classList.toggle("dark");
           localStorage.setItem("lahans-theme", dark ? "dark" : "light");
