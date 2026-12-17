@@ -254,7 +254,7 @@ Variabel layout yang wajib dipakai, jangan di-hardcode:
 | `--sidebar-width` | Lebar sidebar |
 | `--card-spacing` | Padding card |
 
-Sidebar (diatur `globals.css`, jangan di-override per halaman): teks menu `sidebar-foreground` 90% dan `font-medium`, penuh saat hover/aktif; menu aktif berlatar `sidebar-foreground` 20% dengan bar 3px di kiri; judul grup 11px semibold kapital 80%; hover tanpa latar. Logo memakai `AppLogo tone="white"` di permukaan berwarna dan `tone="color"` di permukaan netral.
+Sidebar (diatur `globals.css`, jangan di-override per halaman): teks menu `sidebar-foreground` 75% (tidak aktif, sama dengan label KPI hero) dan `font-medium`, penuh saat hover/aktif; menu aktif berlatar `sidebar-foreground` 20% dengan bar 3px di kiri; judul grup 11px semibold kapital 75%; hover tanpa latar. Logo memakai `AppLogo tone="white"` di permukaan berwarna dan `tone="color"` di permukaan netral.
 
 Elemen setinggi layar memakai `100dvh` dan `env(safe-area-inset-*)`, bukan `100vh`.
 
