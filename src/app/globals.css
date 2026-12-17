@@ -333,6 +333,15 @@
   }
 }
 
+/* Desktop mode sidebar: header dan toggle selalu memakai bayangan yang sama dengan card
+   (--surface-shadow), tidak hanya saat di-scroll. Tanpa ring, seperti card di AppBody. */
+@media (width >= 48rem) {
+  [data-slot="app-sidebar-header-shell"] [data-slot="app-header"],
+  [data-slot="app-header-toggle"] {
+    box-shadow: var(--surface-shadow);
+  }
+}
+
 /* Tinggi shell header yang sticky: dipakai panel samping CRUD untuk menempel tepat di
    bawahnya. Mode sidebar: celah atas 16px + header 48px. Mode layout header (menempel
    ke tepi layar): bar atas 48px + menubar 40px + garis bawah. */
